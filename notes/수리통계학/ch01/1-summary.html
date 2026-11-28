@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1장 · 요약노트</title>
+<link rel="stylesheet" href="../../../assets/note.css">
+<script>
+  MathJax = {
+    tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+    output: { font: 'mathjax-fira', mtextInheritFont: true, linebreaks: { inline: false } },
+    svg: { fontCache: 'global' }
+  };
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-svg.js"></script>
+</head>
+<body>
+
+<header class="doc">
+  <a class="home" href="../../../index.html">⌂ 홈</a>
+  <div class="ch">수리통계학 · 1장 확률이론</div>
+  <h1><span class="no">요약</span>1장 요약노트 <span class="en">chapter summary</span></h1>
+</header>
+
+<!-- ================= 1.1 ================= -->
+<h2 class="sub"><span class="no">1.1</span>표본공간과 사건 <span class="en">sample space and events</span></h2>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">통계적 규칙성과 확률모형</span>
+  <ol class="props">
+    <li><b>통계적 규칙성</b><span class="en">statistical regularity</span>: 결과를 미리 확정할 수 없지만 같은 조건에서 반복하면 일정한 규칙이 나타나는 것</li>
+    <li><b>확률모형</b><span class="en">probability model</span>: 이런 현상을 수리적으로 다루는 모형</li>
+  </ol>
+</div>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">실험·표본공간·사건</span>
+  <ol class="props">
+    <li><b>실험</b><span class="en">experiment</span>: 결과를 얻기 위한 과정</li>
+    <li><b>표본공간</b><span class="en">sample space</span> $S$: 실험에서 가능한 모든 결과의 집합</li>
+    <li><b>사건</b><span class="en">event</span>: 표본공간 $S$ 의 부분집합</li>
+  </ol>
+</div>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">공통부분과 합 (정의 1.1)</span>
+  <ol class="props">
+    <li><b>공통부분</b><span class="en">intersection</span> $A\cap B$: $A$ 와 $B$ 에 동시에 속하는 원소들의 사건</li>
+    <li><b>합</b><span class="en">union</span> $A\cup B$: $A$ 또는 $B$ 에 속하는 원소들의 사건</li>
+  </ol>
+</div>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">상호배반 (정의 1.2) <span class="en">mutually exclusive</span></span>
+  <p>$A\cap B=\varnothing$ 이면 두 사건 $A,B$ 는 상호배반이다.</p>
+</div>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">여사건 (정의 1.3) <span class="en">complement</span></span>
+  <p>사건 $A$ 에 포함되지 않는 $S$ 의 모든 원소로 이루어진 사건 $A^c$.</p>
+</div>
+
+<div class="box thm">
+  <span class="tag">성질</span><span class="title">드 모르간 법칙 <span class="en">De Morgan's laws</span></span>
+  $$(A\cup B)^c=A^c\cap B^c,\qquad (A\cap B)^c=A^c\cup B^c.$$
+</div>
+
+<div class="box thm">
+  <span class="tag">성질</span><span class="title">분배법칙 <span class="en">distributive laws</span></span>
+  $$\begin{aligned}
+    A\cap(B\cup C)&=(A\cap B)\cup(A\cap C),\\
+    A\cup(B\cap C)&=(A\cup B)\cap(A\cup C).
+  \end{aligned}$$
+</div>
+
+<!-- ================= 1.2 ================= -->
+<h2 class="sub"><span class="no">1.2</span>확률의 정의 <span class="en">definition of probability</span></h2>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">상대도수에 의한 정의 — 폰 미제스 <span class="en">relative frequency</span></span>
+  <p>같은 실험을 $n$ 회 반복할 때 $A$ 가 일어난 횟수가 $m$ 이면 상대도수는 $m/n$ 이고</p>
+  $$P(A)=\lim_{n\to\infty}\frac{m}{n}.$$
+</div>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">확률공리 — 콜모고로프 <span class="en">axioms of probability</span></span>
+  <p>표본공간 $S$ 의 사건들에 정의된 함수 $P$ 가 확률이려면</p>
+  <ol class="props">
+    <li>임의의 사건 $A$ 에 대해 $P(A)\ge0$</li>
+    <li>$P(S)=1$</li>
+    <li>($\sigma$-가법성) 상호배반인 사건열 $A_1,A_2,\dots$ ($A_i\cap A_j=\varnothing,\ i\ne j$)에 대해
+    $\displaystyle P\Big(\bigcup_{i=1}^{\infty}A_i\Big)=\sum_{i=1}^{\infty}P(A_i)$</li>
+  </ol>
+</div>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">확률공간 <span class="en">probability space</span></span>
+  <p>표본공간 $S$, 사건들의 모임 $\mathcal F$, 공리를 만족하는 확률 $P$ 의 삼중쌍 $(S,\mathcal F,P)$.
+  $\mathcal F$ 는 여집합·합집합·교집합 연산에 대해 닫혀 있다.</p>
+</div>
+
+<div class="box thm">
+  <span class="tag">정리</span><span class="title">확률의 기본 성질 (정리 1.1)</span>
+  <ol class="props">
+    <li>$P(A^c)=1-P(A)$</li>
+    <li>$P(\varnothing)=0$</li>
+    <li>$A\subset B$ 이면 $P(A)\le P(B)$</li>
+    <li>$P(A\cup B)=P(A)+P(B)-P(A\cap B)$</li>
+  </ol>
+</div>
+
+<div class="box thm">
+  <span class="tag">성질</span><span class="title">정리 1.1에서 따라오는 성질</span>
+  <ol class="props">
+    <li>$0\le P(A)\le 1$</li>
+    <li>차의 확률: $P(A\cap B^c)=P(A)-P(A\cap B)$</li>
+    <li>부울 부등식(두 사건): $P(A\cup B)\le P(A)+P(B)$</li>
+  </ol>
+</div>
+
+<div class="box thm">
+  <span class="tag">공식</span><span class="title">포함–배제 공식(세 사건) <span class="en">inclusion–exclusion</span></span>
+  $$\begin{aligned}
+    P(A\cup B\cup C)&=P(A)+P(B)+P(C)\\
+    &\quad-P(A\cap B)-P(A\cap C)-P(B\cap C)\\
+    &\quad+P(A\cap B\cap C).
+  \end{aligned}$$
+</div>
+
+<div class="box thm">
+  <span class="tag">공식</span><span class="title">포함–배제 공식($n$ 개 사건) <span class="en">inclusion–exclusion</span></span>
+  $$\begin{aligned}
+    P\Big(\bigcup_{i=1}^{n}A_i\Big)&=\sum_{i}P(A_i)-\sum_{i\lt j}P(A_i\cap A_j)\\
+    &\quad+\sum_{i\lt j\lt k}P(A_i\cap A_j\cap A_k)-\cdots\\
+    &\quad+(-1)^{n-1}P\Big(\bigcap_{i=1}^{n}A_i\Big).
+  \end{aligned}$$
+  <p>$m$ 개씩 고른 모든 교집합 확률의 합 $\displaystyle\sum_{i_1\lt\cdots\lt i_m}P(A_{i_1}\cap\cdots\cap A_{i_m})$ 이 부호 $(-1)^{m-1}$ 로 들어간다.</p>
+</div>
+
+<div class="box thm">
+  <span class="tag">성질</span><span class="title">부울 부등식 <span class="en">Boole's inequality</span></span>
+  <p>임의의 사건 $A_1,A_2,\dots$ 에 대해</p>
+  $$P\Big(\bigcup_{i=1}^{\infty}A_i\Big)\le\sum_{i=1}^{\infty}P(A_i).$$
+</div>
+
+<div class="box thm">
+  <span class="tag">성질</span><span class="title">본페로니 부등식 <span class="en">Bonferroni's inequality</span></span>
+  <p>$k$ 개 사건 $A_1,\dots,A_k$ 에 대해</p>
+  $$P\Big(\bigcap_{i=1}^{k}A_i\Big)\ge 1-\sum_{i=1}^{k}P(A_i^c).$$
+</div>
+
+<!-- ================= 1.3 ================= -->
+<h2 class="sub"><span class="no">1.3</span>조건부확률 <span class="en">conditional probability</span></h2>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">조건부확률 (정의 1.4) <span class="en">conditional probability</span></span>
+  <p>$P(B)\gt0$ 일 때</p>
+  $$P(A\mid B)=\frac{P(A\cap B)}{P(B)}.$$
+</div>
+
+<div class="box thm">
+  <span class="tag">성질</span><span class="title">조건부확률의 성질</span>
+  <p>$B$ 를 고정하면 $P(\,\cdot\mid B)$ 는 확률공리를 만족하므로</p>
+  <ol class="props">
+    <li>$P(A\mid B)\ge0$, &nbsp; $P(S\mid B)=P(B\mid B)=1$</li>
+    <li>$P(A^c\mid B)=1-P(A\mid B)$, &nbsp; $P(\varnothing\mid B)=0$</li>
+    <li>$A_1\subset A_2$ 이면 $P(A_1\mid B)\le P(A_2\mid B)$</li>
+    <li>$P(A_1\cup A_2\mid B)=P(A_1\mid B)+P(A_2\mid B)-P(A_1\cap A_2\mid B)$</li>
+  </ol>
+</div>
+
+<div class="box thm">
+  <span class="tag">정리</span><span class="title">곱셈정리 <span class="en">multiplication rule</span></span>
+  <p>$P(B)\gt0$ 이면 $P(A\cap B)=P(B)\,P(A\mid B)$. 일반적으로 $k$ 개 사건에 대해</p>
+  $$\begin{aligned}
+    P(A_1\cap A_2\cap\cdots\cap A_k)&=P(A_1)\,P(A_2\mid A_1)\,P(A_3\mid A_1\cap A_2)\\
+    &\quad\cdots P(A_k\mid A_1\cap\cdots\cap A_{k-1}).
+  \end{aligned}$$
+</div>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">표본공간의 분할 <span class="en">partition</span></span>
+  <p>$B_1,\dots,B_k$ 가 상호배반($B_i\cap B_j=\varnothing,\ i\ne j$)이고 $\bigcup_{i=1}^k B_i=S$ 이면 $S$ 의 분할이다.</p>
+</div>
+
+<div class="box thm">
+  <span class="tag">정리</span><span class="title">전확률공식 (정리 1.2) <span class="en">law of total probability</span></span>
+  <p>$B_1,\dots,B_k$ 가 $S$ 의 분할이면, 임의의 사건 $A$ 에 대해</p>
+  $$P(A)=\sum_{i=1}^{k}P(A\cap B_i)=\sum_{i=1}^{k}P(B_i)\,P(A\mid B_i).$$
+</div>
+
+<div class="box thm">
+  <span class="tag">정리</span><span class="title">베이즈 정리 (정리 1.3) <span class="en">Bayes' theorem</span></span>
+  <p>$B_1,\dots,B_k$ 가 $S$ 의 분할일 때</p>
+  $$P(B_j\mid A)=\frac{P(A\cap B_j)}{P(A)}=\frac{P(B_j)\,P(A\mid B_j)}{\displaystyle\sum_{i=1}^{k}P(B_i)\,P(A\mid B_i)}.$$
+</div>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">두 사건의 독립 (정의 1.5) <span class="en">independence</span></span>
+  $$P(A\cap B)=P(A)\,P(B).$$
+  <p>$P(B)\gt0$ 이면 이는 $P(A\mid B)=P(A)$ 와 동치.</p>
+</div>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">상호독립 (정의 1.6) <span class="en">mutual independence</span></span>
+  <p>$A_1,\dots,A_n$ 이 상호독립 $\iff$ $\{1,\dots,n\}$ 의 임의의 $k$ 개 첨자 $i_1,\dots,i_k$ ($k=2,\dots,n$)에 대해</p>
+  $$P(A_{i_1}\cap A_{i_2}\cap\cdots\cap A_{i_k})=P(A_{i_1})P(A_{i_2})\cdots P(A_{i_k}).$$
+  <p>$k=2$ 만 보는 쌍별독립<span class="en">pairwise independence</span>보다 강한 조건이다.</p>
+</div>
+
+<!-- ================= 1.4 ================= -->
+<h2 class="sub"><span class="no">1.4</span>경우의 수 <span class="en">counting</span></h2>
+
+<div class="box thm">
+  <span class="tag">공식</span><span class="title">동등확률에서의 확률</span>
+  <p>표본공간의 모든 원소가 동등한 확률을 가지면 ($N$: 전체 경우의 수)</p>
+  $$P(A)=\frac{n(A)}{N}.$$
+</div>
+
+<div class="box thm">
+  <span class="tag">정리</span><span class="title">곱의 법칙 <span class="en">multiplication rule for counting</span></span>
+  <p>$A$ 가 일어나는 방법이 $m$ 가지, $B$ 가 일어나는 방법이 $n$ 가지이면 $A$ 와 $B$ 가 잇따라 일어나는 방법은 $m\times n$ 가지.</p>
+</div>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">순열 <span class="en">permutation</span></span>
+  <p>서로 다른 $n$ 개에서 $r$ 개를 순서 있게 뽑는 방법의 수:</p>
+  $$_nP_r=n(n-1)(n-2)\cdots(n-r+1)=\frac{n!}{(n-r)!},\qquad 0!=1.$$
+</div>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">조합 <span class="en">combination</span></span>
+  <p>서로 다른 $n$ 개에서 순서 없이 $r$ 개를 뽑는 방법의 수:</p>
+  $$\binom{n}{r}={}_nC_r=\frac{_nP_r}{r!}=\frac{n!}{r!\,(n-r)!},\qquad \binom{n}{r}=\binom{n}{n-r}.$$
+</div>
+
+<div class="box thm">
+  <span class="tag">성질</span><span class="title">파스칼 항등식 <span class="en">Pascal's identity</span></span>
+  $$\binom{n}{r}=\binom{n-1}{r-1}+\binom{n-1}{r}\qquad(1\le r\le n-1).$$
+</div>
+
+<div class="box thm">
+  <span class="tag">정리</span><span class="title">이항정리 <span class="en">binomial theorem</span></span>
+  $$(a+b)^n=\sum_{k=0}^{n}\binom{n}{k}a^{k}b^{n-k},\qquad \sum_{k=0}^{n}\binom{n}{k}=2^n.$$
+</div>
+
+<div class="box thm">
+  <span class="tag">정리</span><span class="title">다항정리 <span class="en">multinomial theorem</span></span>
+  <p>다항계수 $\dbinom{n}{r_1\,r_2\,\cdots\,r_k}=\dfrac{n!}{r_1!\,r_2!\cdots r_k!}$ ($r_1+\cdots+r_k=n$)에 대해</p>
+  $$\begin{aligned}
+    &(a_1+a_2+\cdots+a_k)^n\\
+    &\quad=\sum_{r_1+\cdots+r_k=n}\binom{n}{r_1\,r_2\,\cdots\,r_k}a_1^{r_1}a_2^{r_2}\cdots a_k^{r_k}.
+  \end{aligned}$$
+  <p>이항정리는 $k=2$ 인 경우.</p>
+</div>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">복원추출과 비복원추출 <span class="en">sampling with and without replacement</span></span>
+  <ol class="props">
+    <li><b>복원추출</b><span class="en">with replacement</span>: 같은 대상을 다시 뽑을 수 있음</li>
+    <li><b>비복원추출</b><span class="en">without replacement</span>: 한 번 뽑은 것은 제외</li>
+  </ol>
+</div>
+
+</body>
+</html>

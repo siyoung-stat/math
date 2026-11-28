@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>0장 · 요약노트</title>
+<link rel="stylesheet" href="../../../assets/note.css">
+<script>
+  MathJax = {
+    tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+    output: { font: 'mathjax-fira', mtextInheritFont: true, linebreaks: { inline: false } },
+    svg: { fontCache: 'global' }
+  };
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-svg.js"></script>
+</head>
+<body>
+
+<header class="doc">
+  <a class="home" href="../../../index.html">⌂ 홈</a>
+  <div class="ch">수리통계학 · 0장 기초 지식</div>
+  <h1><span class="no">요약</span>0장 요약노트 <span class="en">chapter summary</span></h1>
+</header>
+
+<!-- ================= 0.1 ================= -->
+<h2 class="sub"><span class="no">0.1</span>극한과 성장 속도 <span class="en">limits and growth rates</span></h2>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">지수·로그 함수</span>
+  <ol class="props">
+    <li>$e^x=\displaystyle\lim_{n\to\infty}\Big(1+\frac{x}{n}\Big)^n=\sum_{k=0}^{\infty}\frac{x^k}{k!}$</li>
+    <li>$(e^{ax})'=a\,e^{ax}$, &nbsp; $\displaystyle\int e^{ax}\,dx=\frac{1}{a}e^{ax}$</li>
+    <li>$\ln x$ 는 $e^x$ 의 역함수, $(\ln x)'=\tfrac1x$</li>
+    <li>$\Big(1-\dfrac{\lambda}{n}\Big)^n\to e^{-\lambda}$ ($n\to\infty$)</li>
+  </ol>
+</div>
+
+<div class="box thm">
+  <span class="tag">정리</span><span class="title">로피탈 정리 <span class="en">L'Hôpital's rule</span></span>
+  <p>$x\to a$ ($a$ 는 유한값 또는 $\pm\infty$)에서 $\dfrac{f(x)}{g(x)}$ 가 $\dfrac00$ 또는 $\dfrac{\infty}{\infty}$ 꼴 부정형이고,
+  $a$ 근방에서 $f,g$ 가 미분가능($g'\ne0$)하며 $\displaystyle\lim\frac{f'}{g'}$ 가 존재하면</p>
+  $$\lim_{x\to a}\frac{f(x)}{g(x)}=\lim_{x\to a}\frac{f'(x)}{g'(x)}.$$
+  <p>$0\cdot\infty,\ \infty-\infty,\ 1^\infty$ 꼴은 먼저 $\dfrac00$ 또는 $\dfrac\infty\infty$ 꼴로 변형한 뒤 적용한다.</p>
+</div>
+
+<div class="box thm">
+  <span class="tag">정리</span><span class="title">지수와 다항의 성장 비교</span>
+  <p>임의의 고정된 $n$ 에 대해</p>
+  $$\lim_{x\to\infty}\frac{x^n}{e^x}=0,\qquad\text{즉}\quad \lim_{x\to\infty}x^n e^{-x}=0.$$
+  <p>성장 속도 위계: $\ \ln x\ \ll\ x^a\ \ll\ e^x\ $ (임의의 $a\gt0$).</p>
+</div>
+
+<!-- ================= 0.2 ================= -->
+<h2 class="sub"><span class="no">0.2</span>적분 기법 <span class="en">integration techniques</span></h2>
+
+<div class="box thm">
+  <span class="tag">정리</span><span class="title">미적분의 기본정리 <span class="en">fundamental theorem of calculus</span></span>
+  $$\frac{d}{dx}\int_a^x f(t)\,dt=f(x).$$
+</div>
+
+<div class="box thm">
+  <span class="tag">공식</span><span class="title">부분적분 <span class="en">integration by parts</span></span>
+  $$\int u\,dv = uv-\int v\,du.$$
+</div>
+
+<div class="box thm">
+  <span class="tag">공식</span><span class="title">부분적분으로 얻는 적분값</span>
+  <ol class="props">
+    <li>$\displaystyle\int_0^\infty xe^{-x}\,dx=1$</li>
+    <li>$\displaystyle\int_0^\infty x^n e^{-x}\,dx=n!$</li>
+    <li>$\displaystyle\int_0^\infty e^{-x/\theta}\,dx=\theta$</li>
+    <li>$\displaystyle\int_0^{a}ye^{-y}\,dy=1-(1+a)e^{-a}$</li>
+  </ol>
+</div>
+
+<div class="box thm">
+  <span class="tag">공식</span><span class="title">다변수 변수변환 <span class="en">change of variables</span></span>
+  <p>$(x,y)\to(u,v)$ 일대일 변환에서</p>
+  $$\begin{aligned}
+    \iint_R f(x,y)\,dx\,dy&=\iint_{R'} f\big(x(u,v),y(u,v)\big)\,|J|\,du\,dv,\\
+    J&=\det\frac{\partial(x,y)}{\partial(u,v)}.
+  \end{aligned}$$
+</div>
+
+<!-- ================= 0.3 ================= -->
+<h2 class="sub"><span class="no">0.3</span>감마·베타·가우스 적분 <span class="en">gamma, beta and Gaussian integrals</span></h2>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">감마함수 <span class="en">gamma function</span></span>
+  $$\Gamma(k)=\int_0^\infty t^{k-1}e^{-t}\,dt\qquad(k\gt0).$$
+</div>
+
+<div class="box thm">
+  <span class="tag">성질</span><span class="title">감마함수의 성질</span>
+  <ol class="props">
+    <li>$\Gamma(k)=(k-1)\,\Gamma(k-1)$</li>
+    <li>$\Gamma(n)=(n-1)!$ ($n$ 자연수), 곧 $\Gamma(n+1)=n!$, $\Gamma(1)=1$</li>
+    <li>$\Gamma(\tfrac12)=\sqrt\pi$</li>
+    <li>감마분포 $\text{GAM}(k,\theta)$ 의 정규화 상수는 $\theta^k\Gamma(k)$</li>
+  </ol>
+</div>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">베타함수 <span class="en">beta function</span></span>
+  $$B(a,b)=\int_0^1 x^{a-1}(1-x)^{b-1}\,dx.$$
+  <p>베타분포 $\text{BETA}(a,b)$ 의 정규화 상수로 쓰인다.</p>
+</div>
+
+<div class="box thm">
+  <span class="tag">성질</span><span class="title">베타–감마 관계</span>
+  $$B(a,b)=\frac{\Gamma(a)\Gamma(b)}{\Gamma(a+b)}.$$
+</div>
+
+<div class="box thm">
+  <span class="tag">공식</span><span class="title">가우스 적분 <span class="en">Gaussian integral</span></span>
+  $$\int_{-\infty}^{\infty}e^{-x^2/2}\,dx=\sqrt{2\pi},\qquad \int_0^{\infty}e^{-x^2/2}\,dx=\tfrac12\sqrt{2\pi}.$$
+</div>
+
+<!-- ================= 0.4 ================= -->
+<h2 class="sub"><span class="no">0.4</span>급수와 테일러 전개 <span class="en">series and Taylor expansion</span></h2>
+
+<div class="box thm">
+  <span class="tag">공식</span><span class="title">등비급수 <span class="en">geometric series</span></span>
+  <p>첫째항 $a$, 공비 $r$ 일 때</p>
+  <ol class="props">
+    <li>유한합: $\displaystyle\sum_{k=0}^{n-1}ar^k=a\,\frac{1-r^n}{1-r}\quad(r\ne1)$</li>
+    <li>무한합: $\displaystyle\sum_{k=0}^{\infty}ar^k=\frac{a}{1-r}\quad(|r|\lt1)$</li>
+    <li>미분형: $\displaystyle\sum_{k=1}^{\infty}k\,r^{k-1}=\frac{1}{(1-r)^2}\quad(|r|\lt1)$</li>
+  </ol>
+</div>
+
+<div class="box thm">
+  <span class="tag">공식</span><span class="title">지수급수 <span class="en">exponential series</span></span>
+  $$e^x=\sum_{n=0}^{\infty}\frac{x^n}{n!}\ \ (\text{모든 }x),\qquad \sum_{k=0}^{\infty}\frac{\lambda^k}{k!}=e^{\lambda}.$$
+</div>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">테일러 다항식과 테일러 급수 <span class="en">Taylor polynomial and Taylor series</span></span>
+  <p>$f$ 가 $a$ 근방에서 무한번 미분가능하면 $n$ 차 테일러 다항식과 테일러 급수는</p>
+  $$T_n(x)=\sum_{i=0}^{n}\frac{f^{(i)}(a)}{i!}(x-a)^i,$$
+  $$\begin{aligned}
+    \sum_{n=0}^{\infty}\frac{f^{(n)}(a)}{n!}(x-a)^n
+    &=f(a)+f'(a)(x-a)\\
+    &\quad+\frac{f''(a)}{2!}(x-a)^2+\cdots
+  \end{aligned}$$
+  <p>$a=0$ 이면 <b>매클로린 급수</b><span class="en">Maclaurin series</span>. 멱급수 $\sum c_n(x-a)^n$ 으로 나타나면 계수는
+  $c_n=\dfrac{f^{(n)}(a)}{n!}$ 로 유일하게 정해진다.</p>
+</div>
+
+<div class="box thm">
+  <span class="tag">정리</span><span class="title">테일러 정리 <span class="en">Taylor's theorem</span></span>
+  <p>$f(x)=T_n(x)+R_n(x)$ ($R_n$: 나머지)라 하면</p>
+  $$f(x)=\sum_{n=0}^{\infty}\frac{f^{(n)}(a)}{n!}(x-a)^n\ \iff\ \lim_{n\to\infty}R_n(x)=0.$$
+</div>
+
+<div class="box thm">
+  <span class="tag">성질</span><span class="title">나머지 항의 형태 <span class="en">remainder term</span></span>
+  <ol class="props">
+    <li>라그랑주형: $a$ 와 $x$ 사이의 어떤 $z$ 에 대해 $R_n(x)=\dfrac{f^{(n+1)}(z)}{(n+1)!}(x-a)^{n+1}$ ($n=0$ 이면 평균값정리)</li>
+    <li>적분형: $R_n(x)=\dfrac{1}{n!}\displaystyle\int_a^x (x-t)^n\,f^{(n+1)}(t)\,dt$</li>
+    <li>테일러 부등식: $|x-a|\le d$ 에서 $|f^{(n+1)}|\le M$ 이면 $|R_n(x)|\le\dfrac{M}{(n+1)!}\,|x-a|^{n+1}$</li>
+  </ol>
+</div>
+
+<div class="box thm">
+  <span class="tag">공식</span><span class="title">주요 매클로린 전개</span>
+  <ol class="props">
+    <li>$e^x=\displaystyle\sum_{n\ge0}\frac{x^n}{n!}$ &nbsp;(모든 $x$)</li>
+    <li>$\sin x=\displaystyle\sum_{n\ge0}\frac{(-1)^n}{(2n+1)!}\,x^{2n+1}$ &nbsp;(모든 $x$)</li>
+    <li>$\cos x=\displaystyle\sum_{n\ge0}\frac{(-1)^n}{(2n)!}\,x^{2n}$ &nbsp;(모든 $x$)</li>
+    <li>$\dfrac{1}{1-x}=\displaystyle\sum_{n\ge0}x^n$ &nbsp;($|x|\lt1$)</li>
+    <li>$\ln(1+x)=\displaystyle\sum_{n\ge1}\frac{(-1)^{n-1}}{n}\,x^n$ &nbsp;($-1\lt x\le1$)</li>
+    <li>$(1+x)^\alpha=\displaystyle\sum_{n\ge0}\binom{\alpha}{n}x^n$ &nbsp;($|x|\lt1$)</li>
+  </ol>
+</div>
+
+<div class="box thm">
+  <span class="tag">성질</span><span class="title">적률생성함수의 테일러 전개</span>
+  $$M_X(t)=E(e^{tX})=\sum_r\frac{t^r}{r!}E(X^r),\qquad M_X^{(r)}(0)=E(X^r).$$
+</div>
+
+<!-- ================= 0.5 ================= -->
+<h2 class="sub"><span class="no">0.5</span>다변량 미분과 그라디언트 <span class="en">multivariable differentiation and the gradient</span></h2>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">편도함수 <span class="en">partial derivative</span></span>
+  $$\frac{\partial f}{\partial x_i}=\lim_{h\to0}\frac{f(\dots,x_i+h,\dots)-f(\dots,x_i,\dots)}{h}.$$
+</div>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">그라디언트와 방향도함수 <span class="en">gradient and directional derivative</span></span>
+  $$\nabla f=\Big(\frac{\partial f}{\partial x_1},\ \frac{\partial f}{\partial x_2},\ \dots,\ \frac{\partial f}{\partial x_n}\Big),
+  \qquad D_{\mathbf u}f=\nabla f\cdot\mathbf u.$$
+  <p>$\nabla f$ 는 등고선에 수직이고 함숫값이 가장 빠르게 커지는 방향이며, 그 최대 변화율이 $\|\nabla f\|$.
+  극대·극소에서는 $\nabla f=\mathbf 0$ (임계점).</p>
+</div>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">헤시안 행렬 <span class="en">Hessian matrix</span></span>
+  $$H_f(\mathbf x)=\left[\frac{\partial^2 f}{\partial x_i\,\partial x_j}\right]_{n\times n}
+  =\begin{bmatrix}
+    \dfrac{\partial^2 f}{\partial x_1^2}&\cdots&\dfrac{\partial^2 f}{\partial x_1\partial x_n}\\
+    \vdots&\ddots&\vdots\\
+    \dfrac{\partial^2 f}{\partial x_n\partial x_1}&\cdots&\dfrac{\partial^2 f}{\partial x_n^2}
+  \end{bmatrix}$$
+  <p>$H_f=\nabla(\nabla f)$, 곧 $\nabla f$ 의 야코비 행렬.</p>
+</div>
+
+<div class="box thm">
+  <span class="tag">성질</span><span class="title">헤시안의 대칭성</span>
+  <p>2차 편도함수가 연속이면</p>
+  $$\frac{\partial^2 f}{\partial x_i\,\partial x_j}=\frac{\partial^2 f}{\partial x_j\,\partial x_i}
+  \quad\Longrightarrow\quad H_f=H_f^{T}.$$
+  <p>헤시안은 실대칭행렬이라 고유값이 모두 실수이고 직교행렬로 대각화된다.</p>
+</div>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">정부호성 <span class="en">definiteness</span></span>
+  <p>대칭행렬 $A$ 와 임의의 $\mathbf h\ne\mathbf 0$ 에 대하여</p>
+  <ol class="props">
+    <li>양의정부호<span class="en">positive definite</span>: 항상 $\mathbf h^{T}A\mathbf h\gt0$ (모든 고유값이 양수)</li>
+    <li>음의정부호<span class="en">negative definite</span>: 항상 $\mathbf h^{T}A\mathbf h\lt0$ (모든 고유값이 음수)</li>
+    <li>부정부호<span class="en">indefinite</span>: 양수도 음수도 됨 (양·음 고유값이 섞임)</li>
+  </ol>
+</div>
+
+<div class="box thm">
+  <span class="tag">정리</span><span class="title">2차 판정 <span class="en">second derivative test</span></span>
+  <p>$\nabla f(\mathbf x_0)=\mathbf 0$ 인 임계점 $\mathbf x_0$ 에서 $H=H_f(\mathbf x_0)$ 가</p>
+  <ol class="props">
+    <li>양의정부호면 극소점</li>
+    <li>음의정부호면 극대점</li>
+    <li>부정부호면 안장점<span class="en">saddle point</span></li>
+    <li>고유값에 $0$ 이 섞여 있으면(준정부호) 판정 불가</li>
+  </ol>
+</div>
+
+<div class="box thm">
+  <span class="tag">공식</span><span class="title">2변수 함수의 2차 판정</span>
+  <p>$H=\begin{bmatrix}f_{xx}&f_{xy}\\f_{xy}&f_{yy}\end{bmatrix}$, $\det H=f_{xx}f_{yy}-f_{xy}^2$ 일 때</p>
+  <ol class="props">
+    <li>$\det H\gt0$ 이고 $f_{xx}\gt0$ → 극소</li>
+    <li>$\det H\gt0$ 이고 $f_{xx}\lt0$ → 극대</li>
+    <li>$\det H\lt0$ → 안장점</li>
+    <li>$\det H=0$ → 판정 불가</li>
+  </ol>
+</div>
+
+<div class="box thm">
+  <span class="tag">성질</span><span class="title">통계에서 헤시안이 나오는 자리</span>
+  <ol class="props">
+    <li>최대가능도추정: $\nabla l=\mathbf 0$ 의 해에서 헤시안이 음의정부호여야 최대점 (모수 하나면 $l''(\hat\theta)\lt0$)</li>
+    <li>피셔 정보행렬: $I(\boldsymbol\theta)=-E\big[H_l(\boldsymbol\theta)\big]$, 모수 하나면 $I(\theta)=-E\big[l''(\theta)\big]$</li>
+    <li>점근적 정규성: $-\tfrac1n l''(\theta_0)\xrightarrow{\ p\ }I(\theta_0)$ 가 점근분산 $1/I(\theta_0)$ 을 만든다</li>
+    <li>최소제곱법: $Q(\boldsymbol\beta)=\|\mathbf y-X\boldsymbol\beta\|^2$ 의 헤시안은 $2X^{T}X$; $X$ 의 열이 선형독립이면 양의정부호라 정규방정식의 해가 유일한 최소점</li>
+  </ol>
+</div>
+
+<div class="box thm">
+  <span class="tag">정리</span><span class="title">다변수 연쇄법칙 <span class="en">chain rule</span></span>
+  <p>$x=x(t),\,y=y(t)$ 일 때</p>
+  $$\frac{d}{dt}f(x(t),y(t))=\frac{\partial f}{\partial x}x'(t)+\frac{\partial f}{\partial y}y'(t)=\nabla f\cdot(x',y').$$
+</div>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">야코비 행렬 <span class="en">Jacobian matrix</span></span>
+  <p>$\mathbf g=(g_1,\dots,g_n):\mathbb R^n\to\mathbb R^n$ 에 대해</p>
+  $$J=\Big[\frac{\partial g_i}{\partial x_j}\Big]_{n\times n},\qquad \det J\ (\text{야코비안}).$$
+</div>
+
+<div class="box thm">
+  <span class="tag">성질</span><span class="title">행렬식과 부피 배율</span>
+  <p>선형사상 $A$ 는 단위정육면체를 부피 $|\det A|$ 의 평행육면체로 보낸다. 비선형 변환은 국소적으로 $J$ 로
+  선형근사되어 작은 부피조각이 $|\det J|$ 배가 되므로 $dx\,dy=|\det J|\,du\,dv$.</p>
+</div>
+
+<!-- ================= 0.6 ================= -->
+<h2 class="sub"><span class="no">0.6</span>삼각부등식 <span class="en">triangle inequality</span></h2>
+
+<div class="box thm">
+  <span class="tag">성질</span><span class="title">삼각부등식</span>
+  $$|a+b|\le|a|+|b|,\qquad \|\mathbf x+\mathbf y\|\le\|\mathbf x\|+\|\mathbf y\|.$$
+  <p>일반화: $\big|\sum_i a_i\big|\le\sum_i|a_i|$.</p>
+</div>
+
+<div class="box thm">
+  <span class="tag">성질</span><span class="title">역삼각부등식 <span class="en">reverse triangle inequality</span></span>
+  $$\big|\,|a|-|b|\,\big|\le|a-b|.$$
+</div>
+
+<div class="box thm">
+  <span class="tag">성질</span><span class="title">적분·기댓값 형태의 삼각부등식</span>
+  $$\Big|\int f(x)\,dx\Big|\le\int|f(x)|\,dx,\qquad |E(X)|\le E\big(|X|\big).$$
+</div>
+
+<!-- ================= 0.7 ================= -->
+<h2 class="sub"><span class="no">0.7</span>이차식과 판별식 <span class="en">quadratic expressions and the discriminant</span></h2>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">판별식 <span class="en">discriminant</span></span>
+  <p>이차식 $at^2+bt+c$ ($a\ne0$) 의 판별식은 $D=b^2-4ac$.</p>
+</div>
+
+<div class="box thm">
+  <span class="tag">성질</span><span class="title">판별식과 근의 개수</span>
+  <ol class="props">
+    <li>$D\gt0$: 서로 다른 두 실근</li>
+    <li>$D=0$: 중근(한 실근)</li>
+    <li>$D\lt0$: 실근 없음</li>
+  </ol>
+</div>
+
+<div class="box thm">
+  <span class="tag">성질</span><span class="title">이차식의 부호</span>
+  <p>$a\gt0$ 이면</p>
+  $$at^2+bt+c\ge0\ \ (\text{모든 } t)\iff D=b^2-4ac\le0.$$
+  <p>$a\lt0$ 이면 같은 조건이 “항상 $\le0$” 과 동치.</p>
+</div>
+
+<div class="box thm">
+  <span class="tag">성질</span><span class="title">코시–슈바르츠 부등식 <span class="en">Cauchy–Schwarz inequality</span></span>
+  $$[E(XY)]^2\le E(X^2)E(Y^2).$$
+</div>
+
+<!-- ================= 0.8 ================= -->
+<h2 class="sub"><span class="no">0.8</span>란다우 점근 표기법 <span class="en">Landau asymptotic notation</span></h2>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">빅 오 <span class="en">big-O</span></span>
+  <p>$x\to x_0$ ($x_0$ 는 실수 또는 $\pm\infty$)일 때</p>
+  $$f(x)=O\big(g(x)\big)\iff\limsup_{x\to x_0}\left|\frac{f(x)}{g(x)}\right|\lt\infty,$$
+  <p>즉 $x_0$ 근방에서 $|f(x)|\le M\,|g(x)|$ 인 양의 상수 $M$ 이 존재.</p>
+</div>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">리틀 오 <span class="en">little-o</span></span>
+  $$f(x)=o\big(g(x)\big)\iff\lim_{x\to x_0}\frac{f(x)}{g(x)}=0.$$
+</div>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">점근적 동치 <span class="en">asymptotic equivalence</span></span>
+  $$f(x)\sim g(x)\iff\lim_{x\to x_0}\frac{f(x)}{g(x)}=1
+  \iff f(x)=g(x)+o\big(g(x)\big).$$
+</div>
+
+<div class="box thm">
+  <span class="tag">성질</span><span class="title">란다우 표기의 기본 연산</span>
+  <ol class="props">
+    <li>$o\big(g(x)\big)\subset O\big(g(x)\big)$ (역은 성립하지 않음)</li>
+    <li>$O(g)+O(g)=O(g)$, $o(g)+o(g)=o(g)$</li>
+    <li>$O(g_1)\cdot O(g_2)=O(g_1g_2)$, $O(g_1)\cdot o(g_2)=o(g_1g_2)$</li>
+    <li>$c\,O(g)=O(g)$ ($c\ne0$)</li>
+    <li>$x\to0$ 이면 $x^2=o(x)$, $x\to\infty$ 이면 $x=o(x^2)$ — 극한점 $x_0$ 를 반드시 명시</li>
+  </ol>
+  <p>$f=O(g)$ 는 “$f$ 가 집합 $O(g)$ 에 속한다”는 뜻으로, $O(g)=f$ 처럼 좌우를 바꿔 쓰지 않는다.</p>
+</div>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">확률적 유계 $O_P$ <span class="en">bounded in probability</span></span>
+  $$\begin{aligned}
+    X_n=O_P(a_n)\iff\ &\forall\varepsilon\gt0,\ \exists M_\varepsilon\lt\infty,\ \exists N_\varepsilon
+    \ \text{s.t.}\\
+    &P\!\left(\left|\frac{X_n}{a_n}\right|\gt M_\varepsilon\right)\lt\varepsilon
+    \qquad(\forall n\ge N_\varepsilon)
+  \end{aligned}$$
+</div>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">$0$ 으로의 확률수렴 $o_P$ <span class="en">convergence in probability to zero</span></span>
+  $$\begin{aligned}
+    X_n=o_P(a_n)&\iff\forall\varepsilon\gt0,\
+    \lim_{n\to\infty}P\!\left(\left|\frac{X_n}{a_n}\right|\gt\varepsilon\right)=0\\
+    &\iff\frac{X_n}{a_n}\ \xrightarrow{\ p\ }\ 0
+  \end{aligned}$$
+</div>
+
+<div class="box thm">
+  <span class="tag">성질</span><span class="title">확률적 표기의 자주 쓰는 형태</span>
+  <ol class="props">
+    <li>$X_n=o_P(1)\iff X_n\xrightarrow{p}0$</li>
+    <li>$X_n=O_P(1)$: $X_n$ 이 발산하지 않음; 분포수렴하는 열은 항상 $O_P(1)$</li>
+    <li>일치추정량<span class="en">consistency</span>: $\hat\theta_n-\theta=o_P(1)$</li>
+    <li>$\sqrt n$-일치추정량<span class="en">$\sqrt n$-consistency</span>: $\hat\theta_n-\theta=O_P(n^{-1/2})$</li>
+  </ol>
+</div>
+
+<div class="box thm">
+  <span class="tag">공식</span><span class="title">델타 방법의 1차 전개</span>
+  $$g(X_n)=g(\theta)+g'(\theta)(X_n-\theta)+o_P\big(|X_n-\theta|\big).$$
+  <p>$\sqrt n\,(X_n-\theta)=O_P(1)$ 이면 잔차항은 $o_P(n^{-1/2})$.</p>
+</div>
+
+</body>
+</html>

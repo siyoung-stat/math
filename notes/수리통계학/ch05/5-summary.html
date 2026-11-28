@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5장 · 요약노트</title>
+<link rel="stylesheet" href="../../../assets/note.css">
+<script>
+  MathJax = {
+    tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+    output: { font: 'mathjax-fira', mtextInheritFont: true, linebreaks: { inline: false } },
+    svg: { fontCache: 'global' }
+  };
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-svg.js"></script>
+</head>
+<body>
+
+<header class="doc">
+  <a class="home" href="../../../index.html">⌂ 홈</a>
+  <div class="ch">수리통계학 · 5장 가설검정</div>
+  <h1><span class="no">요약</span>5장 요약노트 <span class="en">chapter summary</span></h1>
+</header>
+
+<!-- ================= 5.1 ================= -->
+<h2 class="sub">통계적 가설 <span class="en">statistical hypothesis</span></h2>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">통계적 가설 · 단순가설 · 복합가설</span>
+  <ol class="props">
+    <li><b>통계적 가설</b>: 모집단의 성질(흔히 확률변수의 분포)에 대한 단정이나 추측의 표현.</li>
+    <li><b>단순가설</b><span class="en">simple hypothesis</span>: 가설이 확률분포를 완전히 결정하는 경우.</li>
+    <li><b>복합가설</b><span class="en">composite hypothesis</span>: 그렇지 않은 경우.</li>
+  </ol>
+  $$\text{가설이 참일 때 가능한 분포의 개수}
+  \begin{cases}
+    1\ \text{개} & \rightarrow\ \text{단순}\\
+    2\ \text{개 이상} & \rightarrow\ \text{복합}
+  \end{cases}$$
+</div>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">귀무가설과 대립가설</span>
+  <ol class="props">
+    <li><b>귀무가설</b> $H_0$: 지금까지 알려진 사실 또는 주장으로, 특별한 사유가 없으면 받아들이는 가설.</li>
+    <li><b>대립가설</b> $H_1$: 알려진 것과 다른 주장으로, 이를 뒷받침할 증거가 있어야만 받아들이는 가설.</li>
+  </ol>
+</div>
+
+<h2 class="sub">검정통계량과 기각영역 <span class="en">test statistic and rejection region</span></h2>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">검정통계량 · 기각영역</span>
+  <ol class="props">
+    <li><b>검정통계량</b>: 랜덤표본 $X_1,\dots,X_n$ 에 근거하여 가설에 대한 증거를 살펴볼 때 쓰는 통계량.</li>
+    <li><b>기각영역</b><span class="en">rejection region, critical region</span> $C$: 귀무가설을 기각하게 되는
+      검정통계량의 값을 가지는 표본공간의 부분집합.</li>
+  </ol>
+</div>
+
+<h2 class="sub">두 가지 오류와 유의수준 <span class="en">type 1 error, type 2 error and significance level</span></h2>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">제1종 오류 · 제2종 오류</span>
+  <div class="scroll">
+  <table class="data">
+    <tr><th></th><th>$H_0$ 가 참</th><th>$H_1$ 이 참</th></tr>
+    <tr><th>$H_0$ 를 기각하지 않음</th><td>올바른 결정</td><td><b>제2종 오류</b></td></tr>
+    <tr><th>$H_0$ 를 기각함</th><td><b>제1종 오류</b></td><td>올바른 결정</td></tr>
+  </table>
+  </div>
+  <ol class="props">
+    <li><b>제1종 오류</b>: $H_0$ 가 참인데 기각하는 오류.</li>
+    <li><b>제2종 오류</b>: $H_0$ 가 참이 아닌데 기각하지 않는 오류.</li>
+  </ol>
+</div>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">유의수준 $\alpha$ 와 제2종 오류 확률 $\beta$</span>
+  $$\alpha=P(\text{제1종 오류})=P(H_0\text{를 기각함}\mid H_0)\tag{5.1}$$
+  $$\beta=P(\text{제2종 오류})=P(H_0\text{를 기각하지 않음}\mid H_1)\tag{5.2}$$
+  <p>기각영역 $C$ 에 대하여 유의수준은</p>
+  $$\begin{aligned}
+    &P\big[(X_1,\dots,X_n)\in C\mid H_0\big]\\
+    &\quad=\begin{cases}
+      \displaystyle\int\!\cdots\!\int_C f(x_1,\dots,x_n\mid H_0)\,dx_1\cdots dx_n, & \text{연속형}\\[6pt]
+      \displaystyle\sum_{(x_1,\dots,x_n)\in C} f(x_1,\dots,x_n\mid H_0), & \text{이산형}
+    \end{cases}
+  \end{aligned}$$
+</div>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">0–1 손실함수로 본 두 오류</span>
+  $$L(H_i;H_j)=\begin{cases}0, & i=j\\ 1, & i\ne j\end{cases}\qquad(i,j=0,1)$$
+  $$E\big[L(H_1;H_0)\big]=P[\text{제1종 오류}],\qquad
+    E\big[L(H_0;H_1)\big]=P[\text{제2종 오류}]$$
+</div>
+
+<h2 class="sub">검정력함수 <span class="en">power function</span></h2>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">검정력함수</span>
+  <p>기각영역이 $C$ 인 검정의 검정력함수(귀무가설을 기각하는 확률):</p>
+  $$\pi(\theta)=P\big[(X_1,X_2,\dots,X_n)\in C\mid\theta\big]$$
+  <p>주어진 $\theta$ 에서의 값 $\pi(\theta)$ 를 그 $\theta$ 에서의 <b>검정력</b><span class="en">power</span>이라 한다.</p>
+</div>
+
+<div class="box thm">
+  <span class="tag">성질</span><span class="title">검정력함수의 두 기준점</span>
+  <ol class="props">
+    <li>$\theta$ 가 단순대립가설의 값 $\theta_1$ 이면 $\pi(\theta_1)=1-\beta$.</li>
+    <li>$\theta$ 가 단순귀무가설의 값 $\theta_0$ 이면 $\pi(\theta_0)=\alpha$.</li>
+  </ol>
+</div>
+
+<h2 class="sub">유의확률 <span class="en">p-value (observed significance level)</span></h2>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">유의확률($p-$값)</span>
+  <p>귀무가설 $H_0$ 가 참일 때, 관측된 값 또는 그보다 <b>대립가설 방향으로 더 극단적인</b> 값이 나올 확률.
+  관측된 유의수준이라고도 하며, $H_0$ 를 기각할 수 있는 최소의 유의수준이다.</p>
+  $$\text{예: }H_1:\mu\gt100,\ \bar x=105\ \Rightarrow\ p=P(\overline X\ge105\mid\mu=100)$$
+  <p>$p\lt\alpha$ 이면 $H_0$ 를 기각한다.</p>
+</div>
+
+<!-- ================= 5.2 ================= -->
+<h2 class="sub">최강력 검정법 <span class="en">most powerful test</span></h2>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">최강력 기각영역</span>
+  <p>$H_0:\theta=\theta_0$ 대 $H_1:\theta=\theta_1$ 에 대한 기각영역 $C^*$ (검정력함수 $\pi^*$)가 다음을 만족하면
+  유의수준 $\alpha$ 인 <b>최강력 검정법의 기각영역</b>이다.</p>
+  <ol class="props">
+    <li>$\pi^*(\theta_0)=\alpha$.</li>
+    <li>유의수준 $\alpha$ 인 임의의 기각영역 $C$ 의 검정력함수 $\pi$ 에 대하여 $\pi^*(\theta_1)\ge\pi(\theta_1)$.</li>
+  </ol>
+</div>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">가능도와 가능도비</span>
+  $$L(\theta;x_1,\dots,x_n)=f(x_1,\dots,x_n;\theta)$$
+  $$LR(\theta,\theta';x_1,\dots,x_n)=\frac{L(\theta;x_1,\dots,x_n)}{L(\theta';x_1,\dots,x_n)}$$
+</div>
+
+<div class="box thm">
+  <span class="tag">정리</span><span class="title">네이만–피어슨 정리</span>
+  <p>$H_0:\theta=\theta_0$ 대 $H_1:\theta=\theta_1$ 에서 표본공간의 부분집합 $C^*$ 가 어떤 상수 $k\gt0$ 에 대하여</p>
+  <ol class="props">
+    <li>$(x_1,\dots,x_n)\in C^*$ 이면 $\dfrac{L(\theta_0;x_1,\dots,x_n)}{L(\theta_1;x_1,\dots,x_n)}\le k$,</li>
+    <li>$(x_1,\dots,x_n)\notin C^*$ 이면 $LR(\theta_0,\theta_1)\ge k$,</li>
+    <li>$P\big[(X_1,\dots,X_n)\in C^*\mid\theta_0\big]=\alpha$</li>
+  </ol>
+  <p>를 만족하면, $C^*$ 는 유의수준 $\alpha$ 인 최강력 검정법의 기각영역이다.</p>
+</div>
+
+<div class="box thm">
+  <span class="tag">공식</span><span class="title">대표적인 최강력 기각영역</span>
+  <ol class="props">
+    <li>$X\sim B(n,p)$, $H_0:p=p_0$ 대 $H_1:p=p_1(\gt p_0)$:
+      $$C^*=\{x:x\ge k_2\},\qquad P(X\ge i)=\sum_{x=i}^{n}\binom{n}{x}p_0^{\,x}(1-p_0)^{n-x}$$</li>
+    <li>$\mathrm{EXP}(\lambda)$, $H_0:\lambda=\lambda_0$ 대 $H_1:\lambda=\lambda_1(\gt\lambda_0)$:
+      $$C=\Big\{\textstyle\sum x_i\ge\tfrac{\lambda_0}{2}\chi^2_\alpha(2n)\Big\},\qquad
+        \frac{2\sum X_i}{\lambda_0}\sim\chi^2(2n)$$
+      $$\pi(\lambda_1)=1-F\big((\lambda_0/\lambda_1)\chi^2_\alpha(2n)\big)\quad(F:\ \chi^2(2n)\ \text{의 cdf})$$</li>
+    <li>$N(\mu,1)$, $H_0:\mu=\mu_0$ 대 $H_1:\mu=\mu_1(\gt\mu_0)$:
+      $$C=\Big\{\bar x_n\ge\mu_0+\frac{z_\alpha}{\sqrt n}\Big\}\tag{5.7}$$
+      $$\pi(\mu_1)=1-\Phi\big[\sqrt n(\mu_0-\mu_1)+z_\alpha\big]$$</li>
+  </ol>
+</div>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">단측검정과 양측검정</span>
+  <ol class="props">
+    <li><b>단측검정</b><span class="en">one-sided test</span>: 기각영역이 한쪽 꼬리부분에 있는 검정법.
+      대립가설의 부등호 방향이 반대이면 기각영역의 방향도 반대가 된다.</li>
+    <li><b>양측검정</b><span class="en">two-sided test</span>: $H_0:\theta=\theta_0$ 대 양측 대립가설
+      $H_1:\theta\ne\theta_0$ 에서 기각영역이 검정통계량의 양쪽 꼬리부분인 검정법.</li>
+  </ol>
+</div>
+
+<h2 class="sub">균일최강력 검정법 <span class="en">uniformly most powerful test</span></h2>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">균일최강력 기각영역</span>
+  <p>$H_0:\theta\in\Omega_0$ 대 $H_1:\theta\in\Omega-\Omega_0$ 에 대한 기각영역 $C^*$ (검정력함수 $\pi^*$)가 다음을
+  만족하면 유의수준 $\alpha$ 인 <b>균일최강력 검정법의 기각영역</b>이다.</p>
+  <ol class="props">
+    <li>$\max\{\pi^*(\theta)\mid\theta\in\Omega_0\}=\alpha$.</li>
+    <li>유의수준 $\alpha$ 인 임의의 기각영역의 검정력함수 $\pi$ 에 대하여
+      모든 $\theta\in\Omega-\Omega_0$ 에서 $\pi^*(\theta)\ge\pi(\theta)$.</li>
+  </ol>
+  <p>네이만–피어슨 정리로 구한 기각영역이 특정 $\theta_1$ 에 의존하지 않으면 균일최강력 검정법이 된다.</p>
+</div>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">단조가능도비</span>
+  <p>가능도비 $LR(\theta_1,\theta_2;x_1,\dots,x_n)=\dfrac{L(\theta_1)}{L(\theta_2)}$ 가 $\theta_1\lt\theta_2$ 에 대하여
+  통계량 $T(x_1,\dots,x_n)$ 의 비감소함수 또는 비증가함수이면, $L(\theta)$ 가 $T$ 에 대하여
+  <b>단조가능도비를 갖는다</b>고 한다.</p>
+</div>
+
+<div class="box thm">
+  <span class="tag">정리</span><span class="title">단조가능도비에 의한 단측 균일최강력 검정</span>
+  <p>$L(\theta)$ 가 통계량 $T$ 에 대해 (비증가하는) 단조가능도비 성질을 가지면 유의수준 $\alpha$ 인 균일최강력 검정법은</p>
+  <ol class="props">
+    <li>$H_0:\theta\le\theta_0$ 대 $H_1:\theta\gt\theta_0$:
+      $C=\{T(x_1,\dots,x_n)\ge k\}$, $\ P\big[T\ge k\mid\theta_0\big]=\alpha$.</li>
+    <li>$H_0:\theta\ge\theta_0$ 대 $H_1:\theta\lt\theta_0$:
+      $C=\{T(x_1,\dots,x_n)\le k\}$, $\ P\big[T\le k\mid\theta_0\big]=\alpha$.</li>
+  </ol>
+  <p>$T$ 에 대해 비감소하는 경우에는 $-T$ 가 비증가하므로 같은 논리를 적용한다.</p>
+</div>
+
+<div class="box thm">
+  <span class="tag">공식</span><span class="title">분포별 단조가능도비 통계량과 단측 균일최강력 기각영역</span>
+  <div class="scroll">
+  <table class="data">
+    <tr><th>분포</th><th>$T$</th><th>가설</th><th>기각영역</th></tr>
+    <tr><td>$B(n,p)$</td><td>$X$</td><td>$p\le p_0$ 대 $p\gt p_0$</td><td>$x\ge k$, $P(X\ge k\mid p_0)=\alpha$</td></tr>
+    <tr><td>$\mathrm{EXP}(\lambda)$</td><td>$\sum X_i$</td><td>$\lambda\le\lambda_0$ 대 $\lambda\gt\lambda_0$</td><td>$\sum x_i\ge\tfrac{\lambda_0}{2}\chi^2_\alpha(2n)$</td></tr>
+    <tr><td>$\mathrm{POI}(\lambda)$</td><td>$\sum X_i$</td><td>$\lambda\le\lambda_0$ 대 $\lambda\gt\lambda_0$</td><td>$\sum x_i\ge k$, $\alpha=P(\sum X_i\ge k\mid\lambda_0)$</td></tr>
+    <tr><td>$N(\mu,1)$</td><td>$\sum X_i$</td><td>$\mu\le\mu_0$ 대 $\mu\gt\mu_0$</td><td>$\sum x_i\ge n\mu_0+\sqrt n\,z_\alpha$</td></tr>
+    <tr><td>$N(0,\theta)$</td><td>$\sum X_i^2$</td><td>$\theta=\theta'$ 대 $\theta\gt\theta'$</td><td>$\sum x_i^2/\theta'\ge\chi^2_\alpha(n)$</td></tr>
+  </table>
+  </div>
+</div>
+
+<div class="box thm">
+  <span class="tag">공식</span><span class="title">이항분포 기각영역의 정규근사</span>
+  <p>$C=\{x:x\ge k\}$, $P(X\ge k\mid p_0)=\alpha$ 에서 중심극한정리에 의해</p>
+  $$k=np_0+z_\alpha\sqrt{np_0(1-p_0)}$$
+</div>
+
+<h2 class="sub">검정력과 표본크기 <span class="en">power and sample size</span></h2>
+
+<div class="box thm">
+  <span class="tag">공식</span><span class="title">정규 모평균 단측검정의 검정력함수</span>
+  <p>$\sigma^2$ 기지, $H_0:\mu\le\mu_0$ 대 $H_1:\mu\gt\mu_0$, 기각영역 $\bar x_n\ge\mu_0+z_\alpha\sigma/\sqrt n$ 일 때</p>
+  $$\pi(\mu)=1-\Phi\Big[\frac{\sqrt n(\mu_0-\mu)}{\sigma}+z_\alpha\Big]\tag{5.10}$$
+</div>
+
+<div class="box thm">
+  <span class="tag">공식</span><span class="title">표본크기의 결정</span>
+  <p>위 검정에서 $\mu=\mu_1(\gt\mu_0)$ 일 때 제2종 오류 확률이 $\beta$ 이하(검정력 $1-\beta$ 이상)가 되려면</p>
+  $$1-\pi(\mu_1)=\Phi\!\left[\frac{\sqrt n(\mu_0-\mu_1)}{\sigma}+z_\alpha\right]\le\beta$$
+  $$n\ \ge\ \left\{\frac{z_\alpha+z_\beta}{\,(\mu_0-\mu_1)/\sigma\,}\right\}^{\!2}$$
+</div>
+
+<h2 class="sub">양측검정과 비편향 검정법 <span class="en">two-sided test and unbiased test</span></h2>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">비편향 검정 · 균일최강력 비편향 검정법</span>
+  <p>양측검정에는 일반적으로 균일최강력 검정법이 없다. 이때 다음 조건을 만족하는 검정을 <b>비편향 검정</b>이라 한다.</p>
+  $$\max\{\pi(\theta):\theta\in\Omega_0\}\ \le\ \min\{\pi(\theta):\theta\in\Omega-\Omega_0\}\tag{5.11}$$
+  <p>비편향 검정 중 검정력이 가장 뛰어난 검정법을 <b>균일최강력 비편향 검정법</b>이라 한다.</p>
+</div>
+
+<!-- ================= 5.3 ================= -->
+<h2 class="sub">일반화 가능도비 검정 <span class="en">generalized likelihood ratio test</span></h2>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">일반화 가능도비</span>
+  <p>$H_0:\theta\in\Omega_0$ 대 $H_1:\theta\in\Omega_1(=\Omega-\Omega_0)$ 에 대하여</p>
+  $$\Lambda(x_1,\dots,x_n)
+    =\frac{\max_{\theta\in\Omega_0}L(\theta;x_1,\dots,x_n)}
+           {\max_{\theta\in\Omega}L(\theta;x_1,\dots,x_n)}
+    =\frac{L(\hat\theta_0)}{L(\hat\theta_n)}$$
+  <p>$\hat\theta_n$ 은 $\Omega$ 전체에서의 최대가능도 추정량, $\hat\theta_0$ 은 귀무가설 조건하의 최대가능도 추정량.</p>
+  $$0\lt\Lambda\le1$$
+</div>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">일반화 가능도비 검정법</span>
+  <p>유의수준 $\alpha$ 인 일반화 가능도비 검정법은 $0\lt\Lambda\le\lambda^*$ 이면 $H_0$ 를 기각한다. 단,</p>
+  $$\max P(0\lt\Lambda\le\lambda^*\mid H_0)=\alpha,\qquad 0\lt\lambda^*\lt1.$$
+  <p>$\Lambda$ 의 귀무분포 $f(\lambda\mid H_0)$ 를 알면 $\alpha=\int_0^{\lambda^*}f(\lambda\mid H_0)\,d\lambda$,
+  모르면 $\Lambda$ 의 단조변환꼴 통계량의 귀무분포를 이용한다.</p>
+</div>
+
+<h2 class="sub">일반화 가능도비로 유도되는 검정법 <span class="en">tests derived from the generalized likelihood ratio</span></h2>
+
+<div class="box thm">
+  <span class="tag">공식</span><span class="title">균등분포 $U(0,\theta)$ 의 단측검정</span>
+  <p>$H_0:\theta=\theta_0$ 대 $H_1:\theta\lt\theta_0$:</p>
+  $$\Lambda=\left[\frac{X_{(n)}}{\theta_0}\right]^{n},\qquad
+    \text{기각영역 }\ W=\frac{X_{(n)}}{\theta_0}\le\alpha^{1/n}$$
+  <p>이는 $X_{(n)}$ 에 대한 단조가능도비로 얻는 균일최강력 기각영역 $x_{(n)}\le\theta_0\alpha^{1/n}$ 과 같다.</p>
+</div>
+
+<div class="box thm">
+  <span class="tag">공식</span><span class="title">양측 $Z$ 검정 ($\sigma^2$ 기지)</span>
+  <p>$N(\mu,\sigma^2)$, $H_0:\mu=\mu_0$ 대 $H_1:\mu\ne\mu_0$ (균일최강력 검정법은 존재하지 않음):</p>
+  $$\Lambda=\exp\left(-\frac{n}{2\sigma^2}(\overline X_n-\mu_0)^2\right)$$
+  $$\bar x_n\ge\mu_0+z_{\alpha/2}\frac{\sigma}{\sqrt n}
+    \quad\text{또는}\quad \bar x_n\le\mu_0-z_{\alpha/2}\frac{\sigma}{\sqrt n}$$
+</div>
+
+<div class="box thm">
+  <span class="tag">공식</span><span class="title">스튜던트 $t$ 검정 ($\sigma^2$ 미지)</span>
+  <p>$N(\mu,\sigma^2)$, $H_0:\mu=\mu_0$ 대 $H_1:\mu\ne\mu_0$ (5.13):</p>
+  $$\Lambda=\left[\frac{\sum(X_i-\overline X_n)^2}{\sum(X_i-\mu_0)^2}\right]^{n/2}
+    =\left[1+\frac{T^2}{n-1}\right]^{-n/2}$$
+  $$T=\frac{\overline X_n-\mu_0}{S_n/\sqrt n}\ \overset{H_0}{\sim}\ t(n-1),\qquad
+    S_n^2=\frac{\sum(X_i-\overline X_n)^2}{n-1}$$
+  <ol class="props">
+    <li>양측: $T\le-t_{\alpha/2}(n-1)$ 또는 $T\ge t_{\alpha/2}(n-1)$.</li>
+    <li>단측 $H_0:\mu\le\mu_0$ 대 $H_1:\mu\gt\mu_0$ ($\alpha\lt1/2$): $T\ge t_\alpha(n-1)$.</li>
+  </ol>
+</div>
+
+<div class="box thm">
+  <span class="tag">공식</span><span class="title">단측 $t$ 검정의 검정력과 비중심 $t$ 분포</span>
+  <p>$\delta=\sqrt n(\mu-\mu_0)/\sigma$, $Z=\dfrac{\overline X_n-\mu}{\sigma/\sqrt n}\sim N(0,1)$,
+  $V=(n-1)S^2/\sigma^2\sim\chi^2(n-1)$ ($Z$ 와 $V$ 독립)일 때</p>
+  $$\pi(\mu)=P\!\left[\frac{Z+\delta}{\sqrt{V/(n-1)}}\ge t_\alpha(n-1)\right]$$
+  <p>$\dfrac{Z+\delta}{\sqrt{V/(n-1)}}$ 는 자유도 $n-1$, 비중심모수 $\delta$ 인 <b>비중심 $t$ 분포</b>를 따른다
+  ($\delta=0$ 이면 $t(n-1)$).</p>
+</div>
+
+<div class="box thm">
+  <span class="tag">공식</span><span class="title">모분산의 카이제곱 검정</span>
+  <p>$N(\mu,\sigma^2)$, $H_0:\sigma^2=\sigma_0^{\,2}$ 대 $H_1:\sigma^2\ne\sigma_0^{\,2}$ (5.14),
+  $W=\hat\sigma^2/\sigma_0^{\,2}$, $\hat\sigma^2=\sum(X_i-\overline X_n)^2/n$:</p>
+  $$\Lambda=W^{n/2}\exp\left(-\frac n2 W+\frac n2\right),\qquad
+    \Lambda\le\lambda^*\iff W\exp(-W)\le c^*$$
+  $$\frac{n\hat\sigma^2}{\sigma_0^{\,2}}=\frac{\sum(X_i-\overline X_n)^2}{\sigma_0^{\,2}}\ \overset{H_0}{\sim}\ \chi^2(n-1)$$
+  <ol class="props">
+    <li>양측(양쪽 꼬리 $\alpha/2$ 씩):
+      $$\frac{\sum(X_i-\overline X_n)^2}{\sigma_0^{\,2}}\le\chi^2_{1-\alpha/2}(n-1)
+        \quad\text{또는}\quad
+        \frac{\sum(X_i-\overline X_n)^2}{\sigma_0^{\,2}}\ge\chi^2_{\alpha/2}(n-1)$$</li>
+    <li>단측 $H_0:\sigma^2\le\sigma_0^{\,2}$ 대 $H_1:\sigma^2\gt\sigma_0^{\,2}$:
+      $$\frac{\sum(X_i-\overline X_n)^2}{\sigma_0^{\,2}}\ge\chi^2_\alpha(n-1)$$</li>
+  </ol>
+</div>
+
+<h2 class="sub">대표본 근사 — 윌크스 정리 <span class="en">Wilks' theorem</span></h2>
+
+<div class="box thm">
+  <span class="tag">정리</span><span class="title">윌크스 정리</span>
+  <p>최대가능도 추정량의 점근적 정규성과 같은 조건하에서, 귀무가설하에</p>
+  $$-2\log\Lambda(X_1,X_2,\dots,X_n)\ \xrightarrow{\ \text{근사}\ }\ \chi^2(k)$$
+  <p>$k$ = $\Omega$ 와 $\Omega_0$ 에서 제약 없이 자유로이 움직일 수 있는 모수 개수의 차이.
+  근사 기각영역은 $\{-2\log\Lambda\ge\chi^2_\alpha(k)\}$.</p>
+</div>
+
+<div class="box thm">
+  <span class="tag">공식</span><span class="title">베르누이 모비율의 양측검정</span>
+  <p>베르누이$(p)$, $H_0:p=p_0$ 대 $H_1:p\ne p_0$:</p>
+  $$\Lambda=\left(\frac{p_0}{\overline X_n}\right)^{n\overline X_n}
+     \left(\frac{1-p_0}{1-\overline X_n}\right)^{n-n\overline X_n}$$
+  <ol class="props">
+    <li>중심극한정리에 의한 근사 기각영역:
+      $$\begin{aligned}
+        &\overline X_n\le p_0-z_{\alpha/2}\sqrt{p_0(1-p_0)/n}\\
+        &\quad\text{또는}\quad \overline X_n\ge p_0+z_{\alpha/2}\sqrt{p_0(1-p_0)/n}
+      \end{aligned}$$</li>
+    <li>윌크스 정리에 의한 근사 기각영역: $-2\log\Lambda\ge\chi^2_\alpha(1)$.</li>
+  </ol>
+</div>
+
+</body>
+</html>
