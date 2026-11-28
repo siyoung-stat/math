@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>4장 · 요약노트</title>
+<link rel="stylesheet" href="../../../assets/note.css">
+<script>
+  MathJax = {
+    tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+    output: { font: 'mathjax-fira', mtextInheritFont: true, linebreaks: { inline: false } },
+    svg: { fontCache: 'global' }
+  };
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-svg.js"></script>
+</head>
+<body>
+
+<header class="doc">
+  <a class="home" href="../../../index.html">⌂ 홈</a>
+  <div class="ch">수리통계학 · 4장 추정</div>
+  <h1><span class="no">요약</span>4장 요약노트 <span class="en">chapter summary</span></h1>
+</header>
+
+<!-- ================= 4.1 ================= -->
+<h2 class="sub">4.1 적률추정법 <span class="en">method of moments</span></h2>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">통계량·추정량·추정값 (정의 4.1)</span>
+  <ol class="props">
+    <li>통계량: 미지의 모수를 포함하지 않는 랜덤표본의 함수 $T(X)=T(X_1,\dots,X_n)$.</li>
+    <li>추정량: $g(\theta)$ 를 추정하기 위해 사용하는 통계량 $T(X)$ (확률변수).</li>
+    <li>추정값: 표본값 $X_i=x_i$ 를 대입해 얻은 특정값 $T(x)=T(x_1,\dots,x_n)$ (수).</li>
+  </ol>
+</div>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">모적률과 표본적률</span>
+  <ol class="props">
+    <li>$r$ 차 모적률: $\mu_r'=E(X^r)$ — 모수로 된 식 $\mu_r'(\theta_1,\dots,\theta_k)$.</li>
+    <li>$r$ 차 표본적률: $\displaystyle m_r'=\frac1n\sum_{i=1}^n X_i^{\,r}$ — 자료로 계산되는 수.</li>
+  </ol>
+</div>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">적률추정량</span>
+  <p>모수 $\theta=(\theta_1,\dots,\theta_k)$ 에 대하여 낮은 차수부터 $k$ 개의 연립방정식</p>
+  $$m_j'=\mu_j'(\theta_1,\theta_2,\dots,\theta_k),\qquad j=1,2,\dots,k$$
+  <p>의 해 $(\hat\theta_1,\dots,\hat\theta_k)$ 를 <b>적률추정량</b>이라 한다 (근거: $m_r'\xrightarrow{\ p\ }\mu_r'$).</p>
+</div>
+
+<!-- ================= 4.2 ================= -->
+<h2 class="sub">4.2 최대가능도 추정법 <span class="en">maximum likelihood estimation</span></h2>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">가능도함수</span>
+  <p>결합밀도 $f(x_1,\dots,x_n;\theta)$ 를 관측치가 주어졌을 때 모수 $\theta\,(\in\Omega)$ 의 함수로 본 것:</p>
+  $$L(\theta)=L(\theta\,;x_1,\dots,x_n)=f(x_1,\dots,x_n;\theta).$$
+</div>
+
+<div class="box thm">
+  <span class="tag">성질</span><span class="title">독립 표본·랜덤표본의 가능도함수</span>
+  <p>$X_i$ 가 서로 독립이고 각각 밀도 $f_i(x_i;\theta)$ 를 가지면 $\ L(\theta\,;x_1,\dots,x_n)=\displaystyle\prod_{i=1}^n f_i(x_i;\theta)$.
+  랜덤표본이면</p>
+  $$L(\theta\,;x_1,\dots,x_n)=\prod_{i=1}^n f(x_i;\theta). \tag{4.3}$$
+</div>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">최대가능도 추정량 (정의 4.2)</span>
+  <p>$L(\theta\,;x_1,\dots,x_n)$ 을 최대화하는 $\hat\theta=\hat\theta(x_1,\dots,x_n)\in\Omega$ 에 대하여
+  $\hat\theta(X_1,\dots,X_n)$ 을 $\theta$ 의 <b>최대가능도 추정량</b>이라 한다.</p>
+</div>
+
+<div class="box thm">
+  <span class="tag">공식</span><span class="title">로그가능도함수와 가능도방정식</span>
+  <p>$L$ 의 최대화는 로그가능도함수의 최대화와 같다:</p>
+  $$\log L(\theta\,;x_1,\dots,x_n)=\sum_{i=1}^n\log f_i(x_i;\theta). \tag{4.4}$$
+  <p>많은 경우 $\dfrac{d}{d\theta}\log L(\theta)=0$ 의 해를 구하고, 이차미분 $\lt0$ 등으로 최댓값임을 확인한다.
+  모수가 벡터 $(\theta_1,\dots,\theta_k)$ 이면</p>
+  $$\frac{\partial}{\partial\theta_i}\log L(\theta_1,\dots,\theta_k)=0,\qquad i=1,\dots,k.$$
+</div>
+
+<div class="box thm">
+  <span class="tag">성질</span><span class="title">최대가능도 추정량의 존재와 유일성</span>
+  <p>가능도함수가 항상 미분가능한 것은 아니며(미분 없이 구해야 하는 경우가 있다), 최대가능도 추정량은
+  언제나 존재한다는 보장이 없고 유일하지 않을 수도 있다.</p>
+</div>
+
+<div class="box thm">
+  <span class="tag">정리</span><span class="title">최대가능도 추정량의 불변성 (정리 4.1)</span>
+  <p>$\hat\theta_n$ 이 $\theta$ 의 최대가능도 추정량이면, $\theta$ 의 함수 $g(\theta)$ 에 대하여
+  $g(\hat\theta_n)$ 은 $g(\theta)$ 의 최대가능도 추정량이다.</p>
+</div>
+
+<!-- ================= 4.3 ================= -->
+<h2 class="sub">4.3 추정의 기준 <span class="en">criteria for estimation</span></h2>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">손실함수</span>
+  <ol class="props">
+    <li>절대오차: $\big|T(X)-g(\theta)\big|$</li>
+    <li>제곱오차: $\big(T(X)-g(\theta)\big)^2$</li>
+    <li>가중제곱오차: $\big(T(X)-g(\theta)\big)^2w(\theta)$</li>
+  </ol>
+</div>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">평균제곱오차</span>
+  $$\text{MSE}=E\big(T(X)-g(\theta)\big)^2 \tag{4.5}$$
+  <p>MSE 는 $\theta$ 의 함수여서 모든 $\theta$ 에서 동시에 최소인 추정량은 일반적으로 없다 — 비편향추정량 안에서 최소화한다.</p>
+</div>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">편향과 비편향추정량 (정의 4.3)</span>
+  <ol class="props">
+    <li>편향: $E[T(X)]-g(\theta)$</li>
+    <li>비편향추정량: $E[T(X)]=g(\theta)$ (편향 $=0$) 인 $T(X)$</li>
+    <li>추정량의 분산: $E\big[T(X)-E[T(X)]\big]^2$</li>
+  </ol>
+</div>
+
+<div class="box thm">
+  <span class="tag">정리</span><span class="title">평균제곱오차의 분해 (정리 4.2)</span>
+  $$\text{MSE}=\operatorname{Var}(T(X))+(\text{bias})^2$$
+</div>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">상대효율 (정의 4.4)</span>
+  <p>$T_1(X),T_2(X)$ 가 $g(\theta)$ 의 비편향추정량일 때 $T_1$ 의 $T_2$ 에 대한 상대효율:</p>
+  $$\frac{\operatorname{Var}[T_2(X)]}{\operatorname{Var}[T_1(X)]}$$
+  <p>$1$ 보다 크면 $T_1$ 이 더 좋다. $\operatorname{Var}(T_i)=\nu_i/n$ 이면 상대효율 $\nu_2/\nu_1=n_2/n_1$
+  (같은 분산을 갖기 위한 표본크기의 비).</p>
+</div>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">$100\%$ 효율</span>
+  <p>$g(\theta)$ 의 비편향추정량 $T^*(X)$ 가 모든 비편향추정량 $T(X)$ 에 대하여</p>
+  $$\frac{\operatorname{Var}(T^*(X))}{\operatorname{Var}(T(X))}\le1 \tag{4.6}$$
+  <p>이면 $T^*(X)$ 는 $100\%$ 의 효율이 있다고 한다.</p>
+</div>
+
+<!-- ================= 4.4 ================= -->
+<h2 class="sub">4.4 최소분산 비편향추정량 <span class="en">minimum variance unbiased estimator</span></h2>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">최소분산 비편향추정량 (정의 4.5)</span>
+  <p>$g(\theta)$ 의 추정량 $T^*(X)$ 가</p>
+  <ol class="props">
+    <li>$E[T^*(X)]=g(\theta)$ (비편향),</li>
+    <li>$g(\theta)$ 의 임의의 비편향추정량 $T(X)$ 에 대해 $\operatorname{Var}(T^*(X))\le\operatorname{Var}(T(X))$</li>
+  </ol>
+  <p>를 만족하면 $T^*(X)$ 를 $g(\theta)$ 의 MVUE 라 한다.</p>
+</div>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">피셔의 정보</span>
+  $$I(\theta)=\operatorname{Var}\!\Big(\frac{\partial}{\partial\theta}\log f(X;\theta)\Big)
+  =E\!\left[\Big(\frac{\partial}{\partial\theta}\log f(X;\theta)\Big)^{\!2}\right] \tag{4.7}$$
+  <p>$\dfrac{\partial}{\partial\theta}\log f(X;\theta)$ 를 <b>스코어</b>라 한다.</p>
+</div>
+
+<div class="box thm">
+  <span class="tag">성질</span><span class="title">바틀릿 항등식과 피셔 정보의 세 표현</span>
+  <p>미분과 적분의 순서를 바꿀 수 있으면</p>
+  <ol class="props">
+    <li>$E\!\left[\dfrac{\partial\log f}{\partial\theta}\right]=0$</li>
+    <li>$E\!\left[\dfrac{\partial^2\log f}{\partial\theta^2}\right]+E\!\left[\left(\dfrac{\partial\log f}{\partial\theta}\right)^{\!2}\right]=0$</li>
+    <li>$I(\theta)=\operatorname{Var}\!\left(\dfrac{\partial\log f}{\partial\theta}\right)
+      =E\!\left[\left(\dfrac{\partial\log f}{\partial\theta}\right)^{\!2}\right]
+      =-E\!\left[\dfrac{\partial^2\log f}{\partial\theta^2}\right]$</li>
+  </ol>
+</div>
+
+<div class="box thm">
+  <span class="tag">정리</span><span class="title">정보부등식 — 크래머–라오 하한값 (정리 4.3)</span>
+  <p>가정:</p>
+  <ol class="props">
+    <li>$\theta\ne\theta'$ 이면 $f(x;\theta)\ne f(x;\theta')$.</li>
+    <li>$A=\{x:\,f(x;\theta)\gt0\}$ 는 $\theta$ 에 의존하지 않고, $x\in A$, $\theta\in\Omega$ 에서
+    $\log f(x;\theta)$ 는 $\theta$ 에 대해 두 번 미분가능하며 도함수는 연속이다.</li>
+    <li>$E(T(X))\lt\infty$ 이면 적분과 미분의 순서를 바꿀 수 있다.</li>
+  </ol>
+  <p>$f(x;\theta)$ 로부터의 랜덤표본에서 모든 $\theta$ 에 대해 $\operatorname{Var}(T(X))\lt\infty$, $E(T(X))=g(\theta)$,
+  $0\lt I(\theta)\lt\infty$ 이면 $g$ 는 미분가능하고</p>
+  $$\operatorname{Var}(T(X))\ \ge\ \frac{[g'(\theta)]^2}{n\,I(\theta)}. \tag{4.8}$$
+  <p>$g(\theta)=\theta$ 이면 $\operatorname{Var}(T(X))\ge\dfrac{1}{n\,I(\theta)}$. 비편향추정량이 이 하한을 달성하면
+  MVUE 이다 (단, 하한을 달성하는 추정량이 없을 수도 있다).</p>
+</div>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">충분통계량 (정의 4.6)</span>
+  <p>조건부 분포 $(X_1,\dots,X_n)\mid S(X)$ 가 모수 $\theta=(\theta_1,\dots,\theta_k)$ 에 의존하지 않으면
+  $S(X)=(S_1(X),\dots,S_l(X))$ 를 $\theta$ 의 <b>결합 충분통계량</b>, $l=1$ 이면 <b>충분통계량</b>이라 한다.</p>
+</div>
+
+<div class="box thm">
+  <span class="tag">정리</span><span class="title">인수분해 정리 (정리 4.4)</span>
+  <p>$S(X)$ 가 결합 충분통계량일 필요충분조건은</p>
+  $$f(x_1,\dots,x_n;\theta)=g(s(x);\theta)\times h(x_1,\dots,x_n)$$
+  <p>($g$ 는 $s$ 와 $\theta$ 만의 함수, $h$ 는 $\theta$ 를 포함하지 않는 함수).</p>
+</div>
+
+<div class="box thm">
+  <span class="tag">정리</span><span class="title">라오–블랙웰 정리 (정리 4.5)</span>
+  <p>$S$ 가 충분통계량이고 $T(X)$ 가 $g(\theta)$ 의 비편향추정량일 때 $\delta(S)=E(T(X)\mid S)$ 는
+  $g(\theta)$ 의 비편향추정량이고, 모든 $\theta$ 에 대하여</p>
+  $$\operatorname{Var}(\delta(S))\ \le\ \operatorname{Var}(T(X)).$$
+</div>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">완비통계량 (정의 4.7)</span>
+  <p>모든 $\theta\in\Omega$ 에 대해 $E\big(g(S)\big)=0$ 을 만족하는 함수가 $g(\cdot)\equiv0$ 뿐이면
+  $S$ 를 <b>완비통계량</b>이라 한다. 충분통계량이기도 하면 <b>완비 충분통계량</b>.</p>
+</div>
+
+<div class="box thm">
+  <span class="tag">정리</span><span class="title">레만–쉐페 정리 (정리 4.6)</span>
+  <p>$S$ 가 완비 충분통계량이고 $T(X)$ 가 $g(\theta)$ 의 임의의 비편향추정량이면</p>
+  $$\delta(S)=E\big(T(X)\mid S\big)$$
+  <p>는 $g(\theta)$ 의 <b>유일한 MVUE</b> 이다. 특히 완비 충분통계량의 함수로서 $g(\theta)$ 의 비편향추정량이면
+  유일한 MVUE 이다.</p>
+</div>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">지수족 (정의 4.8)</span>
+  <p>$\theta=(\theta_1,\dots,\theta_k)$ 에 대하여</p>
+  $$f(x;\theta)=a(\theta)\,b(x)\,\exp\!\left[\sum_{i=1}^k c_i(\theta)\,t_i(x)\right],\qquad -\infty\lt x\lt\infty$$
+  <p>꼴이고 $\{x:\,f(x;\theta)\gt0\}$ 가 $\theta$ 에 의존하지 않으면 $k$ 모수 지수족이라 한다.</p>
+</div>
+
+<div class="box thm">
+  <span class="tag">정리</span><span class="title">지수족의 완비 충분통계량 (정리 4.7)</span>
+  <p>지수족으로부터의 랜덤표본이면</p>
+  $$S_1=\sum_{i=1}^n t_1(X_i),\quad\dots,\quad S_k=\sum_{i=1}^n t_k(X_i)$$
+  <p>는 $\theta_1,\dots,\theta_k$ 의 결합 완비 충분통계량이다. 완비 충분통계량의 1:1 함수도 완비 충분통계량이다.</p>
+</div>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">보조통계량</span>
+  <p>분포가 모수 $\theta$ 에 의존하지 않는 통계량 $T$ 를 $\theta$ 에 대한 <b>보조통계량</b>이라 한다.</p>
+</div>
+
+<div class="box thm">
+  <span class="tag">정리</span><span class="title">바수 정리 (정리 4.8)</span>
+  <p>$S$ 가 $\theta$ 에 대한 결합 완비 충분통계량이고 $T$ 가 보조통계량이면 $S$ 와 $T$ 는 서로 독립이다.</p>
+</div>
+
+<!-- ================= 4.5 ================= -->
+<h2 class="sub">4.5 추정량의 점근적 성질 <span class="en">asymptotic properties of estimators</span></h2>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">일치성과 일치추정량 (정의 4.9)</span>
+  <p>임의의 $\varepsilon\gt0$ 에 대하여</p>
+  $$\lim_{n\to\infty}P\big[\,|T_n(X)-g(\theta)|\le\varepsilon\,\big]=1$$
+  <p>이면 $T_n(X)$ 는 일치성이 있다 ($g(\theta)$ 의 일치추정량). 즉 $T_n\xrightarrow{\ p\ }g(\theta)$,
+  $\ T_n(X)-g(\theta)=o_P(1)$.</p>
+</div>
+
+<div class="box thm">
+  <span class="tag">정리</span><span class="title">평균제곱오차 수렴에 의한 일치성 (정리 4.9)</span>
+  <p>모든 $\theta\in\Omega$ 에 대하여 $\displaystyle\lim_{n\to\infty}E\big[T_n(X)-g(\theta)\big]^2=0$ 이면
+  $T_n(X)$ 는 일치성이 있다.</p>
+</div>
+
+<div class="box thm">
+  <span class="tag">정리</span><span class="title">비편향추정량의 일치성 (따름정리)</span>
+  <p>$T_n$ 이 $g(\theta)$ 의 비편향추정량이고 $\displaystyle\lim_{n\to\infty}\operatorname{Var}(T_n)=0$ 이면 $T_n$ 은 일치성이 있다.</p>
+</div>
+
+<div class="box thm">
+  <span class="tag">정리</span><span class="title">연속함수에 의한 일치성의 보존 (정리 4.10)</span>
+  <p>$T_n$ 이 $\theta$ 의 일치추정량이고 $g$ 가 $\theta$ 에서 연속이면 $g(T_n)$ 은 $g(\theta)$ 의 일치추정량이다.</p>
+</div>
+
+<div class="box thm">
+  <span class="tag">정리</span><span class="title">일치추정량의 연산 (정리 4.11)</span>
+  <p>$T_n\xrightarrow{\ p\ }\theta_1$, $S_n\xrightarrow{\ p\ }\theta_2$, 실수열 $c_n\to c$, $d_n\to d$ 이면</p>
+  <ol class="props">
+    <li>$c_nT_n+d_nS_n\xrightarrow{\ p\ }c\,\theta_1+d\,\theta_2$</li>
+    <li>$T_nS_n\xrightarrow{\ p\ }\theta_1\theta_2$</li>
+    <li>$T_n/S_n\xrightarrow{\ p\ }\theta_1/\theta_2\quad(\theta_2\ne0)$</li>
+  </ol>
+</div>
+
+<div class="box thm">
+  <span class="tag">정리</span><span class="title">최대가능도 추정량의 일치성 (정리 4.12)</span>
+  <p>적절한 조건하에서 $\ \hat\theta_n\xrightarrow{\ p\ }\theta$.</p>
+</div>
+
+<div class="box thm">
+  <span class="tag">정리</span><span class="title">최대가능도 추정량의 점근적 정규성 (정리 4.13)</span>
+  <p>참값이 $\theta_0$ 일 때, 적절한 조건하에서</p>
+  $$\sqrt n\,(\hat\theta_n-\theta_0)\ \xrightarrow{\ d\ }\ N\!\left(0,\ \frac{1}{I(\theta_0)}\right).$$
+  <p>점근분산이 크래머–라오 하한과 같다(<b>점근적 효율성</b>). 또한 $\hat\theta_n-\theta_0=O_P(n^{-1/2})$
+  ($\sqrt n$-일치성).</p>
+</div>
+
+<!-- ================= 4.6 ================= -->
+<h2 class="sub">4.6 구간추정 <span class="en">interval estimation</span></h2>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">신뢰구간 (정의 4.10)</span>
+  <p>$0\lt\alpha\lt1$ 에 대하여</p>
+  $$P\big[\,L(X_1,\dots,X_n)\le\theta\le U(X_1,\dots,X_n)\,\big]=1-\alpha$$
+  <p>이면 $[L,U]$ 를 $\theta$ 의 $100(1-\alpha)\%$ 신뢰구간, $L,U$ 를 하한·상한, $1-\alpha$ 를 신뢰계수(신뢰도)라 한다.</p>
+</div>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">단측 신뢰구간 (정의 4.11)</span>
+  <ol class="props">
+    <li>$P\big[L(X_1,\dots,X_n)\le\theta\big]=1-\alpha$ 이면 $\big[L,\,+\infty\big)$ : $100(1-\alpha)\%$ 단측 하한신뢰구간.</li>
+    <li>$P\big[\theta\le U(X_1,\dots,X_n)\big]=1-\alpha$ 이면 $\big(-\infty,\,U\big]$ : $100(1-\alpha)\%$ 단측 상한신뢰구간.</li>
+  </ol>
+</div>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">추축변량 (정의 4.12)</span>
+  <p>표본과 모수 $\theta$ 의 함수 $T(X_1,\dots,X_n;\theta)$ 의 분포가 $\theta$ 에 의존하지 않으면 추축변량이라 한다.</p>
+</div>
+
+<div class="box thm">
+  <span class="tag">성질</span><span class="title">추축변량에 의한 신뢰구간 절차</span>
+  <ol class="props">
+    <li>$P(t_1\lt T\lt t_2)=1-\alpha$ 인 상수 $t_1,t_2$ 를 구한다.</li>
+    <li>$t_1\lt T(x_1,\dots,x_n;\theta)\lt t_2$ 를 $\theta$ 에 관해 풀어 $L\lt\theta\lt U$ 꼴로 바꾼다.</li>
+    <li>$[L,\,U]$ 가 $100(1-\alpha)\%$ 신뢰구간이다. 신뢰도가 같으면 구간 길이가 짧을수록 좋다.</li>
+  </ol>
+</div>
+
+<div class="box thm">
+  <span class="tag">공식</span><span class="title">정규 모평균의 신뢰구간</span>
+  <ol class="props">
+    <li>$\sigma^2$ 기지: 추축변량 $\dfrac{\sqrt n(\overline X_n-\mu)}{\sigma}\sim N(0,1)$,
+    $$\left[\ \overline X_n-z_{\alpha/2}\frac{\sigma}{\sqrt n},\ \ \overline X_n+z_{\alpha/2}\frac{\sigma}{\sqrt n}\ \right]\tag{4.10}$$</li>
+    <li>$\sigma^2$ 미지: 추축변량 $\dfrac{\sqrt n(\overline X_n-\mu)}{S_n}\sim t(n-1)$,
+    $$\begin{aligned}\Big[\ &\overline X_n-t_{\alpha/2}(n-1)\frac{S_n}{\sqrt n},\\
+    &\overline X_n+t_{\alpha/2}(n-1)\frac{S_n}{\sqrt n}\ \Big]\end{aligned}\tag{4.11}$$</li>
+  </ol>
+</div>
+
+<div class="box thm">
+  <span class="tag">공식</span><span class="title">정규 모분산의 신뢰구간</span>
+  <ol class="props">
+    <li>$\mu$ 기지: 추축변량 $\sum_{i=1}^n(X_i-\mu)^2/\sigma^2\sim\chi^2(n)$,
+    $\begin{aligned}\Big[\ &\frac{\sum_{i=1}^n(X_i-\mu)^2}{\chi^2_{\alpha/2}(n)},\
+    &\frac{\sum_{i=1}^n(X_i-\mu)^2}{\chi^2_{1-\alpha/2}(n)}\ \Big]\end{aligned}\tag{4.12}$</li>
+    <li>$\mu$ 미지: 추축변량 $(n-1)S_n^2/\sigma^2\sim\chi^2(n-1)$,
+    $$\begin{aligned}\Big[\ &\frac{\sum_{i=1}^n(X_i-\overline X_n)^2}{\chi^2_{\alpha/2}(n-1)},\\
+    &\frac{\sum_{i=1}^n(X_i-\overline X_n)^2}{\chi^2_{1-\alpha/2}(n-1)}\ \Big]\end{aligned}\tag{4.13}$$</li>
+  </ol>
+</div>
+
+<div class="box thm">
+  <span class="tag">공식</span><span class="title">두 정규 모평균의 차의 신뢰구간</span>
+  <p>독립인 두 표본에서 $\ \overline X_n-\overline Y_m\sim N\!\left(\mu_X-\mu_Y,\ \dfrac{\sigma_X^2}{n}+\dfrac{\sigma_Y^2}{m}\right)$.</p>
+  <ol class="props">
+    <li>모분산 기지: 추축변량 $Z=\dfrac{(\overline X_n-\overline Y_m)-(\mu_X-\mu_Y)}{\sqrt{\sigma_X^2/n+\sigma_Y^2/m}}\sim N(0,1)$,
+    $$\begin{aligned}\Big[\ &(\overline X_n-\overline Y_m)-z_{\alpha/2}\sqrt{\tfrac{\sigma_X^2}{n}+\tfrac{\sigma_Y^2}{m}},\\
+    &(\overline X_n-\overline Y_m)+z_{\alpha/2}\sqrt{\tfrac{\sigma_X^2}{n}+\tfrac{\sigma_Y^2}{m}}\ \Big]\end{aligned}\tag{4.14}$$</li>
+    <li>모분산 미지·등분산 ($\sigma_X^2=\sigma_Y^2$): 합동추정량
+    $$S_p^2=\frac{(n-1)S_X^2+(m-1)S_Y^2}{n+m-2},$$
+    추축변량 $T=\dfrac{(\overline X_n-\overline Y_m)-(\mu_X-\mu_Y)}{S_p\sqrt{1/n+1/m}}\sim t(n+m-2)$,
+    $$\begin{aligned}\Big[\ &(\overline X_n-\overline Y_m)-t_{\alpha/2}(n{+}m{-}2)\,S_p\sqrt{\tfrac1n+\tfrac1m},\\
+    &(\overline X_n-\overline Y_m)+t_{\alpha/2}(n{+}m{-}2)\,S_p\sqrt{\tfrac1n+\tfrac1m}\ \Big]\end{aligned}\tag{4.15}$$</li>
+    <li>등분산이 아닌 경우 (웰치의 근사): $T=\dfrac{(\overline X_n-\overline Y_m)-(\mu_X-\mu_Y)}{\sqrt{S_X^2/n+S_Y^2/m}}$ 를 자유도
+    $$\frac{\big(S_X^2/n+S_Y^2/m\big)^2}{\dfrac{(S_X^2/n)^2}{n-1}+\dfrac{(S_Y^2/m)^2}{m-1}}\tag{4.16}$$
+    인 $t$ 분포로 근사한다.</li>
+  </ol>
+</div>
+
+<div class="box thm">
+  <span class="tag">공식</span><span class="title">두 정규 모분산의 비의 신뢰구간</span>
+  <ol class="props">
+    <li>모평균 기지: $\widetilde S_X^2=\sum_{i=1}^n(X_i-\mu_X)^2/n$, $\widetilde S_Y^2=\sum_{i=1}^m(Y_i-\mu_Y)^2/m$ 이라 두면
+    $$\frac{\widetilde S_X^2/\sigma_X^2}{\widetilde S_Y^2/\sigma_Y^2}\ \sim\ F(n,m),\tag{4.17}$$
+    $\begin{aligned}\Big[\ &\frac{\widetilde S_X^2}{\widetilde S_Y^2}\,F_{1-\alpha/2}(m,n),\
+    &\frac{\widetilde S_X^2}{\widetilde S_Y^2}\,F_{\alpha/2}(m,n)\ \Big]\end{aligned}\tag{4.18}$</li>
+    <li>모평균 미지:
+    $$\frac{S_X^2/\sigma_X^2}{S_Y^2/\sigma_Y^2}\ \sim\ F(n-1,\,m-1),\tag{4.19}$$
+    $\begin{aligned}\Big[\ &\frac{S_X^2}{S_Y^2}\,F_{1-\alpha/2}(m{-}1,n{-}1),\
+    &\frac{S_X^2}{S_Y^2}\,F_{\alpha/2}(m{-}1,n{-}1)\ \Big]\end{aligned}\tag{4.20}$</li>
+  </ol>
+  <p>($F_\alpha(n,m)=\big(F_{1-\alpha}(m,n)\big)^{-1}$ 을 이용.)</p>
+</div>
+
+<div class="box thm">
+  <span class="tag">공식</span><span class="title">모평균의 근사신뢰구간</span>
+  <p>평균 $\mu$, 분산 $\sigma^2$ 인 분포로부터의 랜덤표본에서 (정규성 불필요, $n$ 이 클 때)
+  $Z_n=\dfrac{\sqrt n(\overline X_n-\mu)}{S_n}\xrightarrow{\ d\ }N(0,1)$ 이므로</p>
+  $$\left[\ \overline X_n-z_{\alpha/2}\frac{S_n}{\sqrt n},\ \ \overline X_n+z_{\alpha/2}\frac{S_n}{\sqrt n}\ \right]\tag{4.21}$$
+  <p>($\sigma^2$ 이 알려져 있으면 $S_n$ 대신 $\sigma$.)</p>
+</div>
+
+<div class="box thm">
+  <span class="tag">공식</span><span class="title">두 모평균의 차의 근사신뢰구간</span>
+  <p>$N=n+m$, $n/N\to c_1$, $m/N\to c_2$ 일 때</p>
+  $$\frac{\sqrt N\big[(\overline X_n-\overline Y_m)-(\mu_X-\mu_Y)\big]}{\sqrt{\sigma_X^2/c_1+\sigma_Y^2/c_2}}\ \xrightarrow{\ d\ }\ N(0,1)\tag{4.22}$$
+  <p>이고, 근사신뢰구간은</p>
+  $$\begin{aligned}\Big[\ &(\overline X_n-\overline Y_m)-z_{\alpha/2}\sqrt{\tfrac{S_X^2}{n}+\tfrac{S_Y^2}{m}},\\
+  &(\overline X_n-\overline Y_m)+z_{\alpha/2}\sqrt{\tfrac{S_X^2}{n}+\tfrac{S_Y^2}{m}}\ \Big]\end{aligned}\tag{4.23}$$
+</div>
+
+<nav class="pager">
+  <a href="4-exercises.html">← 이전<small>연습문제 · 4장</small></a>
+  <a class="next" href="../ch05/5-1_basic-elements.html">다음 →<small>5.1 검정의 기본 요소</small></a>
+</nav>
+
+</body>
+</html>

@@ -291,17 +291,21 @@
   <span class="tag">공식</span><span class="title">양측 $Z$ 검정 ($\sigma^2$ 기지)</span>
   <p>$N(\mu,\sigma^2)$, $H_0:\mu=\mu_0$ 대 $H_1:\mu\ne\mu_0$ (균일최강력 검정법은 존재하지 않음):</p>
   $$\Lambda=\exp\left(-\frac{n}{2\sigma^2}(\overline X_n-\mu_0)^2\right)$$
-  $$\bar x_n\ge\mu_0+z_{\alpha/2}\frac{\sigma}{\sqrt n}
-    \quad\text{또는}\quad \bar x_n\le\mu_0-z_{\alpha/2}\frac{\sigma}{\sqrt n}$$
+  $$\begin{aligned}
+    &\bar x_n\ge\mu_0+z_{\alpha/2}\frac{\sigma}{\sqrt n}\\
+    &\quad\text{또는}\quad \bar x_n\le\mu_0-z_{\alpha/2}\frac{\sigma}{\sqrt n}
+  \end{aligned}$$
 </div>
 
 <div class="box thm">
   <span class="tag">공식</span><span class="title">스튜던트 $t$ 검정 ($\sigma^2$ 미지)</span>
   <p>$N(\mu,\sigma^2)$, $H_0:\mu=\mu_0$ 대 $H_1:\mu\ne\mu_0$ (5.13):</p>
-  $$\Lambda=\left[\frac{\sum(X_i-\overline X_n)^2}{\sum(X_i-\mu_0)^2}\right]^{n/2}
-    =\left[1+\frac{T^2}{n-1}\right]^{-n/2}$$
-  $$T=\frac{\overline X_n-\mu_0}{S_n/\sqrt n}\ \overset{H_0}{\sim}\ t(n-1),\qquad
-    S_n^2=\frac{\sum(X_i-\overline X_n)^2}{n-1}$$
+  $$\begin{aligned}
+    \Lambda&=\left[\frac{\sum(X_i-\overline X_n)^2}{\sum(X_i-\mu_0)^2}\right]^{n/2}\\
+    &=\left[1+\frac{T^2}{n-1}\right]^{-n/2}
+  \end{aligned}$$
+  $$T=\frac{\overline X_n-\mu_0}{S_n/\sqrt n}\ \overset{H_0}{\sim}\ t(n-1)$$
+  $$S_n^2=\frac{\sum(X_i-\overline X_n)^2}{n-1}$$
   <ol class="props">
     <li>양측: $T\le-t_{\alpha/2}(n-1)$ 또는 $T\ge t_{\alpha/2}(n-1)$.</li>
     <li>단측 $H_0:\mu\le\mu_0$ 대 $H_1:\mu\gt\mu_0$ ($\alpha\lt1/2$): $T\ge t_\alpha(n-1)$.</li>
@@ -321,14 +325,19 @@
   <span class="tag">공식</span><span class="title">모분산의 카이제곱 검정</span>
   <p>$N(\mu,\sigma^2)$, $H_0:\sigma^2=\sigma_0^{\,2}$ 대 $H_1:\sigma^2\ne\sigma_0^{\,2}$ (5.14),
   $W=\hat\sigma^2/\sigma_0^{\,2}$, $\hat\sigma^2=\sum(X_i-\overline X_n)^2/n$:</p>
-  $$\Lambda=W^{n/2}\exp\left(-\frac n2 W+\frac n2\right),\qquad
-    \Lambda\le\lambda^*\iff W\exp(-W)\le c^*$$
-  $$\frac{n\hat\sigma^2}{\sigma_0^{\,2}}=\frac{\sum(X_i-\overline X_n)^2}{\sigma_0^{\,2}}\ \overset{H_0}{\sim}\ \chi^2(n-1)$$
+  $$\Lambda=W^{n/2}\exp\left(-\frac n2 W+\frac n2\right)$$
+  $$\Lambda\le\lambda^*\iff W\exp(-W)\le c^*$$
+  $$\begin{aligned}
+    \frac{n\hat\sigma^2}{\sigma_0^{\,2}}&=\frac{\sum(X_i-\overline X_n)^2}{\sigma_0^{\,2}}\\
+    &\overset{H_0}{\sim}\ \chi^2(n-1)
+  \end{aligned}$$
   <ol class="props">
     <li>양측(양쪽 꼬리 $\alpha/2$ 씩):
-      $$\frac{\sum(X_i-\overline X_n)^2}{\sigma_0^{\,2}}\le\chi^2_{1-\alpha/2}(n-1)
-        \quad\text{또는}\quad
-        \frac{\sum(X_i-\overline X_n)^2}{\sigma_0^{\,2}}\ge\chi^2_{\alpha/2}(n-1)$$</li>
+      $$\begin{aligned}
+        &\frac{\sum(X_i-\overline X_n)^2}{\sigma_0^{\,2}}\le\chi^2_{1-\alpha/2}(n-1)\\
+        &\quad\text{또는}\quad
+        \frac{\sum(X_i-\overline X_n)^2}{\sigma_0^{\,2}}\ge\chi^2_{\alpha/2}(n-1)
+      \end{aligned}$$</li>
     <li>단측 $H_0:\sigma^2\le\sigma_0^{\,2}$ 대 $H_1:\sigma^2\gt\sigma_0^{\,2}$:
       $$\frac{\sum(X_i-\overline X_n)^2}{\sigma_0^{\,2}}\ge\chi^2_\alpha(n-1)$$</li>
   </ol>
@@ -358,6 +367,11 @@
     <li>윌크스 정리에 의한 근사 기각영역: $-2\log\Lambda\ge\chi^2_\alpha(1)$.</li>
   </ol>
 </div>
+
+<nav class="pager">
+  <a href="5-answers.html">← 이전<small>답지 · 5장 확인문제</small></a>
+  <a class="next" href="../ch07/7-1_correlation.html">다음 →<small>7.1 상관계수</small></a>
+</nav>
 
 </body>
 </html>

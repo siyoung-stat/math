@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2장 · 요약노트</title>
+<link rel="stylesheet" href="../../../assets/note.css">
+<script>
+  MathJax = {
+    tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+    output: { font: 'mathjax-fira', mtextInheritFont: true, linebreaks: { inline: false } },
+    svg: { fontCache: 'global' }
+  };
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-svg.js"></script>
+</head>
+<body>
+
+<header class="doc">
+  <a class="home" href="../../../index.html">⌂ 홈</a>
+  <div class="ch">수리통계학 · 2장 확률변수</div>
+  <h1><span class="no">요약</span>2장 요약노트 <span class="en">chapter summary</span></h1>
+</header>
+
+<!-- ============================ 2.1 ============================ -->
+<h2 class="sub"><span class="no">2.1</span>확률변수의 정의 <span class="en">Definition of a Random Variable</span></h2>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">확률변수</span>
+  <p>표본공간 $S$ 위에 정의된 실숫값 함수 $X:S\to\mathbb{R}$. 각 실험결과 $s\in S$ 에 실수 $X(s)$ 를 대응시킨다.</p>
+</div>
+<div class="box def">
+  <span class="tag">정의</span><span class="title">이산형·연속형 확률변수</span>
+  <ol class="props">
+    <li><b>이산형</b>: 가질 수 있는 값이 유한개이거나 가산무한($\{0,1,2,\dots\}$ 처럼 셀 수 있는)인 경우.</li>
+    <li><b>연속형</b>: 어떤 구간 안의 모든 값을 가질 수 있는(셀 수 없는) 경우.</li>
+  </ol>
+</div>
+
+<!-- ============================ 2.2 ============================ -->
+<h2 class="sub"><span class="no">2.2</span>확률밀도함수 및 확률분포함수 <span class="en">Probability Density Function and Cumulative Distribution Function</span></h2>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">확률밀도함수 (pmf·pdf)</span>
+  <p>$X$ 가 각 값을 가질 확률을 나타내는 함수 $f(x)$ 로, 다음 두 조건을 만족한다.</p>
+  <ol class="props">
+    <li>$f(x_i)\ge0$ (연속형은 $f(x)\ge0$)</li>
+    <li>이산형 $\displaystyle\sum_i f(x_i)=1$, 연속형 $\displaystyle\int_{-\infty}^{\infty}f(x)\,dx=1$</li>
+  </ol>
+  $$P(X\in A)=\begin{cases}\displaystyle\sum_{x_i\in A}f(x_i)&\text{이산형}\\[6pt]\displaystyle\int_A f(x)\,dx&\text{연속형}\end{cases}
+  \qquad P(a\le X\le b)=\int_a^b f(x)\,dx.\tag{2.1}$$
+  <p>연속형에서는 $P(X=a)=0$ 이고 확률은 넓이로 잰다.</p>
+</div>
+<div class="box def">
+  <span class="tag">정의</span><span class="title">누적분포함수 (cdf)</span>
+  $$F(x)=P(X\le x),\qquad -\infty\lt x\lt\infty.$$
+  <p>$X\sim f(x)$, $X\sim F(x)$ 로 쓴다.</p>
+</div>
+<div class="box thm">
+  <span class="tag">정리</span><span class="title">cdf 가 되기 위한 필요충분조건</span>
+  <ol class="props">
+    <li>비감소: $a\lt b\Rightarrow F(a)\le F(b)$</li>
+    <li>$\displaystyle\lim_{x\to-\infty}F(x)=0,\quad\lim_{x\to\infty}F(x)=1$</li>
+    <li>우연속: $\displaystyle\lim_{h\to0^+}F(x+h)=F(x)$</li>
+  </ol>
+</div>
+<div class="box thm">
+  <span class="tag">공식</span><span class="title">밀도함수와 cdf 의 관계</span>
+  $$F(x)=\sum_{x_i\le x}f(x_i)\ \ (\text{이산형, }2.2),\qquad F(x)=\int_{-\infty}^{x}f(t)\,dt\ \ (\text{연속형, }2.3).$$
+  <p>연속형에서 $F$ 가 미분가능한 점에서 $f(x)=\dfrac{d}{dx}F(x)$.</p>
+</div>
+
+<!-- ============================ 2.3 ============================ -->
+<h2 class="sub"><span class="no">2.3</span>결합 및 조건부 확률분포 <span class="en">Joint and Conditional Distributions</span></h2>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">결합 확률밀도함수</span>
+  <ol class="props">
+    <li>$f_{X,Y}(x,y)\ge0$</li>
+    <li>전체 합(적분)이 $1$</li>
+  </ol>
+  $$P\big((X,Y)\in A\big)=\begin{cases}\displaystyle\sum\sum_{(x,y)\in A}f_{X,Y}(x,y)&\text{이산형}\\[6pt]\displaystyle\iint_{A}f_{X,Y}(x,y)\,dx\,dy&\text{연속형}\end{cases}$$
+</div>
+<div class="box def">
+  <span class="tag">정의</span><span class="title">결합 분포함수</span>
+  $$F(x_1,\dots,x_k)=P(X_1\le x_1,\dots,X_k\le x_k)$$
+  $$\begin{aligned}
+  F(x_1,\dots,x_k)&=\int_{-\infty}^{x_1}\!\!\cdots\int_{-\infty}^{x_k}f(t_1,\dots,t_k)\,dt_k\cdots dt_1,\\
+  f&=\frac{\partial^k}{\partial x_1\cdots\partial x_k}F.
+  \end{aligned}\tag{2.6}$$
+</div>
+<div class="box thm">
+  <span class="tag">정리</span><span class="title">이변량 결합 cdf 가 되기 위한 필요충분조건</span>
+  <ol class="props">
+    <li>각 변수에 대해 비감소이고 우연속</li>
+    <li>$F(-\infty,x_2)=F(x_1,-\infty)=0$, &nbsp;$F(\infty,\infty)=1$</li>
+    <li>임의의 $a\lt b,\ c\lt d$ 에 대해 $F(b,d)-F(b,c)-F(a,d)+F(a,c)\ge0$</li>
+  </ol>
+</div>
+<div class="box def">
+  <span class="tag">정의</span><span class="title">받침 (지지집합)</span>
+  <p>$\{x:f(x)\gt0\}$ ($2$ 변수면 $\{(x,y):f_{X,Y}(x,y)\gt0\}$). 받침 밖에서는 $f=0$ 이라 적분영역 중 받침에 포함되는 부분만 기여한다.</p>
+</div>
+<div class="box thm">
+  <span class="tag">성질</span><span class="title">받침에 의한 독립 판별</span>
+  <ol class="props">
+    <li>받침이 직사각형(곱집합)이 아니면(예: $0\lt x\lt y$) 종속.</li>
+    <li>받침이 직사각형이고 밀도가 ($x$ 함수)$\times$($y$ 함수)로 분리되면 독립.</li>
+  </ol>
+</div>
+<div class="box thm">
+  <span class="tag">공식</span><span class="title">다변량 적분구간 ($\min$ 규칙)</span>
+  <ol class="props">
+    <li>상한 $=\min$(지정한 벽, 받침이 허락한 한계)</li>
+    <li>하한 $=$ 받침이 정한 바닥(바로 앞 변수 또는 $0$)</li>
+  </ol>
+  <p>받침 $0\lt X\lt Y\lt Z\lt1$ 이면</p>
+  $$F(x,y,z)=\int_0^{\min(x,y,z,1)}\!\int_{X}^{\min(y,z,1)}\!\int_{Y}^{\min(z,1)} f(X,Y,Z)\,dZ\,dY\,dX.$$
+</div>
+<div class="box thm">
+  <span class="tag">정리</span><span class="title">주변 밀도함수</span>
+  $$f_X(x)=\begin{cases}\displaystyle\sum_{y}f_{X,Y}(x,y)&\text{이산형}\\[6pt]\displaystyle\int_{-\infty}^{\infty}f_{X,Y}(x,y)\,dy&\text{연속형}\end{cases}\qquad(f_Y\text{ 도 대칭적으로}).$$
+</div>
+<div class="box def">
+  <span class="tag">정의</span><span class="title">조건부 밀도함수</span>
+  <p>$f_X(x)\gt0$ 인 $x$ 에서</p>
+  $$f_{Y\mid X}(y\mid x)=\frac{f_{X,Y}(x,y)}{f_X(x)}.$$
+  $$f(x_{i+1},\dots,x_k\mid x_1,\dots,x_i)=\frac{f(x_1,\dots,x_k)}{f(x_1,\dots,x_i)}.\tag{2.7}$$
+</div>
+<div class="box def">
+  <span class="tag">정의</span><span class="title">독립</span>
+  <p>모든 사건 $A,B$ 에 대해 $P(X\in A,\,Y\in B)=P(X\in A)\,P(Y\in B)$ 이면 $X,Y$ 는 서로 독립.</p>
+</div>
+<div class="box thm">
+  <span class="tag">정리</span><span class="title">독립의 판정 (밀도의 분리)</span>
+  $$X,Y\ \text{독립}\iff f_{X,Y}(x,y)=f_X(x)\,f_Y(y)\quad(\text{모든 }x,y).$$
+  <p>랜덤표본(독립·같은 분포 $f$): $f(x_1,\dots,x_n)=f(x_1)f(x_2)\cdots f(x_n)$ (2.8).</p>
+</div>
+
+<!-- ============================ 2.4 ============================ -->
+<h2 class="sub"><span class="no">2.4</span>기댓값 <span class="en">Expectation</span></h2>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">기댓값 (평균)</span>
+  <p>$E(|X|)\lt\infty$ 일 때</p>
+  $$E(X)=\mu=\begin{cases}\displaystyle\sum_x x\,f(x)&\text{이산형}\\[6pt]\displaystyle\int_{-\infty}^{\infty}x\,f(x)\,dx&\text{연속형}\end{cases}$$
+  $$E[g(X)]=\sum_x g(x)f(x)\ \ (2.9),\qquad E[g(X)]=\int_{-\infty}^{\infty}g(x)f(x)\,dx\ \ (2.10).$$
+</div>
+<div class="box thm">
+  <span class="tag">정리</span><span class="title">무의식적 통계학자의 법칙 <span class="en">law of the unconscious statistician</span></span>
+  <p>$Y=g(X)$ 이면</p>
+  $$E(Y)=\sum_y y\,f_Y(y)=\sum_x g(x)\,f_X(x)=E_X[g(X)].$$
+</div>
+<div class="box thm">
+  <span class="tag">정리</span><span class="title">기댓값의 선형성</span>
+  $$E(c)=c,\qquad E(aX+b)=aE(X)+b,$$
+  $$E(aX+bY)=aE(X)+bE(Y),\qquad E\Big(\sum_i a_iX_i\Big)=\sum_i a_iE(X_i).$$
+</div>
+<div class="box thm">
+  <span class="tag">정리</span><span class="title">독립일 때 곱의 기댓값</span>
+  <p>$X,Y$ 가 독립이면 $E(XY)=E(X)\,E(Y)$, 더 일반적으로 $E[g(X)h(Y)]=E[g(X)]\,E[h(Y)]$.</p>
+  <p>역은 성립하지 않는다: 무상관($Cov=0$)이라고 독립인 것은 아니다.</p>
+</div>
+<div class="box def">
+  <span class="tag">정의</span><span class="title">분산·표준편차</span>
+  $$Var(X)=\sigma^2=E\big[(X-\mu)^2\big]=E(X^2)-[E(X)]^2,\qquad \sigma_X=\sqrt{Var(X)}.$$
+  <p>표준화 변수 $Z=\dfrac{X-\mu}{\sigma}$ 는 평균 $0$, 분산 $1$ (2.13).</p>
+</div>
+<div class="box thm">
+  <span class="tag">성질</span><span class="title">분산의 성질</span>
+  <ol class="props">
+    <li>$Var(aX+b)=a^2\,Var(X)$</li>
+    <li>$X_1,\dots,X_n$ 이 독립이면 $Var\big(\textstyle\sum_i X_i\big)=\sum_i Var(X_i)$</li>
+    <li>$Var(c)=0$</li>
+    <li>$X_1,X_2$ 가 독립이면 $Var(X_1-X_2)=Var(X_1)+Var(X_2)$</li>
+  </ol>
+</div>
+<div class="box def">
+  <span class="tag">정의</span><span class="title">공분산</span>
+  $$Cov(X,Y)=E\big[(X-\mu_X)(Y-\mu_Y)\big]=E(XY)-E(X)E(Y).\tag{2.14}$$
+  <p>$Cov(X,X)=Var(X)$. 독립이면 $Cov(X,Y)=0$ (역은 성립하지 않음).</p>
+</div>
+<div class="box thm">
+  <span class="tag">성질</span><span class="title">공분산의 선형변환</span>
+  $$Cov(aX+b,\,cY+d)=ac\,Cov(X,Y).$$
+</div>
+<div class="box thm">
+  <span class="tag">정리</span><span class="title">합의 분산</span>
+  $$Var\Big(\sum_{i=1}^{n}X_i\Big)=\sum_{i=1}^{n}Var(X_i)+2\!\!\sum_{j\lt k}Cov(X_j,X_k).$$
+</div>
+<div class="box def">
+  <span class="tag">정의</span><span class="title">조건부 기댓값</span>
+  $$E(Y\mid X=x)=\begin{cases}\displaystyle\sum_y y\,f_{Y\mid X}(y\mid x)&\text{이산형}\\[6pt]\displaystyle\int_{-\infty}^{\infty} y\,f_{Y\mid X}(y\mid x)\,dy&\text{연속형}\end{cases}$$
+</div>
+<div class="box thm">
+  <span class="tag">정리</span><span class="title">이중기댓값 정리</span>
+  $$E\big[E(Y\mid X)\big]=E(Y).$$
+</div>
+<div class="box thm">
+  <span class="tag">정리</span><span class="title">독립일 때의 조건부 기댓값</span>
+  <p>$X,Y$ 가 독립이면 $E(Y\mid x)=E(Y)$, $E(X\mid y)=E(X)$.</p>
+</div>
+<div class="box def">
+  <span class="tag">정의</span><span class="title">조건부 분산</span>
+  $$Var(Y\mid x)=E\big[(Y-E(Y\mid x))^2\mid x\big]=E(Y^2\mid x)-[E(Y\mid x)]^2.\tag{2.15}$$
+</div>
+<div class="box thm">
+  <span class="tag">정리</span><span class="title">전분산 공식</span>
+  $$Var(Y)=E\big[Var(Y\mid X)\big]+Var\big[E(Y\mid X)\big].$$
+</div>
+<div class="box thm">
+  <span class="tag">성질</span><span class="title">전분산 공식의 따름정리</span>
+  <ol class="props">
+    <li>$E[Var(Y\mid X)]\le Var(Y)$ ($\because Var[E(Y\mid X)]\ge0$)</li>
+    <li>$X,Y$ 가 독립이면 $Var[E(Y\mid X)]=0$, 따라서 $E[Var(Y\mid X)]=Var(Y)$</li>
+  </ol>
+</div>
+<div class="box thm">
+  <span class="tag">정리</span><span class="title">마르코프 부등식</span>
+  <p>$u(X)\ge0$, $c\gt0$ 이면</p>
+  $$P\big[u(X)\ge c\big]\le\frac{E[u(X)]}{c}.\tag{2.16}$$
+</div>
+<div class="box thm">
+  <span class="tag">정리</span><span class="title">체비셰프 부등식</span>
+  $$P\big(|X-\mu|\ge k\sigma\big)\le\frac{1}{k^2},\qquad P\big(|X-\mu|\lt k\sigma\big)\ge1-\frac{1}{k^2}.\tag{2.17}$$
+</div>
+<div class="box thm">
+  <span class="tag">정리</span><span class="title">코시–슈바르츠 부등식</span>
+  $$[E(XY)]^2\le E(X^2)\,E(Y^2).$$
+  <p>등호는 $P(Y=cX)=1$ 인 상수 $c$ 가 있을 때.</p>
+</div>
+
+<!-- ============================ 2.5 ============================ -->
+<h2 class="sub"><span class="no">2.5</span>이산형 확률분포 <span class="en">Discrete Distributions</span></h2>
+
+<div class="box thm">
+  <span class="tag">공식</span><span class="title">이산형 분포 요약표</span>
+  <p>$q=1-p$.</p>
+  <div class="scroll"><table class="data">
+    <tr><th>분포</th><th>pmf $f(x)$</th><th>받침</th><th>$E(X)$</th><th>$Var(X)$</th></tr>
+    <tr><td>$\text{Ber}(p)$</td><td>$f(1)=p,\ f(0)=q$</td><td>$x=0,1$</td><td>$p$</td><td>$pq$</td></tr>
+    <tr><td>$B(n,p)$</td><td>$\dbinom{n}{x}p^xq^{n-x}$</td><td>$x=0,1,\dots,n$</td><td>$np$</td><td>$npq$</td></tr>
+    <tr><td>$\text{POI}(\lambda)$</td><td>$\dfrac{e^{-\lambda}\lambda^x}{x!}$</td><td>$x=0,1,2,\dots$</td><td>$\lambda$</td><td>$\lambda$</td></tr>
+    <tr><td>$\text{GEO}(p)$</td><td>$p(1-p)^{x-1}$</td><td>$x=1,2,\dots$</td><td>$\dfrac1p$</td><td>$\dfrac{q}{p^2}$</td></tr>
+    <tr><td>$\text{NB}(r,p)$</td><td>$\dbinom{x-1}{r-1}p^r(1-p)^{x-r}$</td><td>$x=r,r+1,\dots$</td><td>$\dfrac rp$</td><td>$\dfrac{rq}{p^2}$</td></tr>
+    <tr><td>$\text{HYP}(n,N,r)$</td><td>$\dfrac{\binom{r}{x}\binom{N-r}{n-x}}{\binom{N}{n}}$</td><td>$\max(0,n-N+r)\le x\le\min(r,n)$</td><td>$n\dfrac rN$</td><td>$n\dfrac rN\cdot\dfrac{N-r}{N}\cdot\dfrac{N-n}{N-1}$</td></tr>
+  </table></div>
+  <p>식 번호: 베르누이 (2.18), 이항 (2.20)–(2.22), 포아송 (2.24)–(2.25), 기하 (2.27)–(2.29), 음이항 (2.30)–(2.32), 초기하 (2.33)–(2.35).</p>
+</div>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">베르누이 분포</span>
+  <p>$X\sim\text{Ber}(p)$: 성공(1)·실패(0) 두 결과, 성공확률 $p$. $E(X)=p$, $Var(X)=p(1-p)=pq$ (2.18).</p>
+</div>
+<div class="box def">
+  <span class="tag">정의</span><span class="title">지시함수</span>
+  $$I_A(\omega)=\begin{cases}1,&\omega\in A,\\[2pt]0,&\omega\notin A.\end{cases}\qquad I_A\sim\text{Ber}\big(P(A)\big).$$
+</div>
+<div class="box thm">
+  <span class="tag">성질</span><span class="title">지시함수의 성질</span>
+  <ol class="props">
+    <li>멱등: $I_A^2=I_A$, 일반적으로 $I_A^k=I_A\ (k\ge1)$</li>
+    <li>여사건: $I_{A^c}=1-I_A$</li>
+    <li>교집합: $I_{A\cap B}=I_A\,I_B=\min(I_A,I_B)$</li>
+    <li>합집합: $I_{A\cup B}=I_A+I_B-I_A I_B=\max(I_A,I_B)$</li>
+    <li>단조: $A\subseteq B\iff I_A\le I_B$</li>
+  </ol>
+</div>
+<div class="box thm">
+  <span class="tag">성질</span><span class="title">지시함수의 기댓값·분산·공분산</span>
+  <ol class="props">
+    <li>$E(I_A)=P(A)$</li>
+    <li>$Var(I_A)=P(A)-P(A)^2=P(A)\,P(A^c)$</li>
+    <li>$Cov(I_A,I_B)=P(A\cap B)-P(A)P(B)$ (독립 $\iff Cov=0\iff P(A\cap B)=P(A)P(B)$)</li>
+  </ol>
+</div>
+<div class="box thm">
+  <span class="tag">공식</span><span class="title">지시함수법</span>
+  $$X=\sum_{i=1}^n I_{A_i}\ \Longrightarrow\ E(X)=\sum_{i=1}^n P(A_i)\qquad(A_i\text{ 의 독립 불필요}).$$
+</div>
+<div class="box def">
+  <span class="tag">정의</span><span class="title">이항분포</span>
+  <p>$X\sim B(n,p)$: 독립 베르누이 시행 $n$ 회의 성공 횟수 $X=\sum_{i=1}^n X_i$ ($X_i\sim\text{Ber}(p)$).</p>
+  $$f(x)=\binom{n}{x}p^x q^{n-x},\quad x=0,1,\dots,n.$$
+  $$E(X)=np,\qquad Var(X)=npq.$$
+</div>
+<div class="box def">
+  <span class="tag">정의</span><span class="title">다항분포</span>
+  <p>범주확률 $p_1,\dots,p_k$ ($\sum_i p_i=1$)인 독립시행 $n$ 회에서 범주별 횟수 $(X_1,\dots,X_k)$, $\sum_i X_i=n$:</p>
+  $$f(x_1,\dots,x_k)=\frac{n!}{x_1!\,x_2!\cdots x_k!}\,p_1^{x_1}p_2^{x_2}\cdots p_k^{x_k},\qquad \sum_{i=1}^k x_i=n.$$
+  <p>$k=2$ 이면 이항분포.</p>
+</div>
+<div class="box thm">
+  <span class="tag">성질</span><span class="title">다항분포의 적률</span>
+  <ol class="props">
+    <li>주변분포 $X_i\sim B(n,p_i)$: $E(X_i)=np_i$, $Var(X_i)=np_i(1-p_i)$</li>
+    <li>$Cov(X_i,X_j)=-np_ip_j\ (i\ne j)$</li>
+  </ol>
+</div>
+<div class="box def">
+  <span class="tag">정의</span><span class="title">포아송 분포</span>
+  <p>$X\sim\text{POI}(\lambda)$: 단위구간에 평균 $\lambda$ 회 발생하는 희귀사건의 횟수.</p>
+  $$f(x)=\frac{e^{-\lambda}\lambda^x}{x!},\quad x=0,1,2,\dots$$
+  $$E(X)=\lambda,\qquad Var(X)=\lambda.$$
+  <p>$E[X(X-1)]=\lambda^2$.</p>
+</div>
+<div class="box thm">
+  <span class="tag">성질</span><span class="title">포아송 과정</span>
+  <p>길이 $h$ 의 짧은 구간에서</p>
+  <ol class="props">
+    <li>$\displaystyle\lim_{h\to0}\frac{P(1\text{회})}{h}=\lambda$</li>
+    <li>$\displaystyle\lim_{h\to0}\frac{P(\ge2\text{회})}{h}=0$ (즉 $o(h)$)</li>
+    <li>겹치지 않는 구간들의 발생 횟수는 서로 독립</li>
+  </ol>
+  <p>이면 구간 $[0,t]$ 의 발생 횟수 $X(t)\sim\text{POI}(\lambda t)$:
+  $P(X(t)=x)=e^{-\lambda t}\dfrac{(\lambda t)^x}{x!}$.</p>
+</div>
+<div class="box thm">
+  <span class="tag">정리</span><span class="title">포아송에 의한 이항분포 근사</span>
+  <p>$np=\lambda$ 고정, $n\to\infty,\ p\to0$ 이면</p>
+  $$\binom{n}{x}p^x(1-p)^{n-x}\ \longrightarrow\ \frac{e^{-\lambda}\lambda^x}{x!}.$$
+  <p>근사 기준: 대략 $n\ge20,\ p\le0.05$, 또는 $n\ge100,\ np\le10$.</p>
+</div>
+<div class="box def">
+  <span class="tag">정의</span><span class="title">기하분포</span>
+  <p>$X\sim\text{GEO}(p)$: 첫 성공까지의 시행 횟수.</p>
+  $$f(x)=p(1-p)^{x-1},\quad x=1,2,\dots$$
+  $$E(X)=\frac1p,\qquad Var(X)=\frac{q}{p^2}.$$
+  <p>꼬리확률 $P(X\gt k)=(1-p)^k$.</p>
+</div>
+<div class="box thm">
+  <span class="tag">정리</span><span class="title">기하분포의 무기억성</span>
+  $$P(X\gt j+k\mid X\gt j)=P(X\gt k),\qquad P(X\gt j+k)=P(X\gt j)\,P(X\gt k).$$
+</div>
+<div class="box def">
+  <span class="tag">정의</span><span class="title">음이항분포</span>
+  <p>$X\sim\text{NB}(r,p)$: $r$ 번째 성공까지의 시행 횟수. $X=\sum_{i=1}^r X_i$ (독립 기하분포의 합).</p>
+  $$f(x)=\binom{x-1}{r-1}p^r(1-p)^{x-r},\quad x=r,r+1,\dots$$
+  $$E(X)=\frac{r}{p},\qquad Var(X)=\frac{rq}{p^2}.$$
+</div>
+<div class="box thm">
+  <span class="tag">성질</span><span class="title">음이항분포와 이항분포의 관계</span>
+  <p>$r\le n$, $Y\sim B(n,p)$ 이면</p>
+  $$P(X\le n)=P(Y\ge r)=\sum_{k=r}^{n}\binom{n}{k}p^k(1-p)^{n-k}.$$
+</div>
+<div class="box def">
+  <span class="tag">정의</span><span class="title">초기하분포</span>
+  <p>$X\sim\text{HYP}(n,N,r)$: 성공 $r$ 개·실패 $N-r$ 개 중 $n$ 개를 비복원추출할 때 성공 개수.</p>
+  $$f(x)=\frac{\dbinom{r}{x}\dbinom{N-r}{n-x}}{\dbinom{N}{n}},\qquad x=\max(0,\,n-N+r),\dots,\min(r,n).$$
+  $$E(X)=n\frac rN,\qquad Var(X)=n\frac rN\cdot\frac{N-r}{N}\cdot\frac{N-n}{N-1}.$$
+</div>
+<div class="box thm">
+  <span class="tag">성질</span><span class="title">유한모집단 수정항과 이항근사</span>
+  <p>$p=r/N$ 이면</p>
+  $$Var(X)=np(1-p)\cdot\frac{N-n}{N-1}\qquad\Big(\frac{N-n}{N-1}:\ \text{유한모집단 수정항}\Big).$$
+  $$\lim_{\substack{N\to\infty,\,r\to\infty\\ r/N\to p}}\frac{\binom rx\binom{N-r}{n-x}}{\binom Nn}=\binom nx p^x(1-p)^{n-x}.$$
+</div>
+
+<!-- ============================ 2.6 ============================ -->
+<h2 class="sub"><span class="no">2.6</span>연속형 확률분포 <span class="en">Continuous Distributions</span></h2>
+
+<div class="box thm">
+  <span class="tag">공식</span><span class="title">연속형 분포 요약표</span>
+  <div class="scroll"><table class="data">
+    <tr><th>분포</th><th>pdf $f(x)$</th><th>받침</th><th>$E(X)$</th><th>$Var(X)$</th></tr>
+    <tr><td>$U(a,b)$</td><td>$\dfrac{1}{b-a}$</td><td>$a\le x\le b$</td><td>$\dfrac{a+b}{2}$</td><td>$\dfrac{(b-a)^2}{12}$</td></tr>
+    <tr><td>$\text{EXP}(\theta)$</td><td>$\dfrac{1}{\theta}e^{-x/\theta}$</td><td>$x\gt0$</td><td>$\theta$</td><td>$\theta^2$</td></tr>
+    <tr><td>$N(\mu,\sigma^2)$</td><td>$\dfrac{1}{\sqrt{2\pi}\,\sigma}e^{-(x-\mu)^2/2\sigma^2}$</td><td>$-\infty\lt x\lt\infty$</td><td>$\mu$</td><td>$\sigma^2$</td></tr>
+    <tr><td>$\text{GAM}(k,\theta)$</td><td>$\dfrac{1}{\theta^k\Gamma(k)}x^{k-1}e^{-x/\theta}$</td><td>$x\gt0$</td><td>$k\theta$</td><td>$k\theta^2$</td></tr>
+    <tr><td>$\text{BETA}(a,b)$</td><td>$\dfrac{1}{B(a,b)}x^{a-1}(1-x)^{b-1}$</td><td>$0\lt x\lt1$</td><td>$\dfrac{a}{a+b}$</td><td>$\dfrac{ab}{(a+b)^2(a+b+1)}$</td></tr>
+  </table></div>
+  <p>식 번호: 균일 (2.36), 지수 (2.41), 정규 (2.42)·(2.44), 감마 (2.50).</p>
+</div>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">균일분포</span>
+  $$X\sim U(a,b):\quad f(x)=\frac{1}{b-a},\quad F(x)=\frac{x-a}{b-a}\quad(a\le x\le b).$$
+  $$E(X)=\frac{a+b}{2},\qquad Var(X)=\frac{(b-a)^2}{12}.$$
+</div>
+<div class="box def">
+  <span class="tag">정의</span><span class="title">지수분포</span>
+  <p>$X\sim\text{EXP}(\theta)$, 척도모수 $\theta=1/\lambda$:</p>
+  $$f(x)=\frac{1}{\theta}e^{-x/\theta},\ x\gt0;\qquad F(x)=1-e^{-x/\theta}.$$
+  $$E(X)=\theta,\qquad Var(X)=\theta^2.\tag{2.41}$$
+</div>
+<div class="box thm">
+  <span class="tag">성질</span><span class="title">포아송 과정의 대기시간</span>
+  <p>발생률 $\lambda$ 인 포아송 과정에서 첫 사건까지의 대기시간 $X$:</p>
+  $$P(X\gt t)=P(Y_t=0)=e^{-\lambda t},\qquad f_X(t)=\lambda e^{-\lambda t}=\tfrac1\theta e^{-t/\theta}\ (t\gt0).$$
+  <p>즉 포아송 과정의 사건 사이 간격은 지수분포를 따른다.</p>
+</div>
+<div class="box thm">
+  <span class="tag">정리</span><span class="title">지수분포의 무기억성</span>
+  $$P(X\gt a+t\mid X\gt a)=P(X\gt t).$$
+  <p>연속형 분포 중 무기억성을 갖는 것은 지수분포뿐이다.</p>
+</div>
+<div class="box def">
+  <span class="tag">정의</span><span class="title">정규분포</span>
+  <p>$X\sim N(\mu,\sigma^2)$:</p>
+  $$f(x)=\frac{1}{\sqrt{2\pi}\,\sigma}\exp\!\Big[-\frac{(x-\mu)^2}{2\sigma^2}\Big],\quad-\infty\lt x\lt\infty.\tag{2.42}$$
+  $$E(X)=\mu,\qquad Var(X)=\sigma^2.\tag{2.44}$$
+</div>
+<div class="box thm">
+  <span class="tag">성질</span><span class="title">과녁 모형에 의한 정규분포 유도 (Herschel–Maxwell)</span>
+  <ol class="props">
+    <li>가로 오차 $X$, 세로 오차 $Y$ 는 독립이고 같은 밀도 $f$</li>
+    <li>탄착점의 밀도는 중심거리 $\sqrt{x^2+y^2}$ 에만 의존 (회전대칭)</li>
+  </ol>
+  <p>이면 $f(x)f(y)=h(x^2+y^2)$ 로부터 $f(x)=Ce^{-kx^2}$, $C=\sqrt{k/\pi}$, $k=\dfrac{1}{2\sigma^2}$ 이 되어 $N(0,\sigma^2)$.</p>
+</div>
+<div class="box thm">
+  <span class="tag">성질</span><span class="title">정규분포의 선형변환</span>
+  <p>$X\sim N(\mu,\sigma^2)$, $Y=aX+b$ ($a\ne0$) 이면</p>
+  $$Y\sim N\big(a\mu+b,\ a^2\sigma^2\big).\tag{2.43}$$
+</div>
+<div class="box thm">
+  <span class="tag">정리</span><span class="title">표준화</span>
+  $$Z=\frac{X-\mu}{\sigma}\sim N(0,1),\qquad F(x)=\Phi\!\Big(\frac{x-\mu}{\sigma}\Big),\qquad \Phi(-z)=1-\Phi(z).$$
+</div>
+<div class="box def">
+  <span class="tag">정의</span><span class="title">표준정규 누적분포함수</span>
+  $$\Phi(z)=P(Z\le z)=\int_{-\infty}^{z}\phi(t)\,dt=\int_{-\infty}^{z}\frac{1}{\sqrt{2\pi}}e^{-t^2/2}\,dt.$$
+  <p>$\Phi'(z)=\phi(z)$.</p>
+</div>
+<div class="box thm">
+  <span class="tag">성질</span><span class="title">$\Phi$ 의 성질</span>
+  <ol class="props">
+    <li>$\Phi(-\infty)=0$, $\Phi(\infty)=1$, 단조증가하는 연속함수</li>
+    <li>대칭성: $\Phi(-z)=1-\Phi(z)$, $\Phi(0)=\tfrac12$</li>
+    <li>구간확률: $P(a\le Z\le b)=\Phi(b)-\Phi(a)$, $P(Z\gt z)=1-\Phi(z)$</li>
+    <li>$X\sim N(\mu,\sigma^2)$ 이면
+      $$P(a\le X\le b)=\Phi\!\Big(\frac{b-\mu}{\sigma}\Big)-\Phi\!\Big(\frac{a-\mu}{\sigma}\Big).$$</li>
+  </ol>
+</div>
+<div class="box thm">
+  <span class="tag">공식</span><span class="title">가우스 적분과 표준정규 적분</span>
+  $$\int_{-\infty}^\infty e^{-x^2/2}\,dx=\sqrt{2\pi},\qquad \int_{-\infty}^\infty e^{-kx^2}\,dx=\sqrt{\pi/k}.$$
+  $$\int_{-\infty}^{\infty}\phi(z)\,dz=1,\qquad \int_{-\infty}^{\infty} z\,\phi(z)\,dz=0,\qquad \int_{-\infty}^{\infty} z^2\,\phi(z)\,dz=1.$$
+</div>
+<div class="box def">
+  <span class="tag">정의</span><span class="title">이변량 정규분포의 결합 pdf</span>
+  <p>모수 $\mu_X,\mu_Y,\sigma_X,\sigma_Y\gt0$, $|\rho|\lt1$:</p>
+  $$\begin{aligned}
+  f(x,y)&=\frac{1}{2\pi\sigma_X\sigma_Y\sqrt{1-\rho^2}}\exp\!\left\{-\frac{Q}{2(1-\rho^2)}\right\},\\
+  Q&=\Big(\frac{x-\mu_X}{\sigma_X}\Big)^2-2\rho\,\frac{x-\mu_X}{\sigma_X}\,\frac{y-\mu_Y}{\sigma_Y}+\Big(\frac{y-\mu_Y}{\sigma_Y}\Big)^2.
+  \end{aligned}\tag{2.47}$$
+</div>
+<div class="box thm">
+  <span class="tag">정리</span><span class="title">이변량 정규분포의 주변·조건부분포와 공분산</span>
+  <ol class="props">
+    <li>주변분포: $X\sim N(\mu_X,\sigma_X^2)$, $Y\sim N(\mu_Y,\sigma_Y^2)$</li>
+    <li>$Cov(X,Y)=\rho\,\sigma_X\sigma_Y$, 곧 $\rho=\dfrac{Cov(X,Y)}{\sigma_X\sigma_Y}$</li>
+    <li>조건부분포 $Y\mid x$ 도 정규이며
+      $$E(Y\mid x)=\mu_Y+\rho\frac{\sigma_Y}{\sigma_X}(x-\mu_X),\qquad Var(Y\mid x)=\sigma_Y^2(1-\rho^2).\tag{2.49}$$</li>
+    <li>$\rho=0\iff X,Y$ 독립</li>
+    <li>주변분포가 둘 다 정규라고 결합분포가 이변량 정규인 것은 아니다</li>
+  </ol>
+</div>
+<div class="box thm">
+  <span class="tag">공식</span><span class="title">이변량 정규분포의 결합 적률생성함수</span>
+  $$\begin{aligned}
+  M(t_1,t_2)&=E\big[e^{t_1X+t_2Y}\big]\\
+  &=\exp\!\Big\{\mu_X t_1+\mu_Y t_2+\tfrac12\big(\sigma_X^2 t_1^2+2\rho\,\sigma_X\sigma_Y\, t_1t_2+\sigma_Y^2 t_2^2\big)\Big\}.
+  \end{aligned}\tag{2.48}$$
+  <p>독립 표준정규 $Z_1,Z_2$ 로 $X=\mu_X+\sigma_X Z_1$, $Y=\mu_Y+\sigma_Y\big(\rho Z_1+\sqrt{1-\rho^2}\,Z_2\big)$.</p>
+</div>
+<div class="box def">
+  <span class="tag">정의</span><span class="title">감마함수</span>
+  $$\Gamma(k)=\int_0^\infty t^{k-1}e^{-t}\,dt\qquad(k\gt0).$$
+</div>
+<div class="box thm">
+  <span class="tag">성질</span><span class="title">감마함수의 성질</span>
+  <ol class="props">
+    <li>점화식: $\Gamma(k)=(k-1)\,\Gamma(k-1)$</li>
+    <li>$\Gamma(1)=1$, $\Gamma(n)=(n-1)!$ ($n$ 자연수), 곧 $\Gamma(n+1)=n!$</li>
+    <li>$\Gamma(\tfrac12)=\sqrt\pi$</li>
+  </ol>
+</div>
+<div class="box def">
+  <span class="tag">정의</span><span class="title">감마분포</span>
+  <p>$X\sim\text{GAM}(k,\theta)$, 형상모수 $k$, 척도모수 $\theta$:</p>
+  $$f(x)=\frac{1}{\theta^k\Gamma(k)}x^{k-1}e^{-x/\theta},\quad x\gt0.\tag{2.50}$$
+  $$E(X)=k\theta,\qquad Var(X)=k\theta^2.$$
+</div>
+<div class="box thm">
+  <span class="tag">성질</span><span class="title">감마분포와 지수분포의 관계</span>
+  <ol class="props">
+    <li>$\text{GAM}(1,\theta)=\text{EXP}(\theta)$</li>
+    <li>$X_1,\dots,X_k$ 독립 $\text{EXP}(\theta)$ 이면 $X_1+\cdots+X_k\sim\text{GAM}(k,\theta)$ (얼랑분포)</li>
+  </ol>
+</div>
+<div class="box def">
+  <span class="tag">정의</span><span class="title">베타함수</span>
+  $$B(a,b)=\int_0^1 x^{a-1}(1-x)^{b-1}\,dx=\frac{\Gamma(a)\Gamma(b)}{\Gamma(a+b)}.$$
+</div>
+<div class="box def">
+  <span class="tag">정의</span><span class="title">베타분포</span>
+  $$X\sim\text{BETA}(a,b):\quad f(x)=\frac{1}{B(a,b)}x^{a-1}(1-x)^{b-1},\ 0\lt x\lt1.$$
+  $$E(X)=\frac{a}{a+b},\qquad Var(X)=\frac{ab}{(a+b)^2(a+b+1)}.$$
+  <p>$a=b=1$ 이면 $U(0,1)$.</p>
+</div>
+<div class="box def">
+  <span class="tag">정의</span><span class="title">그 외의 연속형 분포</span>
+  <ol class="props">
+    <li>와이블: $f(x)=\dfrac{\beta}{\theta^\beta}x^{\beta-1}e^{-(x/\theta)^\beta}$ ($\beta=2$ 면 레일리)</li>
+    <li>파레토: $f(x)=\dfrac{k}{\theta}(1+x/\theta)^{-(k+1)}$</li>
+    <li>코시: $f(x)=\dfrac{1}{\pi\beta[1+((x-\alpha)/\beta)^2]}$ (평균이 존재하지 않음)</li>
+  </ol>
+</div>
+
+<!-- ============================ 2.7 ============================ -->
+<h2 class="sub"><span class="no">2.7</span>확률변수들의 함수 <span class="en">Functions of Random Variables</span></h2>
+
+<div class="box thm">
+  <span class="tag">공식</span><span class="title">누적분포함수를 이용한 방법</span>
+  <ol class="props">
+    <li>이산형: $f_Y(y)=\displaystyle\sum_{\{x:\,g(x)=y\}}f_X(x)$</li>
+    <li>연속형: $F_Y(y)=P(g(X)\le y)$ 를 $X$ 의 확률로 바꿔 적분한 뒤 미분</li>
+  </ol>
+</div>
+<div class="box thm">
+  <span class="tag">정리</span><span class="title">단조변환 공식</span>
+  <p>$g$ 가 일대일(단조)이면 $Y=g(X)$ 의 밀도는</p>
+  $$f_Y(y)=f_X\big(g^{-1}(y)\big)\,\Big|\frac{d}{dy}g^{-1}(y)\Big|.$$
+</div>
+<div class="box thm">
+  <span class="tag">공식</span><span class="title">$Y=X^2$ 의 밀도 (다대일 변환)</span>
+  $$f_Y(y)=\frac{1}{2\sqrt y}\big[f_X(\sqrt y)+f_X(-\sqrt y)\big],\quad y\gt0.$$
+  <p>$X\sim N(0,1)$ 이면 $f_Y(y)=\dfrac{1}{\sqrt{2\pi}}\,y^{-1/2}e^{-y/2}$, 곧 $X^2\sim\text{GAM}(\tfrac12,2)=\chi^2(1)$.</p>
+</div>
+<div class="box thm">
+  <span class="tag">정리</span><span class="title">확률적분변환</span>
+  <p>연속형 $X$ 의 cdf $F$ 가 연속이고 증가하면 $U=F(X)\sim U(0,1)$.</p>
+  <p>역으로 $U\sim U(0,1)$ 이면 $X=F^{-1}(U)$ 의 cdf 는 $F$ (역변환 표본추출).</p>
+</div>
+<div class="box thm">
+  <span class="tag">정리</span><span class="title">이산형 결합변환</span>
+  $$f_{\boldsymbol Y}(\boldsymbol y)=\sum_{\{\boldsymbol x:\,g(\boldsymbol x)=\boldsymbol y\}}f_{\boldsymbol X}(\boldsymbol x).$$
+  <p>$g$ 가 일대일이면 $f_{\boldsymbol Y}(\boldsymbol y)=f_{\boldsymbol X}\big(g^{-1}(\boldsymbol y)\big)$ (야코비안이 붙지 않는다).</p>
+</div>
+<div class="box thm">
+  <span class="tag">정리</span><span class="title">연속형 결합변환 (야코비안)</span>
+  <p>$\boldsymbol Y=g(\boldsymbol X)$ 가 일대일이고 역변환 $x_i=h_i(\boldsymbol y)$ 가 연속 편도함수를 가지면</p>
+  $$\begin{aligned}
+  f_{\boldsymbol Y}(\boldsymbol y)&=f_{\boldsymbol X}\big(h_1(\boldsymbol y),\dots,h_n(\boldsymbol y)\big)\,|J|,\\
+  J&=\det\!\Big(\frac{\partial(x_1,\dots,x_n)}{\partial(y_1,\dots,y_n)}\Big).
+  \end{aligned}$$
+</div>
+<div class="box thm">
+  <span class="tag">정리</span><span class="title">합성곱</span>
+  <p>$X,Y$ 가 독립이면 $Z=X+Y$ 의 분포는</p>
+  $$f_Z(z)=\begin{cases}\displaystyle\sum_{x}f_X(x)\,f_Y(z-x)&\text{이산형}\\[6pt]\displaystyle\int_{-\infty}^{\infty}f_X(x)\,f_Y(z-x)\,dx&\text{연속형}\end{cases}$$
+  <p>연속형 cdf 꼴: $F_Z(z)=\displaystyle\int_{-\infty}^{\infty}F_Y(z-x)\,f_X(x)\,dx$.</p>
+</div>
+<div class="box thm">
+  <span class="tag">공식</span><span class="title">합성곱의 적분구간</span>
+  <ol class="props">
+    <li>적분범위 $=$ $x$ 와 $z-x$ 가 둘 다 각자의 지지집합에 드는 범위. $X,Y\in[0,1]$ 이면 $x\in\big[\max(0,\,z-1),\ \min(1,\,z)\big]$</li>
+    <li>구간분할 경계점 $=$ 지지집합 상자의 꼭짓점($2^n$ 개)을 합에 대입한 값들을 중복 제거·정렬한 것</li>
+  </ol>
+</div>
+<div class="box thm">
+  <span class="tag">성질</span><span class="title">변환으로 얻는 주요 분포</span>
+  <ol class="props">
+    <li>독립 $X,Y\sim U(0,1)$: $X+Y$ 는 삼각분포 $f_Z(z)=z\ (0\lt z\le1),\ 2-z\ (1\lt z\le2)$</li>
+    <li>독립 $X_1,X_2\sim\text{EXP}(1)$: $X_1+X_2\sim\text{GAM}(2,1)$, $X_1-X_2$ 는 이중지수(라플라스) $\tfrac12e^{-|y|}$, 둘은 독립이 아님</li>
+    <li>독립 $X_1,X_2\sim N(0,1)$: $X_1+X_2\sim N(0,2)$, $X_1/X_2$ 는 코시분포 $\dfrac{1}{\pi}\dfrac{1}{1+y^2}$</li>
+  </ol>
+</div>
+
+<!-- ============================ 2.8 ============================ -->
+<h2 class="sub"><span class="no">2.8</span>적률생성함수 <span class="en">Moment Generating Function</span></h2>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">적률</span>
+  <ol class="props">
+    <li>$r$ 차 적률: $\mu_r'=E(X^r)$</li>
+    <li>$r$ 차 중심적률: $\mu_r=E[(X-\mu)^r]$</li>
+    <li>평균 $\mu_1'=\mu$, 분산 $\mu_2=\sigma^2$</li>
+    <li>왜도 $\mu_3/\sigma^3$, 첨도 $\mu_4/\sigma^4$</li>
+  </ol>
+</div>
+<div class="box def">
+  <span class="tag">정의</span><span class="title">적률생성함수 (mgf)</span>
+  <p>$-h\lt t\lt h$ 에서 기댓값이 존재하면</p>
+  $$M_X(t)=E\big(e^{tX}\big)=\sum_{r\ge0}\frac{t^r}{r!}E(X^r).$$
+</div>
+<div class="box thm">
+  <span class="tag">정리</span><span class="title">mgf 로부터 적률</span>
+  $$M_X^{(r)}(0)=E(X^r)\qquad(M'(0)=E(X),\ M''(0)=E(X^2)).$$
+</div>
+<div class="box thm">
+  <span class="tag">공식</span><span class="title">주요 분포의 적률생성함수</span>
+  <div class="scroll"><table class="data">
+    <tr><th>분포</th><th>$M_X(t)$</th></tr>
+    <tr><td>$B(n,p)$</td><td>$(q+pe^t)^n$</td></tr>
+    <tr><td>$\text{POI}(\lambda)$</td><td>$e^{\lambda(e^t-1)}$</td></tr>
+    <tr><td>$\text{EXP}(\theta)$</td><td>$(1-\theta t)^{-1}\quad(t\lt\tfrac1\theta)$</td></tr>
+    <tr><td>$\text{GAM}(k,\theta)$</td><td>$(1-\theta t)^{-k}\quad(t\lt\tfrac1\theta)$</td></tr>
+    <tr><td>$N(\mu,\sigma^2)$</td><td>$\exp\!\big(\mu t+\tfrac12\sigma^2t^2\big)$</td></tr>
+    <tr><td>$N(0,1)$</td><td>$e^{t^2/2}$</td></tr>
+  </table></div>
+</div>
+<div class="box thm">
+  <span class="tag">정리</span><span class="title">mgf 의 유일성</span>
+  <p>두 확률변수의 mgf 가 어떤 구간에서 일치하면 두 분포는 같다.</p>
+</div>
+<div class="box thm">
+  <span class="tag">정리</span><span class="title">선형변환과 독립합의 mgf</span>
+  <ol class="props">
+    <li>$Y=aX+b$ 이면 $M_Y(t)=e^{bt}M_X(at)$</li>
+    <li>$X_1,\dots,X_n$ 독립, $Y=\sum_i X_i$ 이면 $M_Y(t)=\displaystyle\prod_{i=1}^{n}M_{X_i}(t)$</li>
+  </ol>
+</div>
+<div class="box thm">
+  <span class="tag">성질</span><span class="title">독립합의 분포</span>
+  <ol class="props">
+    <li>독립 $\text{Ber}(p)$ $n$ 개의 합 $\sim B(n,p)$</li>
+    <li>독립 $\text{POI}(\lambda_i)$ 들의 합 $\sim\text{POI}(\sum\lambda_i)$</li>
+    <li>독립 $\text{EXP}(\theta)$ $n$ 개의 합 $\sim\text{GAM}(n,\theta)$</li>
+    <li>독립 $X_i\sim N(\mu_i,\sigma_i^2)$ 이면 $\sum a_iX_i\sim N\big(\sum a_i\mu_i,\ \sum a_i^2\sigma_i^2\big)$</li>
+  </ol>
+</div>
+<div class="box def">
+  <span class="tag">정의</span><span class="title">결합 적률생성함수</span>
+  $$M_{\boldsymbol X}(t_1,\dots,t_k)=E\Big[\exp\Big(\sum_{i=1}^{k}t_iX_i\Big)\Big].$$
+  <p>주변 적률생성함수 (2.62):</p>
+  $$M_{X_i}(t_i)=M_{\boldsymbol X}(0,\dots,0,\,t_i,\,0,\dots,0).$$
+</div>
+<div class="box thm">
+  <span class="tag">정리</span><span class="title">독립과 결합 mgf</span>
+  $$X,Y\ \text{독립}\iff M_{X,Y}(t_1,t_2)=M_X(t_1)\,M_Y(t_2).$$
+</div>
+
+<!-- ============================ 2.9 ============================ -->
+<h2 class="sub"><span class="no">2.9</span>확률생성함수 <span class="en">Probability Generating Function</span></h2>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">확률생성함수 (pgf)</span>
+  <p>$X$ 가 값 $0,1,2,\dots$ 를 $p_j=P(X=j)$ 로 가질 때, $|s|\le1$ 에서</p>
+  $$G_X(s)=E\big(s^X\big)=\sum_{j=0}^{\infty}p_j\,s^j.$$
+</div>
+<div class="box thm">
+  <span class="tag">성질</span><span class="title">확률생성함수의 성질</span>
+  <ol class="props">
+    <li>평균: $E(X)=G_X'(1)$, 계승적률 $E[X(X-1)\cdots(X-k+1)]=G_X^{(k)}(1)$</li>
+    <li>독립합: $Z=X+Y$ ($X,Y$ 독립)이면 $G_Z(s)=G_X(s)\,G_Y(s)$</li>
+    <li>확률 복원: $P(X=k)=\dfrac{1}{k!}\,G_X^{(k)}(0)$</li>
+  </ol>
+</div>
+<div class="box thm">
+  <span class="tag">공식</span><span class="title">이항·포아송의 확률생성함수</span>
+  <ol class="props">
+    <li>$B(n,p)$: $G_X(s)=(q+ps)^n$ (베르누이 pgf $q+ps$)</li>
+    <li>$\text{POI}(\lambda)$: $G_X(s)=e^{\lambda(s-1)}$</li>
+  </ol>
+</div>
+<div class="box def">
+  <span class="tag">정의</span><span class="title">결합 확률생성함수</span>
+  $$G_{X_1,\dots,X_r}(s_1,\dots,s_r)=E\Big[\prod_i s_i^{X_i}\Big].$$
+</div>
+
+<nav class="pager">
+  <a href="2-exercises.html">← 이전<small>연습문제 · 2장</small></a>
+  <a class="next" href="../ch03/3-1_population-sample.html">다음 →<small>3.1 모집단과 표본</small></a>
+</nav>
+
+</body>
+</html>

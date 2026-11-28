@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>7장 · 요약노트</title>
+<link rel="stylesheet" href="../../../assets/note.css">
+<script>
+  MathJax = {
+    tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+    output: { font: 'mathjax-fira', mtextInheritFont: true, linebreaks: { inline: false } },
+    svg: { fontCache: 'global' }
+  };
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-svg.js"></script>
+</head>
+<body>
+
+<header class="doc">
+  <a class="home" href="../../../index.html">⌂ 홈</a>
+  <div class="ch">수리통계학 · 7장 선형 회귀모형</div>
+  <h1><span class="no">요약</span>7장 요약노트 <span class="en">chapter summary</span></h1>
+</header>
+
+<!-- ================= 7.1 ================= -->
+<h2 class="sub">상관계수 <span class="en">correlation coefficient</span></h2>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">상관계수</span>
+  $$\rho(X,Y)=\frac{Cov(X,Y)}{SD(X)\cdot SD(Y)}$$
+  <p>$X^{*}=\dfrac{X-\mu_X}{SD(X)},\ Y^{*}=\dfrac{Y-\mu_Y}{SD(Y)}$ 로 두면 $\rho(X,Y)=Cov(X^{*},Y^{*})$
+  (표준화된 두 변수의 공분산).</p>
+</div>
+
+<div class="box thm">
+  <span class="tag">성질</span><span class="title">상관계수의 성질</span>
+  <ol class="props">
+    <li>$\rho(X,Y)=\rho(Y,X)$.</li>
+    <li>$\rho(aX+b,\;cY+d)=\rho(X,Y)$ ($a,c$ 는 0이 아닌 동부호, $b,d$ 는 임의의 상수).</li>
+    <li>$|\rho(X,Y)|\le 1$.</li>
+    <li>$|\rho(X,Y)|=1 \iff Y=aX+b$ ($a\neq 0$).</li>
+    <li>$X,Y$ 가 서로 독립이면 $\rho(X,Y)=0$. 역은 성립하지 않는다.</li>
+  </ol>
+</div>
+
+<h2 class="sub">표본상관계수 <span class="en">sample correlation coefficient</span></h2>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">표본상관계수</span>
+  $$R=\frac{\sum_{i=1}^{n}(X_i-\bar X_n)(Y_i-\bar Y_n)}{\sqrt{\sum_{i=1}^{n}(X_i-\bar X_n)^2}\;\sqrt{\sum_{i=1}^{n}(Y_i-\bar Y_n)^2}}$$
+  $$R=\frac{S_{XY}}{S_X S_Y}\tag{7.2}$$
+</div>
+
+<div class="box thm">
+  <span class="tag">정리</span><span class="title">무상관 검정통계량</span>
+  <p>$(X_i,Y_i)$ 가 이변량 정규분포를 따르고 $\rho=0$ 이면</p>
+  $$T=\frac{R\sqrt{n-2}}{\sqrt{1-R^2}}\ \sim\ t(n-2)$$
+</div>
+
+<div class="box thm">
+  <span class="tag">공식</span><span class="title">피셔 변환</span>
+  <p>$\rho\neq0$ 일 때 표본이 충분히 크면 $Z=\tfrac12\log\dfrac{1+R}{1-R}$ 는 근사적으로 다음 정규분포를 따른다.</p>
+  $$E(Z)=\frac12\log\frac{1+\rho}{1-\rho},\qquad Var(Z)=\frac{1}{n-3}$$
+</div>
+
+<!-- ================= 7.2 ================= -->
+<h2 class="sub">단순선형 회귀모형 <span class="en">simple linear regression model</span></h2>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">회귀함수</span>
+  <p>조건부 기댓값 $E[Y|x]=\int_{-\infty}^{\infty} y\,f_{Y|x}(y|x)\,dy$ 와 $x$ 의 관계. $X$ 는 설명변수(독립변수),
+  $Y$ 는 반응변수(종속변수).</p>
+  $$E[Y|x]=\beta_0+\beta_1 x\tag{7.3}$$
+</div>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">단순선형 회귀모형</span>
+  $$Y=\beta_0+\beta_1 x+\varepsilon,\qquad \varepsilon\sim N(0,\sigma^2)\tag{7.4}$$
+  <ol class="props">
+    <li>$\beta_0,\beta_1$: 회귀계수(회귀모수). $E[Y|x]=\beta_0+\beta_1x$ 는 회귀직선.</li>
+    <li><b>등분산성</b><span class="en">homoscedasticity</span>: 오차분산 $\sigma^2$ 이 $x$ 에 의존하지 않음.</li>
+    <li>모형은 $Y|x\sim N(\beta_0+\beta_1 x,\ \sigma^2)$ 과 동등하다.</li>
+  </ol>
+</div>
+
+<div class="box thm">
+  <span class="tag">정리</span><span class="title">회귀직선과 상관계수</span>
+  <p>모든 $x$ 에서 $E[Y|x]=\beta_0+\beta_1 x$ 이면</p>
+  $$E[Y|X=x]=\mu_Y+\frac{\rho\,\sigma_Y}{\sigma_X}(x-\mu_X)$$
+  $$\beta_0=\mu_Y-\frac{\rho\,\mu_X\,\sigma_Y}{\sigma_X},\qquad \beta_1=\frac{\rho\,\sigma_Y}{\sigma_X}\tag{7.6}$$
+  <p>회귀직선은 $(\mu_X,\mu_Y)$ 를 지난다. $|\rho|\lt1$ 이므로 $x$ 가 $1$ 표준편차 커질 때 $E(Y|x)$ 는 $\rho\sigma_Y$ 만큼만
+  증가한다(평균으로의 회귀).</p>
+</div>
+
+<h2 class="sub">이변량 정규분포의 조건부 분포 <span class="en">conditional distribution of the bivariate normal distribution</span></h2>
+
+<div class="box thm">
+  <span class="tag">공식</span><span class="title">이변량 정규분포의 조건부 밀도</span>
+  <p>모수 $(\mu_X,\mu_Y,\sigma_X,\sigma_Y,\rho)$ 인 이변량 정규벡터에서</p>
+  $$\begin{aligned}
+  f_{Y|x}(y|x)&=\frac{1}{\sqrt{2\pi}\,\sigma_Y\sqrt{1-\rho^2}}\\
+  &\quad\times\exp\!\left\{-\frac{1}{2\sigma_Y^2(1-\rho^2)}\Big[\,y-\mu_Y-\tfrac{\rho\sigma_Y}{\sigma_X}(x-\mu_X)\Big]^2\right\}
+  \end{aligned}\tag{7.7}$$
+  $$E(Y|x)=\mu_Y+\frac{\rho\sigma_Y}{\sigma_X}(x-\mu_X),\qquad Var(Y|x)=(1-\rho^2)\sigma_Y^2$$
+</div>
+
+<!-- ================= 7.3 ================= -->
+<h2 class="sub">최소제곱 추정 <span class="en">least squares estimation</span></h2>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">오차제곱합과 최소제곱 추정량</span>
+  $$SSE(\beta_0,\beta_1)=\sum_{i=1}^{n}(Y_i-\beta_0-\beta_1 x_i)^2\tag{7.8}$$
+  <p>를 최소화하는 $\beta_0,\beta_1$ 을 <b>최소제곱 추정량</b>이라 한다(오차의 분포가정 불필요).</p>
+</div>
+
+<div class="box thm">
+  <span class="tag">정리</span><span class="title">최소제곱 추정량</span>
+  $$\hat\beta_1=\frac{\sum_{i=1}^{n}(x_i-\bar x_n)(Y_i-\bar Y_n)}{\sum_{i=1}^{n}(x_i-\bar x_n)^2}=\frac{S_{XY}}{S_X^2}$$
+  $$\hat\beta_0=\bar Y_n-\hat\beta_1\bar x_n$$
+</div>
+
+<h2 class="sub">최대가능도 추정 <span class="en">maximum likelihood estimation</span></h2>
+
+<div class="box thm">
+  <span class="tag">정리</span><span class="title">최대가능도 추정량</span>
+  <p>$Y_i|x_i\sim N(\beta_0+\beta_1 x_i,\sigma^2)$ 독립일 때 $\hat\beta_0,\hat\beta_1$ 은 최소제곱 추정량과 같고</p>
+  $$\hat\sigma^2=\frac1n\sum_{i=1}^{n}(Y_i-\hat\beta_0-\hat\beta_1 x_i)^2$$
+</div>
+
+<h2 class="sub">추정량의 성질 <span class="en">properties of the estimators</span></h2>
+
+<div class="box thm">
+  <span class="tag">성질</span><span class="title">회귀계수 추정량의 분포</span>
+  $$\hat\beta_0\sim N\!\left(\beta_0,\ \frac{\sigma^2\sum_{i=1}^{n}x_i^2}{n\sum_{i=1}^{n}(x_i-\bar x_n)^2}\right)$$
+  $$\hat\beta_1\sim N\!\left(\beta_1,\ \frac{\sigma^2}{\sum_{i=1}^{n}(x_i-\bar x_n)^2}\right)$$
+</div>
+
+<div class="box thm">
+  <span class="tag">정리</span><span class="title">가우스–마르코프 정리 (단순회귀)</span>
+  <p>최소제곱 추정량 $\hat\beta_0,\hat\beta_1$ 은 $Y_i$ 들의 선형결합인 비편향추정량 중 분산이 가장 작은
+  최적 선형 비편향추정량(BLUE)이다.</p>
+</div>
+
+<div class="box thm">
+  <span class="tag">정리</span><span class="title">독립성과 카이제곱분포</span>
+  <ol class="props">
+    <li>$\hat\beta_1,\ \bar Y_n,\ \hat\sigma^2$ 은 서로 독립이다.</li>
+    <li>$\dfrac{n\hat\sigma^2}{\sigma^2}\sim\chi^2(n-2)$ (여기서 $\hat\sigma^2$ 은 최대가능도 추정량).</li>
+  </ol>
+</div>
+
+<div class="box thm">
+  <span class="tag">공식</span><span class="title">$\sigma^2$ 의 최소분산 비편향추정량</span>
+  <p>$E(\hat\sigma^2_{\text{MLE}})=\dfrac{(n-2)\sigma^2}{n}$ 이므로</p>
+  $$\hat\sigma^2=\frac{1}{n-2}\sum_{i=1}^{n}(Y_i-\hat\beta_0-\hat\beta_1 x_i)^2\tag{7.10}$$
+  <p>이하 $\hat\sigma$ 는 이 추정량의 제곱근.</p>
+</div>
+
+<div class="box thm">
+  <span class="tag">정리</span><span class="title">$\hat\beta_1$ 의 스튜던트화 분포</span>
+  $$\frac{(\hat\beta_1-\beta_1)\sqrt{\sum_{i=1}^{n}(x_i-\bar x_n)^2}}{\hat\sigma}\ \sim\ t(n-2)$$
+</div>
+
+<!-- ================= 7.4 ================= -->
+<h2 class="sub">기울기에 대한 검정과 신뢰구간 <span class="en">test and confidence interval for the slope</span></h2>
+
+<div class="box thm">
+  <span class="tag">공식</span><span class="title">$\beta_1$ 의 $t$ 검정과 신뢰구간</span>
+  <p>$H_0:\beta_1=\beta_{10}$, 검정통계량</p>
+  $$T=\frac{(\hat\beta_1-\beta_{10})\sqrt{\sum(x_i-\bar x_n)^2}}{\hat\sigma}\ \overset{H_0}{\sim}\ t(n-2)$$
+  <ol class="props">
+    <li>양측 $H_1:\beta_1\neq\beta_{10}$ (7.11): $|T|\ge t_{\alpha/2}(n-2)$ (7.12).</li>
+    <li>단측 $H_1:\beta_1\gt\beta_{10}$ (7.13): $T\ge t_\alpha(n-2)$ (7.14).</li>
+    <li>$\beta_1$ 의 $100(1-\alpha)\%$ 신뢰구간:
+      $$\left[\hat\beta_1\ \pm\ t_{\alpha/2}(n-2)\cdot\frac{\hat\sigma}{\sqrt{\sum(x_i-\bar x_n)^2}}\right]\tag{7.15}$$</li>
+  </ol>
+</div>
+
+<div class="box thm">
+  <span class="tag">공식</span><span class="title">검정력함수와 비중심 $t$ 분포</span>
+  $$\delta=\frac{(\beta_1-\beta_{10})\sqrt{\sum(x_i-\bar x_n)^2}}{\sigma},\qquad
+    T_\delta\sim t'(n-2,\ \delta)$$
+  $$\begin{aligned}
+    \pi(\beta_1)&=P\big(|T_\delta|\ge t_{\alpha/2}(n-2)\big)\\
+    &=1-P\big(-t_{\alpha/2}(n-2)\le T_\delta\le t_{\alpha/2}(n-2)\big)
+  \end{aligned}$$
+  <ol class="props">
+    <li>$\pi(\beta_{10})=\alpha$.</li>
+    <li>$|\beta_1-\beta_{10}|$ (즉 $|\delta|$)가 커질수록 $\pi(\beta_1)\to1$.</li>
+    <li>$n$ 이나 $\sum(x_i-\bar x_n)^2$ 이 클수록 검정력이 커진다.</li>
+  </ol>
+</div>
+
+<h2 class="sub">조건부 기댓값의 신뢰구간과 예측구간 <span class="en">confidence interval for the conditional mean and prediction interval</span></h2>
+
+<div class="box thm">
+  <span class="tag">공식</span><span class="title">$E(Y|x^*)$ 의 추정량과 신뢰구간</span>
+  $$\hat\mu_{Y|x^*}=\hat\beta_0+\hat\beta_1 x^*=\bar Y_n+\hat\beta_1(x^*-\bar x_n)$$
+  $$\begin{aligned}
+    \hat\mu_{Y|x^*}\sim N\Big(&\beta_0+\beta_1 x^*,\\
+    &\sigma^2\Big[\tfrac1n+\tfrac{(x^*-\bar x_n)^2}{\sum(x_i-\bar x_n)^2}\Big]\Big)
+  \end{aligned}\tag{7.16}$$
+  $$S^{*2}=\hat\sigma^2\Big[\tfrac1n+\tfrac{(x^*-\bar x_n)^2}{\sum(x_i-\bar x_n)^2}\Big]$$
+  $$\frac{\hat\mu_{Y|x^*}-(\beta_0+\beta_1 x^*)}{S^*}\sim t(n-2)$$
+  $$\big[\hat\beta_0+\hat\beta_1 x^*\ \pm\ t_{\alpha/2}(n-2)\cdot S^*\big]\tag{7.17}$$
+</div>
+
+<div class="box thm">
+  <span class="tag">공식</span><span class="title">새 관찰값 $Y^*$ 의 예측구간</span>
+  $$S^2(Y)=\hat\sigma^2\Big[1+\tfrac1n+\tfrac{(x^*-\bar x_n)^2}{\sum(x_i-\bar x_n)^2}\Big]$$
+  $$\big[\hat\beta_0+\hat\beta_1 x^*\ \pm\ t_{\alpha/2}(n-2)\cdot S(Y)\big]\tag{7.18}$$
+  <p>예측구간의 분산 = 신뢰구간의 분산 $+\ \sigma^2$ (항상 더 넓다). 둘 다 $x^*$ 가 $\bar x_n$ 에서 멀수록 넓어진다.</p>
+</div>
+
+<h2 class="sub">변환에 의한 선형모형 <span class="en">linear models by transformation</span></h2>
+
+<div class="box thm">
+  <span class="tag">공식</span><span class="title">로그 변환과 로지스틱 변환</span>
+  <ol class="props">
+    <li>$y=\beta_0 x^{\beta_1}\ \Rightarrow\ \log y=\log\beta_0+\beta_1\log x$.</li>
+    <li>$y=\dfrac{1}{1+\exp(\beta_0+\beta_1 x)}\ \Rightarrow\ \log\dfrac{1-y}{y}=\beta_0+\beta_1 x$.</li>
+  </ol>
+  <p>'선형'은 회귀계수에 대해 선형임을 뜻한다.</p>
+</div>
+
+<h2 class="sub">가중 최소제곱 <span class="en">weighted least squares</span></h2>
+
+<div class="box thm">
+  <span class="tag">공식</span><span class="title">가중 최소제곱 추정량</span>
+  <p>$Var(\varepsilon_i)=\sigma_i^2$ 일 때 $w_i=1/\sigma_i$ 로 두고</p>
+  $$\sum_{i=1}^n w_i^2\{Y_i-\beta_0-\beta_1 x_i\}^2$$
+  <p>을 최소화한다. $u_i=w_i^2/\sum w_i^2$, $\bar x_u=\sum u_i x_i$, $\bar Y_u=\sum u_iY_i$ 로 두면</p>
+  $$\hat\beta_1=\frac{\sum u_i(x_i-\bar x_u)(Y_i-\bar Y_u)}{\sum u_i(x_i-\bar x_u)^2}$$
+  $$\hat\beta_0=\sum u_iY_i-\hat\beta_1\sum u_i x_i$$
+</div>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">회귀진단</span>
+  <p>모형 (7.4)의 가정(정규성·등분산성·평균 0·선형성)이 자료에서 성립하는지 점검하는 과정.</p>
+</div>
+
+<h2 class="sub">분산분석과 결정계수 <span class="en">analysis of variance and coefficient of determination</span></h2>
+
+<div class="box thm">
+  <span class="tag">공식</span><span class="title">제곱합의 분해와 분산분석표</span>
+  $$\underbrace{\sum(Y_i-\bar Y_n)^2}_{SST}=\underbrace{\sum(Y_i-\hat Y_i)^2}_{SSE}+\underbrace{\sum(\hat Y_i-\bar Y_n)^2}_{SSR}\tag{7.21}$$
+  <div class="scroll"><table class="data">
+    <tr><th>요인</th><th>제곱합</th><th>자유도</th><th>평균제곱합</th></tr>
+    <tr><td>회귀</td><td>$SSR$</td><td>$1$</td><td>$MSR=SSR$</td></tr>
+    <tr><td>오차</td><td>$SSE$</td><td>$n-2$</td><td>$MSE=SSE/(n-2)$</td></tr>
+    <tr><td>합</td><td>$SST$</td><td>$n-1$</td><td></td></tr>
+  </table></div>
+</div>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">결정계수</span>
+  $$R^2=\frac{SSR}{SST}=\frac{\sum(\hat Y_i-\bar Y_n)^2}{\sum(Y_i-\bar Y_n)^2}$$
+  <p>전체 변동 중 회귀직선이 설명하는 비율.</p>
+</div>
+
+<div class="box thm">
+  <span class="tag">성질</span><span class="title">결정계수와 표본상관계수</span>
+  $$R^2=\big(Y,\hat Y\ \text{표본상관계수}\big)^2=\big(X,Y\ \text{표본상관계수}\big)^2$$
+  <p>$R=\mathrm{corr}(Y,\hat Y)$ 를 <b>다중상관계수</b>라 하며, 이 표현은 다중회귀로 확장된다.</p>
+</div>
+
+<div class="box thm">
+  <span class="tag">공식</span><span class="title">회귀의 $F$ 검정</span>
+  $$F=\frac{MSR}{MSE}\ \overset{H_0}{\sim}\ F(1,n-2)\qquad(H_0:\beta_1=0)$$
+  <p>$F\gt F_\alpha(1,n-2)$ 이면 회귀가 유의하다. $t$ 검정과 같은 결과($t(n-2)^2=F(1,n-2)$).</p>
+</div>
+
+<!-- ================= 7.5 ================= -->
+<h2 class="sub">다중회귀모형 <span class="en">multiple regression model</span></h2>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">다중선형 회귀모형과 행렬 표현</span>
+  $$\begin{gathered}
+    E(Y\mid x_1,\dots,x_k)=\beta_0+\beta_1 x_1+\cdots+\beta_k x_k,\\[4pt]
+    Var(Y\mid x_1,\dots,x_k)=\sigma^2
+  \end{gathered}\tag{7.23}$$
+  $$Y=\begin{bmatrix}Y_1\\\vdots\\Y_n\end{bmatrix},\quad
+    \beta=\begin{bmatrix}\beta_0\\\vdots\\\beta_k\end{bmatrix},\quad
+    X=\begin{bmatrix}1&x_{11}&\cdots&x_{1k}\\\vdots&\vdots&&\vdots\\1&x_{n1}&\cdots&x_{nk}\end{bmatrix}$$
+  $$E(Y)=X\beta,\qquad V=\{Cov(Y_i,Y_j)\}=\sigma^2 I$$
+  $$\begin{aligned}
+    SSE(\beta)&=\sum_{i=1}^n\Big(Y_i-\sum_{j=0}^k\beta_j x_{ij}\Big)^2\\
+    &=(Y-X\beta)'(Y-X\beta)
+  \end{aligned}$$
+</div>
+
+<div class="box thm">
+  <span class="tag">정리</span><span class="title">최소제곱 추정량 (행렬)</span>
+  $$\hat\beta=(X'X)^{-1}X'Y\tag{7.26}$$
+</div>
+
+<div class="box thm">
+  <span class="tag">정리</span><span class="title">가우스–마르코프 정리</span>
+  <p>$E(Y)=X\beta,\ V=\sigma^2 I$ 이면 임의의 상수벡터 $r$ 에 대해 $r'\hat\beta$ 은 $r'\beta$ 의 최소분산 비편향 선형추정량(BLUE)이다.</p>
+</div>
+
+<div class="box thm">
+  <span class="tag">공식</span><span class="title">다중회귀의 분산분석표와 결정계수</span>
+  <p>$\hat Y=X\hat\beta$ 에 대하여</p>
+  <div class="scroll"><table class="data">
+    <tr><th>요인</th><th>제곱합</th><th>자유도</th><th>평균제곱합</th></tr>
+    <tr><td>회귀</td><td>$SSR$</td><td>$k$</td><td>$MSR=SSR/k$</td></tr>
+    <tr><td>오차</td><td>$SSE$</td><td>$n-k-1$</td><td>$MSE=SSE/(n-k-1)$</td></tr>
+    <tr><td>합</td><td>$SST$</td><td>$n-1$</td><td></td></tr>
+  </table></div>
+  $$R^2=\frac{SSR}{SST}=1-\frac{SSE}{SST}$$
+</div>
+
+<h2 class="sub">완전모형과 축소모형의 검정 <span class="en">full model versus reduced model test</span></h2>
+
+<div class="box thm">
+  <span class="tag">공식</span><span class="title">부분 $F$ 검정</span>
+  <p>완전모형(계수 $p+1$ 개)과 귀무가설을 대입한 축소모형(계수 $k+1$ 개)에 대하여</p>
+  $$SSE(FM)=\sum(Y_i-\hat Y_i)^2,\qquad SSE(RM)=\sum(Y_i-\hat Y_i^{*})^2$$
+  $$\begin{aligned}
+    F&=\frac{[SSE(RM)-SSE(FM)]\,/\,(p-k)}{SSE(FM)\,/\,(n-p-1)}\\
+    &\overset{H_0}{\sim}\ F(p-k,\ n-p-1)
+  \end{aligned}\tag{7.30}$$
+  <p>$F\gt F_\alpha(p-k,\,n-p-1)$ 이면 귀무가설을 기각(완전모형 채택).</p>
+</div>
+
+<h2 class="sub">변수선택 <span class="en">variable selection</span></h2>
+
+<div class="box thm">
+  <span class="tag">공식</span><span class="title">변수 추가의 $F$ 통계량</span>
+  $$SSE_{j-1}-SSE_j=SSR_j-SSR_{j-1}\tag{7.31}$$
+  $$F=\frac{SSR_j-SSR_{j-1}}{MSE_j},\qquad F\gt F_\alpha(1,\ n-j-1)\ \text{이면 추가}$$
+</div>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">변수선택 방법</span>
+  <ol class="props">
+    <li><b>전진적 도입</b><span class="en">forward selection</span>: 가장 유의한 변수부터 하나씩 추가, 유의한 변수가 없으면 중단.</li>
+    <li><b>후진적 제거</b><span class="en">backward elimination</span>: 가장 덜 유의한 변수부터 하나씩 제거.</li>
+    <li><b>단계적 선택</b><span class="en">stepwise selection</span>: 전진적 도입에 후진적 제거를 가미.</li>
+    <li>$F$ 검정 대신 <b>AIC</b>·<b>BIC</b> 를 쓰기도 한다.</li>
+  </ol>
+</div>
+
+<nav class="pager">
+  <a href="7-5_multiple-regression.html">← 이전<small>7.5 다중선형 회귀모형</small></a>
+  <a class="next" href="../ch08/8-1_nonparametric-estimation.html">다음 →<small>8.1 비모수 추정방법</small></a>
+</nav>
+
+</body>
+</html>

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>8장 · 요약노트</title>
+<link rel="stylesheet" href="../../../assets/note.css">
+<script>
+  MathJax = {
+    tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+    output: { font: 'mathjax-fira', mtextInheritFont: true, linebreaks: { inline: false } },
+    svg: { fontCache: 'global' }
+  };
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-svg.js"></script>
+</head>
+<body>
+
+<header class="doc">
+  <a class="home" href="../../../index.html">⌂ 홈</a>
+  <div class="ch">수리통계학 · 8장 비모수 통계방법</div>
+  <h1><span class="no">요약</span>8장 요약노트 <span class="en">chapter summary</span></h1>
+</header>
+
+<!-- ================= 8.1 ================= -->
+<h2 class="sub">비모수 통계방법 <span class="en">nonparametric statistical methods</span></h2>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">비모수 통계방법 · 분포무관</span>
+  <ol class="props">
+    <li><b>비모수 통계방법</b>: 모집단 분포의 형태를 가정하지 않고 주로 관찰값의 <b>순위</b>에 의존하는 방법.</li>
+    <li><b>분포무관</b><span class="en">distribution-free</span>: 검정통계량의 귀무분포가 모분포에 의존하지 않는 성질.</li>
+  </ol>
+</div>
+
+<h2 class="sub">경험적 분포함수 <span class="en">empirical distribution function</span></h2>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">경험적 분포함수</span>
+  <p>$F(x)$ 로부터의 랜덤표본의 순서통계량 $X_{(1)}\le\cdots\le X_{(n)}$ 에 대하여</p>
+  $$F_n(x)=\begin{cases}0&x\lt X_{(1)}\\[2pt] i/n & X_{(i)}\le x\lt X_{(i+1)}\ (i=1,\dots,n-1)\\[2pt] 1& X_{(n)}\le x\end{cases}$$
+  <p>즉 $F_n(x)=\dfrac{\#\{X_i\le x\}}{n}$.</p>
+</div>
+
+<div class="box thm">
+  <span class="tag">정리</span><span class="title">경험적 분포함수의 분포</span>
+  $$P\Big[F_n(x)=\tfrac{k}{n}\Big]=\binom{n}{k}[F(x)]^k[1-F(x)]^{n-k},\qquad k=0,1,\dots,n$$
+  $$E[F_n(x)]=F(x),\qquad Var[F_n(x)]=\frac{1}{n}F(x)[1-F(x)]\tag{8.2}$$
+  <p>$F_n(x)$ 는 $F(x)$ 의 비편향추정량이자 일치추정량이다.</p>
+</div>
+
+<h2 class="sub">콜모고로프–스미르노프 통계량과 신뢰띠 <span class="en">Kolmogorov–Smirnov statistic and confidence band</span></h2>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">콜모고로프–스미르노프 통계량</span>
+  $$D_n=\sup_{-\infty\lt x\lt\infty}\bigl|F_n(x)-F(x)\bigr|\tag{8.3}$$
+</div>
+
+<div class="box thm">
+  <span class="tag">공식</span><span class="title">분포함수의 신뢰띠</span>
+  <p>$P\bigl[\sqrt n\,D_n\le k(\alpha)\bigr]=1-\alpha$ (8.4) 인 $k(\alpha)$ 에 대하여 $F$ 의 $100(1-\alpha)\%$ 신뢰띠는</p>
+  $$\Big[\,F_n(x)-\tfrac{k(\alpha)}{\sqrt n},\ \ F_n(x)+\tfrac{k(\alpha)}{\sqrt n}\,\Big]\tag{8.5}$$
+  <p>하한이 $0$ 미만이면 $0$, 상한이 $1$ 초과면 $1$ 로 자른다.</p>
+</div>
+
+<h2 class="sub">백분위수의 신뢰구간 <span class="en">confidence interval for percentiles</span></h2>
+
+<div class="box thm">
+  <span class="tag">공식</span><span class="title">순서통계량에 의한 백분위수 신뢰구간</span>
+  <p>$100q$ 백분위수 $\xi_q$ 에 대하여</p>
+  $$P(X_{(k)}\le\xi_q)=\sum_{i=k}^{n}\binom{n}{i}q^i(1-q)^{n-i}$$
+  <p>$P(X_{(i)}\le\xi_q\lt X_{(j)})=1-\alpha$ 인 $i\lt j$ 에 대해 $[X_{(i)},X_{(j)})$ 가 $\xi_q$ 의 $100(1-\alpha)\%$ 신뢰구간이다.</p>
+</div>
+
+<!-- ================= 8.2 ================= -->
+<h2 class="sub">콜모고로프–스미르노프 검정 <span class="en">Kolmogorov–Smirnov test</span></h2>
+
+<div class="box thm">
+  <span class="tag">정리</span><span class="title">콜모고로프–스미르노프 적합도검정과 분포무관성</span>
+  $$H_0:F(x)=F_0(x)\quad\text{vs.}\quad H_1:F(x)\neq F_0(x)$$
+  $$D_n=\sup_{-\infty\lt x\lt\infty}|F_n(x)-F_0(x)|$$
+  <p>$D_n$ 이 충분히 크면 $H_0$ 를 기각한다. 귀무가설하에서 $D_n$ 의 분포는 연속인 모든 $F_0$ 에 대해 동일하다(분포무관).</p>
+</div>
+
+<h2 class="sub">부호검정 <span class="en">sign test</span></h2>
+
+<div class="box thm">
+  <span class="tag">공식</span><span class="title">부호검정통계량과 귀무분포</span>
+  <p>모분포가 연속이고 중위수가 $\mu$ 일 때 $H_0:\mu=\mu_0$ 대 $H_1:\mu\gt\mu_0$ (8.6).</p>
+  $$R=\sum_{i=1}^{n}I\{X_i-\mu_0\ge0\}\ \overset{H_0}{\sim}\ B\big(n,\tfrac12\big)$$
+  $$P(R=r\mid H_0)=\binom{n}{r}\Big(\tfrac12\Big)^n,\quad r=0,1,\dots,n\tag{8.7}$$
+  $$E(R)=\frac n2,\qquad Var(R)=\frac n4$$
+  <ol class="props">
+    <li>양측 기각역:
+      $$\begin{aligned}
+        &\{R\le c_1\ \text{또는}\ R\ge c_2\},\\
+        &P\{R\le c_1\mid H_0\}=P\{R\ge c_2\mid H_0\}=\tfrac{\alpha}{2}
+      \end{aligned}\tag{8.8}$$</li>
+    <li>짝지은 자료: $p=P(X_i\ge Y_i)$, $R=\sum I\{X_i-Y_i\ge0\}\sim B(n,\tfrac12)$.</li>
+    <li>대표본 근사:
+      $$Z=\frac{R-n/2}{\sqrt{n/4}}\ \xrightarrow{\ \cdot\ }\ N(0,1)\tag{8.13}$$</li>
+  </ol>
+</div>
+
+<!-- ================= 8.3 ================= -->
+<h2 class="sub">윌콕슨 부호순위검정 <span class="en">Wilcoxon signed-rank test</span></h2>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">부호순위합 통계량</span>
+  <p>$|X_i-\mu_0|$ 를 작은 것부터 순위 매긴 것을 $R_i$ (동률은 평균순위),
+  $Z_i=1\ (X_i-\mu_0\ge0)$, $Z_i=0\ (X_i-\mu_0\lt0)$ 라 할 때</p>
+  $$W=\sum_{i=1}^{n}Z_iR_i\ =\ (\mu_0\ \text{보다 큰 관찰값들의 순위합})$$
+</div>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">$\pm1$ 부호 형태 $W^*$</span>
+  <p>$t_i=+1\ (X_i-\mu_0\gt0)$, $t_i=-1\ (X_i-\mu_0\lt0)$ $(=2Z_i-1)$ 일 때</p>
+  $$W^*=\sum_{i=1}^{n}t_iR_i=W^+-W^-,\qquad W^++W^-=\frac{n(n+1)}2$$
+  $$W^*=2W-\frac{n(n+1)}2$$
+  $$E(W^*)=0,\qquad Var(W^*)=\sum_{i=1}^{n}i^2=\frac{n(n+1)(2n+1)}{6}$$
+</div>
+
+<div class="box thm">
+  <span class="tag">정리</span><span class="title">부호순위합의 귀무분포</span>
+  $$P(W=w)=\frac{c(w)}{2^n},\quad w=0,1,\dots,\tfrac{n(n+1)}{2}$$
+  <p>$c(w)$ 는 $\prod_{i=1}^{n}(1+e^{it})$ 의 전개에서 $e^{wt}$ 의 계수(합이 $w$ 인 $\{1,\dots,n\}$ 의 부분집합의 개수)이다.</p>
+  $$E(W)=\frac{n(n+1)}{4},\qquad Var(W)=\frac{n(n+1)(2n+1)}{24}\tag{8.15}$$
+</div>
+
+<div class="box thm">
+  <span class="tag">공식</span><span class="title">부호순위검정의 정규근사</span>
+  $$Z=\frac{W-n(n+1)/4}{\sqrt{n(n+1)(2n+1)/24}}\ \xrightarrow{\ \cdot\ }\ N(0,1)\tag{8.16}$$
+  <p>짝지은 자료에서는 차이 $D_i=Y_i-X_i$ 의 순위에 같은 방법을 적용한다.</p>
+</div>
+
+<h2 class="sub">점근 상대효율 <span class="en">asymptotic relative efficiency</span></h2>
+
+<div class="box thm">
+  <span class="tag">성질</span><span class="title">$t$ 검정 대비 윌콕슨 부호순위검정의 점근 상대효율</span>
+  <ol class="props">
+    <li>정규분포이면 $e(W,t)=\dfrac{3}{\pi}\approx0.955$.</li>
+    <li>어떤 연속분포에서도 $e(W,t)\ge0.864$.</li>
+    <li>로지스틱·이중지수·지수처럼 꼬리가 두꺼운 분포에서는 $e(W,t)\gt1$.</li>
+  </ol>
+</div>
+
+<!-- ================= 8.4 ================= -->
+<h2 class="sub">윌콕슨 순위합 검정 <span class="en">Wilcoxon rank-sum test (Mann–Whitney test)</span></h2>
+
+<div class="box thm">
+  <span class="tag">공식</span><span class="title">순위합 통계량과 기각역</span>
+  <p>$X_1,\dots,X_n\sim F$, $Y_1,\dots,Y_m\sim G$ 독립, $a\gt0$:</p>
+  $$H_0:F(x)=G(x)\quad\text{vs.}\quad H_1:F(x-a)=G(x)\tag{8.17}$$
+  <p>$N=n+m$ 개를 합쳐 순위를 매기고 $W_X$, $W_Y$ 를 각각 $X$, $Y$ 들의 순위합이라 하면</p>
+  $$W_X+W_Y=\frac{N(N+1)}{2},\qquad \min W_X=\frac{n(n+1)}{2}$$
+  <p>가설 (8.17)의 기각역은 $\{W_X\le c\}$ 꼴이다.</p>
+</div>
+
+<div class="box thm">
+  <span class="tag">공식</span><span class="title">만-휘트니 $U$ 와 평균·분산</span>
+  $$Z_{ij}=I\{X_i\gt Y_j\}$$
+  $$U=\sum_{i=1}^{n}\sum_{j=1}^{m}Z_{ij}=W_X-\frac{n(n+1)}{2}\tag{8.18}$$
+  $$E(U)=\frac{nm}{2},\qquad Var(U)=\frac{nm(n+m+1)}{12}$$
+  $$E(W_X)=\frac{n(n+m+1)}{2},\qquad Var(W_X)=\frac{nm(n+m+1)}{12}\tag{8.19}$$
+  $$Z=\frac{W_X-n(n+m+1)/2}{\sqrt{nm(n+m+1)/12}}\ \xrightarrow{\ \cdot\ }\ N(0,1)\tag{8.20}$$
+</div>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">호지스–레만 추정량</span>
+  <p>위치차 $\Delta=\mu_F-\mu_G$ 의 추정값은 모든 쌍의 차 $D_{ij}=X_i-Y_j$ 의 중위수
+  $\hat\Delta=\mathrm{med}\{D_{ij}\}$. $H_0:\Delta=\Delta_0$ 를 채택하는 $\Delta_0$ 들을 모으면 $\Delta$ 의 신뢰구간이 된다.</p>
+</div>
+
+<!-- ================= 8.5 ================= -->
+<h2 class="sub">크루스칼–월리스 검정 <span class="en">Kruskal–Wallis test</span></h2>
+
+<div class="box thm">
+  <span class="tag">정리</span><span class="title">크루스칼–월리스 통계량</span>
+  $$\begin{aligned}
+    &H_0:\ I\text{개 모분포의 중위수가 모두 같다}\\
+    &\quad\text{vs.}\quad H_1:\ \text{모두 같지는 않다}
+  \end{aligned}\tag{8.21}$$
+  <p>전체 $n=\sum n_i$ 개의 순위 $R_{ij}$, $R_{i\cdot}=\sum_j R_{ij}$, $\bar R_{i\cdot}=R_{i\cdot}/n_i$, $\bar R_{\cdot\cdot}=\dfrac{n+1}{2}$ 일 때</p>
+  $$SSB_R=\sum_{i=1}^{I}n_i\Big(\bar R_{i\cdot}-\frac{n+1}{2}\Big)^2$$
+  $$\begin{aligned}
+    KW&=\frac{SSB_R}{n(n+1)/12}\\
+    &=\frac{12}{n(n+1)}\sum_{i=1}^{I}\frac{R_{i\cdot}^2}{n_i}-3(n+1)
+  \end{aligned}\tag{8.23}$$
+  <p>$H_0$ 하에서 각 $n_i$ 가 충분히 크면 $KW\approx\chi^2(I-1)$. 근사 기각역 $KW\ge\chi^2_\alpha(I-1)$ (8.24).
+  $I=2$ 이면 윌콕슨 순위합 검정과 동등하다.</p>
+</div>
+
+<h2 class="sub">프리드만 검정 <span class="en">Friedman test</span></h2>
+
+<div class="box thm">
+  <span class="tag">정리</span><span class="title">프리드만 통계량</span>
+  <p>블록 설계에서 각 블록 안에서 순위를 매겨 $R_{ij}$ ($i=1,\dots,I$ 블록, $j=1,\dots,J$ 처리), $R_j=\sum_i R_{ij}$ 라 할 때</p>
+  $$Fr=\frac{12}{IJ(J+1)}\sum_{j=1}^{J}R_j^2-3I(J+1)$$
+  <p>$J$ 개 처리의 중위수가 같다는 $H_0$ 하에서 $I$ 가 충분히 크면 $Fr\approx\chi^2(J-1)$. 기각역 $Fr\ge\chi^2_\alpha(J-1)$ (8.25).</p>
+</div>
+
+<!-- ================= 8.6 ================= -->
+<h2 class="sub">스피어만 순위상관계수 <span class="en">Spearman rank correlation coefficient</span></h2>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">스피어만 순위상관계수</span>
+  $$R_S=\frac{\sum_{i=1}^{n}\big(R_i^X-\tfrac{n+1}{2}\big)\big(R_i^Y-\tfrac{n+1}{2}\big)}{n(n^2-1)/12}\tag{8.26}$$
+  <p>$-1\le R_S\le1$. 분모는 $\sum(R_i-\tfrac{n+1}2)^2=\tfrac{n(n^2-1)}{12}$. $X,Y$ 가 독립이면 $R_S$ 의 귀무분포는 분포무관이다.</p>
+</div>
+
+<div class="box thm">
+  <span class="tag">정리</span><span class="title">스피어만 독립성 검정의 정규근사</span>
+  <p>$X,Y$ 가 독립이라는 $H_0$ 하에서 $n$ 이 크면</p>
+  $$\sqrt{n-1}\,R_S\ \xrightarrow{\ \cdot\ }\ N(0,1)$$
+  <p>근사 기각역: $\big|\sqrt{n-1}\,R_S\big|\ge z_{\alpha/2}$.</p>
+</div>
+
+<nav class="pager">
+  <a href="8-6_spearman.html">← 이전<small>8.4 순위 상관계수</small></a>
+  <a class="next" href="../index.html">다음 →<small>목차 · 수리통계학</small></a>
+</nav>
+
+</body>
+</html>
