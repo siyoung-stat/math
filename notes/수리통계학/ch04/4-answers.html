@@ -14,6 +14,7 @@
 </script>
 <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-svg.js"></script>
 <style>
+  [hidden]{ display:none !important; }
   .ex{ margin:22px 0; line-height:1.75; }
   .exn{ font-weight:800; color:var(--thm); margin-right:8px; }
   .ex ol{ margin:4px 0 0; padding-left:26px; }
@@ -26,11 +27,66 @@
 <header class="doc">
   <a class="home" href="../../../index.html">⌂ 홈</a>
   <div class="ch">수리통계학 · 4장 추정</div>
-  <h1><span class="no">답지</span>4장 퀴즈 <span class="en">answers</span></h1>
+  <h1><span class="no">답지</span>4장 확인문제 <span class="en">answers</span></h1>
 </header>
 
-<h2 class="sub">퀴즈 <span class="en">quiz</span></h2>
+<h2 class="sub">확인문제 <span class="en">check problems</span></h2>
 
+<div class="ex"><span class="exn">4.1</span>
+<ol><li>$2\bar X$</li>
+<li>$M=X_{(n)}$</li>
+<li>$0$</li>
+<li>$E(M)=\dfrac n{n+1}\theta$ 이므로 $-\dfrac\theta{n+1}$</li></ol></div>
+
+<div class="ex"><span class="exn">4.2</span>
+<ol><li>$\ell(\theta)=-nk\log\theta-\dfrac T\theta+C$, $\ \ell'(\theta)=-\dfrac{nk}\theta+\dfrac T{\theta^2}=0\ \Rightarrow\ \hat\theta=\dfrac T{nk}=\dfrac{\bar X}k$</li>
+<li>$\ell''(\hat\theta)=\dfrac{nk}{\hat\theta^2}-\dfrac{2T}{\hat\theta^3}=\dfrac{nk}{\hat\theta^2}-\dfrac{2nk}{\hat\theta^2}=-\dfrac{nk}{\hat\theta^2}\lt0$ — 최댓값</li></ol></div>
+
+<div class="ex"><span class="exn">4.3</span>
+<ol><li>$\dfrac{20}6=\dfrac{10}3$</li>
+<li>$\dfrac{20}5=4$</li>
+<li>$\dfrac{2n-1}{n^2}\sigma^4=\dfrac{11}{36}\sigma^4$</li>
+<li>$\dfrac{2\sigma^4}{n-1}=\dfrac25\sigma^4$</li>
+<li>MLE $\big(\tfrac{11}{36}\lt\tfrac25\big)$</li></ol></div>
+
+<div class="ex"><span class="exn">4.4</span>
+<ol><li>$E(\bar X^2)=p^2+\dfrac{p(1-p)}n$ 이므로 편향 $\dfrac{p(1-p)}n$</li>
+<li>$\dfrac{n\bar X^2-\bar X}{n-1}=\dfrac{T(T-1)}{n(n-1)}$</li></ol></div>
+
+<div class="ex"><span class="exn">4.5</span>
+<ol><li>$U_1(\lambda)=\dfrac X\lambda-1$, $I_1(\lambda)=\dfrac{Var(X)}{\lambda^2}=\dfrac1\lambda$</li>
+<li>$\dfrac\lambda n$</li>
+<li>$Var(\bar X)=\dfrac\lambda n$ 이므로 달성</li></ol></div>
+
+<div class="ex"><span class="exn">4.6</span>
+$E[T(n-T)]=n^2p-\{np(1-p)+n^2p^2\}=n(n-1)p(1-p)$
+$$\widehat{p(1-p)}=\frac{T(n-T)}{n(n-1)}=\frac n{n-1}\bar X(1-\bar X)$$</div>
+
+<div class="ex"><span class="exn">4.7</span>
+<ol><li>$\Big(1-\dfrac15\Big)^{10}=0.8^{10}\approx0.1074$</li>
+<li>$e^{-\bar x}=e^{-2}\approx0.1353$</li></ol></div>
+
+<div class="ex"><span class="exn">4.8</span>
+$E(M^2)=\dfrac n{n+2}\theta^2\ \Rightarrow\ \widehat{\theta^2}_{\text{UMVUE}}=\dfrac{n+2}nM^2$</div>
+
+<div class="ex"><span class="exn">4.9</span>
+<ol><li>$\sqrt n(\hat\lambda-\lambda)\xrightarrow{d}N(0,\lambda^2)$, $g(\lambda)=\log\lambda$, $g'(\lambda)=\dfrac1\lambda$
+  $$\sqrt n(\log\hat\lambda-\log\lambda)\xrightarrow{d}N\Big(0,\ \frac1{\lambda^2}\cdot\lambda^2\Big)=N(0,1)$$</li>
+<li>$\left[\hat\lambda e^{-z_{1-\alpha/2}/\sqrt n},\ \hat\lambda e^{z_{1-\alpha/2}/\sqrt n}\right]$</li></ol></div>
+
+<div class="ex"><span class="exn">4.10</span>
+$\dfrac{2T}\theta\sim\chi^2(16)$, $2T=48$:
+$$\left[\frac{48}{\chi^2_{16,0.95}},\ \frac{48}{\chi^2_{16,0.05}}\right]$$</div>
+
+<div class="ex"><span class="exn">4.11</span>
+$\left[M,\ \dfrac M{\alpha^{1/n}}\right]=\left[10,\ \dfrac{10}{0.05^{1/4}}\right]\approx[10,\ 21.1474]$</div>
+
+<div class="ex"><span class="exn">4.12</span>
+<ol><li>$\text{Beta}(4,6)$</li>
+<li>$\dfrac4{10}=0.4$</li>
+<li>$0.4$</li></ol></div>
+
+<div class="archived" hidden><!-- 숨김(2026-11-28): 강의노트 확인문제·교재 연습문제가 아닌 문항. 되살리려면 이 div 의 hidden 속성을 지운다. -->
 <div class="ex"><span class="exn">Q1</span>
 <ol><li>$E(X)=\dfrac\theta2=\bar X\ \Rightarrow\ \hat\theta_{\text{MOM}}=2\bar X$</li>
 <li>$\bar x=3.5\ \Rightarrow\ \hat\theta=7$</li>
@@ -205,32 +261,7 @@ $\dfrac{n(\theta-M_n)}\theta\xrightarrow{d}\text{EXP}(1)$</div>
   $$v_n=\Big(\frac n{\sigma^2}+\frac1{v_0}\Big)^{-1},\qquad m_n=v_n\Big(\frac{n\bar x}{\sigma^2}+\frac{m_0}{v_0}\Big)$$</li>
 <li>$m_n\pm z_{1-\alpha/2}\sqrt{v_n}$</li></ol></div>
 
-<div class="ex"><span class="exn">Q31</span>
-<ol><li>$\ell(\theta)=-nk\log\theta-\dfrac T\theta+C$, $\ \ell'(\theta)=-\dfrac{nk}\theta+\dfrac T{\theta^2}=0\ \Rightarrow\ \hat\theta=\dfrac T{nk}=\dfrac{\bar X}k$</li>
-<li>$\ell''(\hat\theta)=\dfrac{nk}{\hat\theta^2}-\dfrac{2T}{\hat\theta^3}=\dfrac{nk}{\hat\theta^2}-\dfrac{2nk}{\hat\theta^2}=-\dfrac{nk}{\hat\theta^2}\lt0$ — 최댓값</li></ol></div>
-
-<div class="ex"><span class="exn">Q32</span>
-$E[T(n-T)]=n^2p-\{np(1-p)+n^2p^2\}=n(n-1)p(1-p)$
-$$\widehat{p(1-p)}=\frac{T(n-T)}{n(n-1)}=\frac n{n-1}\bar X(1-\bar X)$$</div>
-
-<div class="ex"><span class="exn">Q33</span>
-<ol><li>$\Big(1-\dfrac15\Big)^{10}=0.8^{10}\approx0.1074$</li>
-<li>$e^{-\bar x}=e^{-2}\approx0.1353$</li></ol></div>
-
-<div class="ex"><span class="exn">Q34</span>
-$E(M^2)=\dfrac n{n+2}\theta^2\ \Rightarrow\ \widehat{\theta^2}_{\text{UMVUE}}=\dfrac{n+2}nM^2$</div>
-
-<div class="ex"><span class="exn">Q35</span>
-<ol><li>$\sqrt n(\hat\lambda-\lambda)\xrightarrow{d}N(0,\lambda^2)$, $g(\lambda)=\log\lambda$, $g'(\lambda)=\dfrac1\lambda$
-  $$\sqrt n(\log\hat\lambda-\log\lambda)\xrightarrow{d}N\Big(0,\ \frac1{\lambda^2}\cdot\lambda^2\Big)=N(0,1)$$</li>
-<li>$\left[\hat\lambda e^{-z_{1-\alpha/2}/\sqrt n},\ \hat\lambda e^{z_{1-\alpha/2}/\sqrt n}\right]$</li></ol></div>
-
-<div class="ex"><span class="exn">Q36</span>
-$\dfrac{2T}\theta\sim\chi^2(16)$, $2T=48$:
-$$\left[\frac{48}{\chi^2_{16,0.95}},\ \frac{48}{\chi^2_{16,0.05}}\right]$$</div>
-
-<div class="ex"><span class="exn">Q37</span>
-$\left[M,\ \dfrac M{\alpha^{1/n}}\right]=\left[10,\ \dfrac{10}{0.05^{1/4}}\right]\approx[10,\ 21.1474]$</div>
+</div><!-- /archived -->
 
 <nav class="pager">
   <a href="4-quiz.html">← 이전<small>퀴즈 · 4장</small></a>

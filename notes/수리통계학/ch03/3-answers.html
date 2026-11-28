@@ -14,6 +14,7 @@
 </script>
 <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-svg.js"></script>
 <style>
+  [hidden]{ display:none !important; }
   .ex{ margin:22px 0; line-height:1.75; }
   .exn{ font-weight:800; color:var(--thm); margin-right:8px; }
   .ex ol{ margin:4px 0 0; padding-left:26px; }
@@ -31,13 +32,67 @@
 <header class="doc">
   <a class="home" href="../../../index.html">⌂ 홈</a>
   <div class="ch">수리통계학 · 3장 표본분포 및 그의 근사</div>
-  <h1><span class="no">답지</span>3장 퀴즈 · 연습문제 <span class="en">answers</span></h1>
+  <h1><span class="no">답지</span>3장 확인문제 · 연습문제 <span class="en">answers</span></h1>
 </header>
 
 <p class="note">손풀이를 그대로 옮겼다. 틀렸거나 빠진 곳만 고쳤고, 고친 문항에는 <span class="fix">수정</span>·<span class="fix">추가</span> 표시와 함께 바뀐 부분을 <span class="hl">강조</span>하고, 원래 풀이를 아래에 적어 두었다.</p>
 
-<h2 class="sub">퀴즈 <span class="en">quiz</span></h2>
+<h2 class="sub">확인문제 <span class="en">check problems</span></h2>
 
+<div class="ex"><span class="exn">3.1</span>
+<ol><li>$\mu$</li>
+<li>$\dfrac{1^2+2^2+3^2}{36}\sigma^2=\dfrac7{18}\sigma^2$</li>
+<li>$Var(\bar X_3)=\dfrac{\sigma^2}3=\dfrac6{18}\sigma^2\lt\dfrac7{18}\sigma^2$ — $T$ 의 분산이 더 크다</li></ol></div>
+
+<div class="ex"><span class="exn">3.2</span>
+<ol><li>$V_n=\dfrac{n-1}nS^2$ 이므로 $E(V_n)=\dfrac{n-1}n\sigma^2$</li>
+<li>$S^2$</li></ol></div>
+
+<div class="ex"><span class="exn">3.3</span>
+<ol><li>MGF of $T=\exp\big(12(e^t-1)\big)$, $t\in\mathbb R$</li>
+<li>$T\sim\text{POI}(12)$</li>
+<li>$P(\bar X=2)=P(T=8)=\dfrac{e^{-12}12^8}{8!}$</li></ol></div>
+
+<div class="ex"><span class="exn">3.4</span>
+<ol><li>$\bar X\sim N(10,1)$: $\Phi(1)-\Phi(-1)\approx0.6827$</li>
+<li>$\dfrac{8S^2}9\sim\chi^2(8)$: $P\big(\chi^2(8)\gt16\big)$</li></ol></div>
+
+<div class="ex"><span class="exn">3.5</span>
+<ol><li>$t(6)$</li>
+<li>$F(6,10)$</li>
+<li>$F(1,6)$</li></ol></div>
+
+<div class="ex"><span class="exn">3.6</span>
+$$P(|\bar X-p|\ge0.1)\le\frac{Var(\bar X)}{0.1^2}=\frac{p(1-p)}{n(0.1)^2}\le0.01$$
+$p=\tfrac12$ 일 때 분산이 최대이므로 $\dfrac{25}n\le0.01\Rightarrow n\ge\dfrac{25}{0.01}=2500$</div>
+
+<div class="ex"><span class="exn">3.7</span>
+<ol><li>$E(X_i)=2$, $Var(X_i)=4$ 이므로
+  $P(\bar X\le2.4)=P\Big(\dfrac{10(\bar X-2)}{2}\le\dfrac{10(2.4-2)}{2}\Big)\approx\Phi(2)=0.9772$</li>
+<li>$\bar X\sim\text{GAM}\big(100,\tfrac1{50}\big)$ ($\tfrac1{50}$ 은 scale, 즉 rate $50$)</li></ol></div>
+
+<div class="ex"><span class="exn">3.8</span>
+$$P(|X_{(n)}-\theta|\gt\varepsilon)=P(X_{(n)}\lt\theta-\varepsilon)+\underbrace{P(X_{(n)}\gt\theta+\varepsilon)}_{0}=P(X_{(n)}\lt\theta-\varepsilon)=\prod P(X_i\lt\theta-\varepsilon)=\Big(\frac{\theta-\varepsilon}\theta\Big)^n\to0$$</div>
+
+<div class="ex"><span class="exn">3.9</span>
+<ol><li>$f_{X_{(r)}}(x)=\dfrac{n!}{(r-1)!(n-r)!}[F(x)]^{r-1}[1-F(x)]^{n-r}$, $F(x)=x$ $(0\lt x\lt1)$
+  $$f_{X_{(2)}}(x)=\frac{4!}{2!}x(1-x)^2=12x(1-x)^2,\quad0\lt x\lt1$$</li>
+<li>$U(0,1)$ 일 때 $X_{(r)}\sim\text{Beta}(r,n-r+1)$ 이므로 $E(X_{(r)})=\dfrac\alpha{\alpha+\beta}=\dfrac r{n+1}$, $E(X_{(2)})=\dfrac25$</li>
+<li><span class="fix">수정</span>$P(X_{(r)}\le x)=\displaystyle\sum_{j=r}^n\binom nj[F(x)]^j[1-F(x)]^{n-j}$
+  $$P(X_{(2)}\le\tfrac12)=\sum_{j=2}^4\binom4j\Big(\frac12\Big)^j\Big(\frac12\Big)^{4-j}=\sum_{j=2}^4\binom4j\Big(\frac12\Big)^4={\color{#d64541}\frac{6+4+1}{16}=\frac{11}{16}}$$
+  <div class="orig">원래 풀이: $\big(\tfrac12\big)^4+4\cdot\big(\tfrac12\big)^4=\tfrac5{16}$ — 이는 $j=0,1$ 항의 합, 즉 $P(X_{(2)}\gt\tfrac12)$ 이다.</div></li></ol></div>
+
+<div class="ex"><span class="exn">3.10</span>
+<ol><li>$f(x)=f(y)=\dfrac1\theta$, $F(x)=\dfrac x\theta$, $F(y)=\dfrac y\theta$
+  $$f_{X_{(1)},X_{(4)}}(x,y)=n(n-1)\Big(\frac y\theta-\frac x\theta\Big)^2\frac1{\theta^2}$$
+  $R=X_{(4)}-X_{(1)}$, $S=X_{(1)}$; $U=X_{(1)}=S$, $W=X_{(4)}=R+S$, $|J|=|-1|=1$
+  $$f_{R,S}(r,s)=f_{U,W}(s,r+s)|J|=n(n-1)\frac{r^2}{\theta^4}$$
+  $0\lt u\lt w\lt\theta\Rightarrow0\lt s\lt r+s\lt\theta$, 즉 $0\lt s\lt\theta-r$
+  $$f_R(r)=\frac{12}{\theta^4}r^2(\theta-r),\quad0\lt r\lt\theta$$</li>
+<li><span class="fix">추가</span><span class="hl">$$E(R)=\int_0^\theta r\cdot\frac{12}{\theta^4}r^2(\theta-r)\,dr=\frac{12}{\theta^4}\Big(\frac{\theta^5}4-\frac{\theta^5}5\Big)=\frac{3\theta}5,\qquad E(cR)=\theta\ \Rightarrow\ c=\frac53$$</span>
+  <div class="orig">원래 풀이: (2) 가 비어 있었다.</div></li></ol></div>
+
+<div class="archived" hidden><!-- 숨김(2026-11-28): 강의노트 확인문제·교재 연습문제가 아닌 문항. 되살리려면 이 div 의 hidden 속성을 지운다. -->
 <div class="ex"><span class="exn">Q1</span>
 <ol><li>$T\sim\text{GAM}(5,2)$</li><li>$\bar X\sim\text{GAM}\big(5,\tfrac25\big)$</li></ol></div>
 
@@ -129,40 +184,7 @@ $\sqrt n(T_n-\theta)\xrightarrow{d}N(0,v)$ 이고 $g(x)$ 가 $\theta$ 에서 미
 <li>$n(n-1)r^{n-2}(1-r)=\dfrac{n!}{1!\,(n-2)!}r^{n-2}(1-r)=\dfrac{\Gamma(n+1)}{\Gamma(2)\Gamma(n-1)}r^{(n-1)-1}(1-r)^{2-1}$, $R\sim\text{Beta}(n-1,2)$</li>
 <li>$E(X)=\dfrac\alpha{\alpha+\beta}$ 이므로 $E(R)=\dfrac{n-1}{n+1}$</li></ol></div>
 
-<div class="ex"><span class="exn">Q15</span>
-<ol><li>MGF of $T=\exp\big(12(e^t-1)\big)$, $t\in\mathbb R$</li>
-<li>$T\sim\text{POI}(12)$</li>
-<li>$P(\bar X=2)=P(T=8)=\dfrac{e^{-12}12^8}{8!}$</li></ol></div>
-
-<div class="ex"><span class="exn">Q16</span>
-$$P(|\bar X-p|\ge0.1)\le\frac{Var(\bar X)}{0.1^2}=\frac{p(1-p)}{n(0.1)^2}\le0.01$$
-$p=\tfrac12$ 일 때 분산이 최대이므로 $\dfrac{25}n\le0.01\Rightarrow n\ge\dfrac{25}{0.01}=2500$</div>
-
-<div class="ex"><span class="exn">Q17</span>
-<ol><li>$E(X_i)=2$, $Var(X_i)=4$ 이므로
-  $P(\bar X\le2.4)=P\Big(\dfrac{10(\bar X-2)}{2}\le\dfrac{10(2.4-2)}{2}\Big)\approx\Phi(2)=0.9772$</li>
-<li>$\bar X\sim\text{GAM}\big(100,\tfrac1{50}\big)$ ($\tfrac1{50}$ 은 scale, 즉 rate $50$)</li></ol></div>
-
-<div class="ex"><span class="exn">Q18</span>
-$$P(|X_{(n)}-\theta|\gt\varepsilon)=P(X_{(n)}\lt\theta-\varepsilon)+\underbrace{P(X_{(n)}\gt\theta+\varepsilon)}_{0}=P(X_{(n)}\lt\theta-\varepsilon)=\prod P(X_i\lt\theta-\varepsilon)=\Big(\frac{\theta-\varepsilon}\theta\Big)^n\to0$$</div>
-
-<div class="ex"><span class="exn">Q19</span>
-<ol><li>$f_{X_{(r)}}(x)=\dfrac{n!}{(r-1)!(n-r)!}[F(x)]^{r-1}[1-F(x)]^{n-r}$, $F(x)=x$ $(0\lt x\lt1)$
-  $$f_{X_{(2)}}(x)=\frac{4!}{2!}x(1-x)^2=12x(1-x)^2,\quad0\lt x\lt1$$</li>
-<li>$U(0,1)$ 일 때 $X_{(r)}\sim\text{Beta}(r,n-r+1)$ 이므로 $E(X_{(r)})=\dfrac\alpha{\alpha+\beta}=\dfrac r{n+1}$, $E(X_{(2)})=\dfrac25$</li>
-<li><span class="fix">수정</span>$P(X_{(r)}\le x)=\displaystyle\sum_{j=r}^n\binom nj[F(x)]^j[1-F(x)]^{n-j}$
-  $$P(X_{(2)}\le\tfrac12)=\sum_{j=2}^4\binom4j\Big(\frac12\Big)^j\Big(\frac12\Big)^{4-j}=\sum_{j=2}^4\binom4j\Big(\frac12\Big)^4={\color{#d64541}\frac{6+4+1}{16}=\frac{11}{16}}$$
-  <div class="orig">원래 풀이: $\big(\tfrac12\big)^4+4\cdot\big(\tfrac12\big)^4=\tfrac5{16}$ — 이는 $j=0,1$ 항의 합, 즉 $P(X_{(2)}\gt\tfrac12)$ 이다.</div></li></ol></div>
-
-<div class="ex"><span class="exn">Q20</span>
-<ol><li>$f(x)=f(y)=\dfrac1\theta$, $F(x)=\dfrac x\theta$, $F(y)=\dfrac y\theta$
-  $$f_{X_{(1)},X_{(4)}}(x,y)=n(n-1)\Big(\frac y\theta-\frac x\theta\Big)^2\frac1{\theta^2}$$
-  $R=X_{(4)}-X_{(1)}$, $S=X_{(1)}$; $U=X_{(1)}=S$, $W=X_{(4)}=R+S$, $|J|=|-1|=1$
-  $$f_{R,S}(r,s)=f_{U,W}(s,r+s)|J|=n(n-1)\frac{r^2}{\theta^4}$$
-  $0\lt u\lt w\lt\theta\Rightarrow0\lt s\lt r+s\lt\theta$, 즉 $0\lt s\lt\theta-r$
-  $$f_R(r)=\frac{12}{\theta^4}r^2(\theta-r),\quad0\lt r\lt\theta$$</li>
-<li><span class="fix">추가</span><span class="hl">$$E(R)=\int_0^\theta r\cdot\frac{12}{\theta^4}r^2(\theta-r)\,dr=\frac{12}{\theta^4}\Big(\frac{\theta^5}4-\frac{\theta^5}5\Big)=\frac{3\theta}5,\qquad E(cR)=\theta\ \Rightarrow\ c=\frac53$$</span>
-  <div class="orig">원래 풀이: (2) 가 비어 있었다.</div></li></ol></div>
+</div><!-- /archived -->
 
 <h2 class="sub">연습문제 <span class="en">exercises</span></h2>
 

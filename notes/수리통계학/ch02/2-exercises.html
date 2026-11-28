@@ -14,6 +14,7 @@
 </script>
 <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-svg.js"></script>
 <style>
+  [hidden]{ display:none !important; }
   .ex{ margin:26px 0; line-height:1.75; }
   .exn{ font-weight:800; color:var(--def); margin-right:8px; }
   .mark{ color:#d64541; font-weight:800; margin:0 5px 0 2px; letter-spacing:2px; }
@@ -54,9 +55,9 @@
   <h1><span class="no">연습문제</span>2장 <span class="en">exercises</span></h1>
 </header>
 
-<p>2장 본문의 예제와 교재 연습문제를 모은 것이다. 정답 시트는 인쇄 시 다음 페이지부터 나온다.
-자세한 유도는 본문 노트와 <a href="2-quiz.html">증명·정리 퀴즈</a> 참고.</p>
+<p>2장 교재 연습문제다. 정답 시트는 인쇄 시 다음 페이지부터 나온다.</p>
 
+<div class="archived" hidden><!-- 숨김(2026-11-28): 강의노트 확인문제·교재 연습문제가 아닌 문항. 되살리려면 이 div 의 hidden 속성을 지운다. -->
 <div class="sheet">
 
 <h2 class="sub">기초 계산 <span class="en">basics</span></h2>
@@ -164,6 +165,8 @@ $X=x$ 가 주어졌을 때 $Y$ 가 어떤 분포를 따르는지 밝혀라.</div
 <li>독립 $\text{POI}(\lambda_i)$ 들의 합</li>
 <li>독립 $\text{EXP}(\theta)$ $n$ 개의 합</li>
 <li>독립 정규합 $\sum a_iX_i$ (단 $X_i\sim N(\mu_i,\sigma_i^2)$)</li></ol></div>
+
+</div><!-- /archived -->
 
 <h2 class="sub">연습문제 <span class="en">exercises</span></h2>
 <div class="ex"><span class="exn">04</span>$n$ 개의 함수 $f_i(x)\ (i=1,2,\cdots,n)$ 들이 각각 확률밀도함수의 조건들을 만족하면, $p_i\gt0$, $\displaystyle\sum_{i=1}^n p_i=1$ 에 대하여 $\displaystyle\sum_{i=1}^n p_if_i$ 도 확률밀도함수의 조건들을 만족함을 보여라.</div>
@@ -297,6 +300,7 @@ $$f_{X,Y}(x,y)=4e^{-2(x+y)},\qquad x\gt0,\ y\gt0$$
   <h1><span class="no">정답·해설</span>2장 연습문제 <span class="en">answers</span></h1>
 </header>
 
+<div class="archived" hidden><!-- 숨김(2026-11-28): 강의노트 확인문제·교재 연습문제가 아닌 문항. 되살리려면 이 div 의 hidden 속성을 지운다. -->
 <div class="sec">기초 계산</div>
 <div class="mini">가우스적분</div>
 
@@ -474,6 +478,8 @@ $$f_{X,Y}(x,y)=4e^{-2(x+y)},\qquad x\gt0,\ y\gt0$$
   $$\text{(4)}\ M(t)=\exp\!\Big[\textstyle\sum a_i\mu_it+\tfrac12\sum a_i^2\sigma_i^2t^2\Big]
     \ \Rightarrow\ N\big(\textstyle\sum a_i\mu_i,\ \sum a_i^2\sigma_i^2\big)$$
 </div>
+
+</div><!-- /archived -->
 
 <div class="sec">연습문제</div>
 

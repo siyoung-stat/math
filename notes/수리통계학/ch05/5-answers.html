@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5장 · 답지</title>
+<link rel="stylesheet" href="../../../assets/note.css">
+<script>
+  MathJax = {
+    tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+    output: { font: 'mathjax-fira', mtextInheritFont: true, linebreaks: { inline: false } },
+    svg: { fontCache: 'global' }
+  };
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-svg.js"></script>
+<style>
+  [hidden]{ display:none !important; }
+  .ex{ margin:22px 0; line-height:1.75; }
+  .exn{ font-weight:800; color:var(--thm); margin-right:8px; }
+  .ex ol{ margin:4px 0 0; padding-left:26px; }
+  .ex li{ margin:3px 0; }
+  .fix{ display:inline-block; font-size:.74rem; font-weight:800; color:#fff; background:#d64541;
+        border-radius:3px; padding:0 6px; margin-right:6px; vertical-align:2px; }
+  .hl{ background:#fdecea; border-radius:3px; padding:0 2px; }
+  .orig{ margin:4px 0 0; font-size:.86rem; color:var(--muted); border-left:3px solid #d64541; padding-left:8px; }
+  @media print{ .pager, .home{ display:none; } a{ color:inherit; text-decoration:none; }
+    .fix{ color:#000; background:none; border:1px solid #000; } .hl{ background:none; text-decoration:underline; } }
+</style>
+</head>
+<body>
+
+<header class="doc">
+  <a class="home" href="../../../index.html">⌂ 홈</a>
+  <div class="ch">수리통계학 · 5장 가설검정</div>
+  <h1><span class="no">답지</span>5장 확인문제 <span class="en">answers</span></h1>
+</header>
+
+<h2 class="sub">확인문제 <span class="en">check problems</span></h2>
+
+<div class="ex"><span class="exn">5.1</span>
+<ol><li>단순가설</li>
+<li>복합가설</li>
+<li>복합가설</li></ol></div>
+
+<div class="ex"><span class="exn">5.2</span>
+<ol><li>$\bar X\gt50+z_{0.95}\approx51.6449$</li>
+<li>$1-\Phi(z_{0.95}-2)\approx0.6388$</li></ol></div>
+
+<div class="ex"><span class="exn">5.3</span>
+<ol><li>$\Phi(-2.3)\approx0.0107$</li>
+<li>$1-\Phi(-2.3)\approx0.9893$</li>
+<li>$2\{1-\Phi(2.3)\}\approx0.0214$</li></ol></div>
+
+<div class="ex"><span class="exn">5.4</span>
+$\dfrac{L(2)}{L(1)}=2^4e^{-T}$ ($T=\sum X_i$) 는 $T$ 의 감소함수이므로 $T$ 가 작을 때 기각. $H_0$ 에서 $2T\sim\chi^2(8)$:
+$$T\lt\frac{\chi^2_{8,0.05}}2\approx\frac{2.7326}2=1.3663$$</div>
+
+<div class="ex"><span class="exn">5.5</span>
+<ol><li>$\dfrac{\binom87+\binom88}{2^8}=\dfrac9{256}\approx0.0352$</li>
+<li>$\dfrac9{256}+\gamma\dfrac{28}{256}=0.05\ \Rightarrow\ \gamma=\dfrac{19}{140}\approx0.1357$</li></ol></div>
+
+<div class="ex"><span class="exn">5.6</span>
+$\mu_1\gt\mu_0$ 에 대한 MP 기각역은 상측꼬리 $\bar X\gt c$, $\mu_1\lt\mu_0$ 에 대한 MP 기각역은 하측꼬리 $\bar X\lt c'$ 이다. 두 기각역이 다르므로 하나의 검정이 양쪽 대립값 모두에서 최강력일 수 없다.</div>
+
+<div class="ex"><span class="exn">5.7</span>
+<ol><li>$\Lambda=\Big(1+\dfrac{t^2}{n-1}\Big)^{-n/2}$, $t=\dfrac{2-0}{3/\sqrt9}=2$, $\Lambda=\Big(1+\dfrac48\Big)^{-9/2}=\Big(\dfrac32\Big)^{-9/2}$</li>
+<li>$|t|=2\lt t_{8,0.975}\approx2.3060$ — 기각하지 않는다</li></ol></div>
+
+<div class="ex"><span class="exn">5.8</span>
+<ol><li>$D=2\Big\{n\log\dfrac n{\lambda_0T}-n+\lambda_0T\Big\}=2\{10\log\tfrac12-10+20\}=20(1-\log2)\approx6.1371$</li>
+<li>$6.1371\gt3.8415$ 이므로 기각하지만 점근적이다(윌크스 정리). 정확한 판단은 $2T\sim\chi^2(20)$ 으로부터 $D$ 의 귀무분포를 구해야 한다.</li></ol></div>
+
+<div class="ex"><span class="exn">5.9</span>
+<ol><li>$s_p^2=4$, $t_p=\dfrac2{\sqrt{4(1/10+1/10)}}=\sqrt5\approx2.2361$</li>
+<li>$18$</li></ol></div>
+
+<div class="ex"><span class="exn">5.10</span>
+<ol><li>$t_D=\dfrac{1.5}{2/\sqrt{16}}=3$</li>
+<li>$15$</li>
+<li>한 쌍 안의 두 값이 서로 연관되어 독립이 아니다. 차이 $D_i$ 를 만들어 $16$ 개 차이값의 일표본 검정으로 한다.</li></ol></div>
+
+<div class="ex"><span class="exn">5.11</span>
+<ol><li>$\hat p=\dfrac{60}{100}=0.6$</li>
+<li>$z=\dfrac{0.7-0.5}{\sqrt{0.6(0.4)(1/50+1/50)}}\approx2.0412$</li>
+<li>$\approx0.0412$</li></ol></div>
+
+<div class="ex"><span class="exn">5.12</span>
+<ol><li>$2\in[1.1,2.7]$: 기각하지 않는다</li>
+<li>$3\notin[1.1,2.7]$: 기각한다</li>
+<li>없다. $95\%$ 는 반복 표본에서 구간 절차의 피복확률이지 귀무가설이 참일 확률이 아니다.</li></ol></div>
+
+<nav class="pager">
+  <a href="5-quiz.html">← 이전<small>퀴즈 · 5장 확인문제</small></a>
+  <a class="next" href="../index.html">다음 →<small>목차 · 수리통계학</small></a>
+</nav>
+
+</body>
+</html>

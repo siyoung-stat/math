@@ -13,6 +13,7 @@
   };
 </script>
 <style>
+  [hidden]{ display:none !important; }
   .ex{ margin:24px 0; line-height:1.75; }
   .exn{ font-weight:800; color:var(--def); margin-right:8px; }
   .mark{ color:#d64541; font-weight:800; margin:0 5px 0 2px; letter-spacing:2px; }
@@ -60,13 +61,14 @@
   <h1><span class="no">연습문제</span>4장 <span class="en">exercises</span></h1>
 </header>
 
-<p>4장(추정)의 정의·정리 암기 문제 A01~A41(4.1~4.6 전 절)과 교재 연습문제 01~52, 강의노트 예제 E01~E20 · 확인문제 C01~C12, 그리고 정답·해설. 정답 시트는 인쇄 시 다음 페이지부터 나온다.
+<p>4장(추정) 교재 연습문제 01~52 와 정답·해설. 정답 시트는 인쇄 시 다음 페이지부터 나온다.
 표기는 본문과 같이 $\overline{X}_n=\frac1n\sum X_i$, $S^2=\frac{1}{n-1}\sum(X_i-\overline X_n)^2$,
 $X_{(1)}\le\cdots\le X_{(n)}$ 은 순서통계량, $\mathrm{EXP}(\lambda)$ 는 평균이 $\lambda$ 인 지수분포를 뜻한다.
 $\chi^2_{k;\alpha}$, $t_{k;\alpha}$, $F_{k_1,k_2;\alpha}$ 는 각각 상위 $\alpha$ 분위수이다.</p>
 
 <div class="sheet">
 
+<div class="archived" hidden><!-- 숨김(2026-11-28): 강의노트 확인문제·교재 연습문제가 아닌 문항. 되살리려면 이 div 의 hidden 속성을 지운다. -->
 <div class="sec">정의·정리 암기 (A01~A41)</div>
 
 <div class="note">4.1~4.6 각 절의 정의·정리·공식을 <b>진술만</b> 쓰는 회상 문제다. 증명은 요구하지 않으며,
@@ -277,6 +279,8 @@ $100(1-\alpha)\%$ 신뢰구간을 쓰라.
     <li>두 모비율의 차 $p_X-p_Y$</li>
   </ol>
 </div>
+
+</div><!-- /archived -->
 
 <div class="sec">교재 연습문제 — 적률추정법 · 최대가능도 추정법 (01~10)</div>
 
@@ -570,6 +574,7 @@ $$E\left(\left.\frac{d}{d\theta}\log f(X;\theta)\right|_{\theta=\theta_0}\right)
 $$\frac{1}{\sqrt n}\,l'(\theta_0)\ \xrightarrow{\ d\ }\ N\big(0,\ I(\theta_0)\big)$$
 이 성립함을 보여라.</div>
 
+<div class="archived" hidden><!-- 숨김(2026-11-28): 강의노트 확인문제·교재 연습문제가 아닌 문항. 되살리려면 이 div 의 hidden 속성을 지운다. -->
 <div class="sec">강의노트 예제 (E01~E20)</div>
 
 <div class="note">강의노트 4장의 풀이 예제 4.1~4.20. 강의노트는 지수·감마분포를 <b>rate</b> 모수로 쓰므로,
@@ -683,6 +688,8 @@ $$\frac{1}{\sqrt n}\,l'(\theta_0)\ \xrightarrow{\ d\ }\ N\big(0,\ I(\theta_0)\bi
   </ol>
 </div>
 
+</div><!-- /archived -->
+
 </div><!-- /sheet -->
 
 <div class="answersheet">
@@ -692,6 +699,7 @@ $$\frac{1}{\sqrt n}\,l'(\theta_0)\ \xrightarrow{\ d\ }\ N\big(0,\ I(\theta_0)\bi
   <h1><span class="no">정답·해설</span>4장 연습문제 <span class="en">answers</span></h1>
 </header>
 
+<div class="archived" hidden><!-- 숨김(2026-11-28): 강의노트 확인문제·교재 연습문제가 아닌 문항. 되살리려면 이 div 의 hidden 속성을 지운다. -->
 <div class="sec">정의·정리 암기 (A01~A41)</div>
 
 <div class="ans"><span class="exn">A01</span><b>정답</b>
@@ -898,6 +906,8 @@ $$\frac{1}{\sqrt n}\,l'(\theta_0)\ \xrightarrow{\ d\ }\ N\big(0,\ I(\theta_0)\bi
   $$\text{(4)}\ (\hat p_X-\hat p_Y)\pm z_{\alpha/2}
     \sqrt{\frac{\hat p_X(1-\hat p_X)}{n}+\frac{\hat p_Y(1-\hat p_Y)}{m}}$$
 </div>
+
+</div><!-- /archived -->
 
 <div class="sec">교재 연습문제 — 적률추정법 · 최대가능도 추정법 (01~10)</div>
 
@@ -1267,6 +1277,7 @@ $$\frac{1}{\sqrt n}\,l'(\theta_0)\ \xrightarrow{\ d\ }\ N\big(0,\ I(\theta_0)\bi
   <div class="qed">∎</div>
 </div>
 
+<div class="archived" hidden><!-- 숨김(2026-11-28): 강의노트 확인문제·교재 연습문제가 아닌 문항. 되살리려면 이 div 의 hidden 속성을 지운다. -->
 <div class="sec">강의노트 예제 (E01~E20)</div>
 
 <div class="ans"><span class="exn">E01</span><b>정답</b> $\hat\theta_{\text{MOM}}=2\overline X$, 추정값 $7$
@@ -1418,10 +1429,12 @@ $$\frac{1}{\sqrt n}\,l'(\theta_0)\ \xrightarrow{\ d\ }\ N\big(0,\ I(\theta_0)\bi
     \ \not\longrightarrow\ 1\ \Rightarrow\ \text{일치성 없음}$$
 </div>
 
+</div><!-- /archived -->
+
 </div>
 
 <nav class="pager">
-  <a href="4-answers.html">← 이전<small>답지 · 4장 퀴즈</small></a>
+  <a href="4-answers.html">← 이전<small>답지 · 4장 확인문제</small></a>
   <a class="next" href="../ch05/5-1_basic-elements.html">다음 →<small>5.1 검정의 기본 요소</small></a>
 </nav>
 

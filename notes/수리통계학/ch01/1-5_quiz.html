@@ -14,6 +14,7 @@
 </script>
 <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-svg.js"></script>
 <style>
+  [hidden]{ display:none !important; }
   .sheettitle{ margin:30px 0 4px; font-size:1.5rem; font-weight:800; }
   .sheettitle .en{ font-weight:400; }
   .answersheet{ page-break-before:always; }
@@ -52,9 +53,27 @@
 <header class="doc">
   <a class="home" href="../../../index.html">⌂ 홈</a>
   <div class="ch">수리통계학 · 1장 확률이론</div>
-  <h1><span class="no">퀴즈</span>1장 증명·정리 점검 <span class="en">recite every proof</span></h1>
+  <h1><span class="no">퀴즈</span>1장 확인문제 <span class="en">check problems</span></h1>
 </header>
 
+<!-- ===== 문제 시트 ===== -->
+<div class="sheettitle">■ 문제 시트 <span class="en">questions</span></div>
+
+<div class="sheet">
+
+<h2 class="sub">1장 확인문제 <span class="en">check problems</span></h2>
+<div class="qrow"><span class="qid">1.1</span>두 사건 $A,B$ 에 대해 $P(A)=0.6$, $P(B)=0.5$, $P(A\cap B)=0.3$ 이다.
+  <ol><li>$P(A\cup B)$ 를 구하라.</li><li>$A$ 와 $B$ 가 독립인지 판단하라.</li><li>$P(A\mid B)$ 를 구하라.</li></ol></div>
+<div class="qrow"><span class="qid">1.2</span>서로 다른 $8$ 명 중에서
+  <ol><li>회장 $1$ 명, 부회장 $1$ 명, 총무 $1$ 명을 선출하는 방법의 수를 구하라.</li><li>단순히 $3$ 명의 운영위원을 선출하는 방법의 수를 구하라.</li></ol></div>
+<div class="qrow"><span class="qid">1.3</span>상자 A 에는 불량품 비율이 $1\%$, 상자 B 에는 $4\%$ 이다. 전체 제품의 $70\%$ 가 A 에서, $30\%$ 가 B 에서 생산된다. 임의의 제품이 불량일 때 A 에서 생산되었을 확률을 구하라.</div>
+<div class="qrow"><span class="qid">1.4</span>사건 $A,B,C$ 가 상호독립이고 $P(A)=1/2$, $P(B)=1/3$, $P(C)=1/4$ 이다. 정확히 한 사건만 발생할 확률을 구하라.</div>
+<div class="qrow"><span class="qid">1.5</span>방정식 $x_1+x_2+x_3+x_4=10$ 에 대하여
+  <ol><li>비음정수해의 개수를 구하라.</li><li>모든 $x_i\ge1$ 인 정수해의 개수를 구하라.</li></ol></div>
+
+</div><!-- /sheet -->
+
+<div class="archived" hidden><!-- 숨김(2026-11-28): 강의노트 확인문제·교재 연습문제가 아닌 문항. 되살리려면 이 div 의 hidden 속성을 지운다. -->
 <p>1장의 <b>모든 정의·정리·성질·증명</b>을 회상하기 위한 퀴즈다. <b>문제 시트</b>에서 스스로 진술·증명한 뒤
 <b>정답 시트</b>(다음 장)와 대조하라. 인쇄하면 문제와 정답이 <b>서로 다른 페이지</b>에 나온다.</p>
 
@@ -184,9 +203,11 @@ $P(B\cap A^c)=P(B)-P(A\cap B)$. 대입 → $P(A\cup B)=P(A)+P(B)-P(A\cap B)$.</d
   <li>한 원소를 정해, 포함하면 $\binom{n-1}{r-1}$, 제외하면 $\binom{n-1}{r}$. 배반·전부이므로 합이 $\binom nr$.</li></ol></div>
 </div>
 
+</div><!-- /archived -->
+
 <nav class="pager">
   <a href="1-4_counting.html">← 이전<small>1.4 경우의 수</small></a>
-  <span class="spacer"></span>
+  <a class="next" href="1-answers.html">다음 →<small>답지 · 1장 확인문제</small></a>
 </nav>
 
 </body>

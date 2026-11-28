@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2장 · 답지</title>
+<link rel="stylesheet" href="../../../assets/note.css">
+<script>
+  MathJax = {
+    tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+    output: { font: 'mathjax-fira', mtextInheritFont: true, linebreaks: { inline: false } },
+    svg: { fontCache: 'global' }
+  };
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-svg.js"></script>
+<style>
+  [hidden]{ display:none !important; }
+  .ex{ margin:22px 0; line-height:1.75; }
+  .exn{ font-weight:800; color:var(--thm); margin-right:8px; }
+  .ex ol{ margin:4px 0 0; padding-left:26px; }
+  .ex li{ margin:3px 0; }
+  .fix{ display:inline-block; font-size:.74rem; font-weight:800; color:#fff; background:#d64541;
+        border-radius:3px; padding:0 6px; margin-right:6px; vertical-align:2px; }
+  .hl{ background:#fdecea; border-radius:3px; padding:0 2px; }
+  .orig{ margin:4px 0 0; font-size:.86rem; color:var(--muted); border-left:3px solid #d64541; padding-left:8px; }
+  @media print{ .pager, .home{ display:none; } a{ color:inherit; text-decoration:none; }
+    .fix{ color:#000; background:none; border:1px solid #000; } .hl{ background:none; text-decoration:underline; } }
+</style>
+</head>
+<body>
+
+<header class="doc">
+  <a class="home" href="../../../index.html">⌂ 홈</a>
+  <div class="ch">수리통계학 · 2장 확률변수</div>
+  <h1><span class="no">답지</span>2장 확인문제 <span class="en">answers</span></h1>
+</header>
+
+<h2 class="sub">확인문제 <span class="en">check problems</span></h2>
+
+<div class="ex"><span class="exn">2.1</span>
+<ol><li>$\displaystyle\int_0^2cx^2\,dx=\frac{8c}3=1\ \Rightarrow\ c=\frac38$</li>
+<li>$F_X(x)=\begin{cases}0,&x\le0\\ x^3/8,&0\lt x\lt2\\ 1,&x\ge2\end{cases}$</li>
+<li>$1-F_X(1)=\dfrac78$</li></ol></div>
+
+<div class="ex"><span class="exn">2.2</span>
+<ol><li>$f_X(x)=\displaystyle\int_0^x2\,dy=2x,\ \ 0\lt x\lt1$</li>
+<li>$f_Y(y)=\displaystyle\int_y^12\,dx=2(1-y),\ \ 0\lt y\lt1$</li>
+<li>$f_{Y\mid X}(y\mid x)=\dfrac2{2x}=\dfrac1x,\ \ 0\lt y\lt x$</li>
+<li>독립 아님 (받침이 삼각형, $2\ne2x\cdot2(1-y)$)</li></ol></div>
+
+<div class="ex"><span class="exn">2.3</span>
+<ol><li>$3(2)-2(-1)+5=13$</li>
+<li>$9(3)+4(4)+2(3)(-2)(1)=31$</li></ol></div>
+
+<div class="ex"><span class="exn">2.4</span>
+<ol><li>$X+Y\sim\text{Poisson}(5)$</li>
+<li>$e^{-5}\dfrac{5^2}{2!}=\dfrac{25}2e^{-5}$</li></ol></div>
+
+<div class="ex"><span class="exn">2.5</span>
+$$P(X\gt s+t\mid X\gt s)=\frac{P(X\gt s+t)}{P(X\gt s)}=\frac{e^{-(s+t)/\theta}}{e^{-s/\theta}}=e^{-t/\theta}=P(X\gt t)$$</div>
+
+<div class="ex"><span class="exn">2.6</span>
+$$P(8\lt X\lt13)=P\Big(-1\lt Z\lt\frac32\Big)=\Phi(1.5)-\Phi(-1)$$</div>
+
+<div class="ex"><span class="exn">2.7</span>
+$y\ge0$: $F_Y(y)=P(-\log X\le y)=P(X\ge e^{-y})=1-e^{-y}$, $f_Y(y)=e^{-y}$ $(y\gt0)$, $Y\sim\text{EXP}(1)$</div>
+
+<div class="ex"><span class="exn">2.8</span>
+$$M_{\sum X_i}(t)=\prod_i(1-\theta t)^{-\alpha_i}=(1-\theta t)^{-\sum_i\alpha_i},\quad t\lt\frac1\theta\ \Rightarrow\ \sum_iX_i\sim\text{GAM}\Big(\sum_i\alpha_i,\ \theta\Big)$$</div>
+
+<nav class="pager">
+  <a href="2-quiz.html">← 이전<small>퀴즈 · 2장 확인문제</small></a>
+  <a class="next" href="2-exercises.html">다음 →<small>연습문제 · 2장</small></a>
+</nav>
+
+</body>
+</html>

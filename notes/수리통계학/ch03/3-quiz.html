@@ -14,6 +14,7 @@
 </script>
 <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-svg.js"></script>
 <style>
+  [hidden]{ display:none !important; }
   .sheettitle{ margin:30px 0 4px; font-size:1.5rem; font-weight:800; }
   .sheettitle .en{ font-weight:400; }
   .qrow{ margin:11px 0; line-height:1.6; }
@@ -51,7 +52,7 @@
 <header class="doc">
   <a class="home" href="../../../index.html">⌂ 홈</a>
   <div class="ch">수리통계학 · 3장 표본분포</div>
-  <h1><span class="no">퀴즈</span>3장 표본분포 점검 <span class="en">sampling distributions</span></h1>
+  <h1><span class="no">퀴즈</span>3장 확인문제 <span class="en">check problems</span></h1>
 </header>
 
 <!-- ===== 문제 시트 ===== -->
@@ -59,6 +60,7 @@
 
 <div class="sheet">
 
+<div class="archived" hidden><!-- 숨김(2026-11-28): 강의노트 확인문제·교재 연습문제가 아닌 문항. 되살리려면 이 div 의 hidden 속성을 지운다. -->
 <h2 class="sub">A. 합과 평균의 분포 (3.2)</h2>
 <div class="qrow"><span class="qid">Q1</span>$X_1,\dots,X_5\overset{\text{iid}}{\sim}\text{EXP}(2)$ ($\theta=2$ 는 scale) 일 때 다음을 구하여라.<span class="src">예제 3.3</span>
   <ol><li>$T=\sum_i X_i$ 의 분포</li><li>$\bar X$ 의 분포</li></ol></div>
@@ -104,18 +106,27 @@
 <div class="qrow"><span class="qid">Q14</span>$X_i\overset{\text{iid}}{\sim}U(0,1)$, $n\ge2$ 일 때 범위 $R=X_{(n)}-X_{(1)}$ 에 대하여 다음을 구하여라.<span class="src">예제 3.12</span>
   <ol><li><span class="mark">★</span>$U=X_{(1)},\ V=X_{(n)}$ 의 결합 PDF</li><li><span class="mark">★</span>$R$ 의 PDF</li><li>$R$ 이 따르는 분포</li><li>$E(R)$</li></ol></div>
 
-<h2 class="sub">E. 확인문제</h2>
-<div class="qrow"><span class="qid">Q15</span>$X_i\overset{\text{iid}}{\sim}\text{Poisson}(3)$, $n=4$, $T=\sum_iX_i$ 일 때 다음을 구하여라.<span class="src">확인문제 3.3</span>
-  <ol><li>$T$ 의 MGF</li><li>$T$ 의 분포</li><li><span class="mark">★</span>$P(\bar X=2)$</li></ol></div>
-<div class="qrow"><span class="qid">Q16</span>$X_i\overset{\text{iid}}{\sim}\text{Bernoulli}(p)$ 이다. Chebyshev 부등식으로 $P(|\bar X-p|\ge0.1)\le0.01$ 을 모든 $p$ 에 대해 보장하는 충분한 표본 수를 구하여라.<span class="src">확인문제 3.6</span></div>
-<div class="qrow"><span class="qid">Q17</span>$X_i\overset{\text{iid}}{\sim}\text{EXP}(\tfrac12)$ ($\lambda=\tfrac12$ 는 rate), $n=100$ 일 때<span class="src">확인문제 3.7</span>
-  <ol><li><span class="mark">★</span>중심극한정리로 $P(\bar X\le2.4)$ 를 근사하라.</li><li><span class="mark">★</span>$\bar X$ 의 정확분포를 쓰라.</li></ol></div>
-<div class="qrow"><span class="qid">Q18</span><span class="mark">★</span>$X_i\overset{\text{iid}}{\sim}U(0,\theta)$ 이다. $M_n=X_{(n)}$ 이 $\theta$ 에 확률수렴함을 CDF 를 이용하여 직접 증명하라.<span class="src">확인문제 3.8</span></div>
-<div class="qrow"><span class="qid">Q19</span>$X_1,\dots,X_4\overset{\text{iid}}{\sim}U(0,1)$ 일 때 다음을 구하여라.<span class="src">확인문제 3.9</span>
-  <ol><li>$X_{(2)}$ 의 PDF</li><li>$E(X_{(2)})$</li><li><span class="mark">★</span>$P(X_{(2)}\le1/2)$</li></ol></div>
-<div class="qrow"><span class="qid">Q20</span>$X_1,\dots,X_4\overset{\text{iid}}{\sim}U(0,\theta)$, $R=X_{(4)}-X_{(1)}$ 일 때 다음을 구하여라.<span class="src">확인문제 3.10</span>
-  <ol><li><span class="mark">★</span>$R$ 의 PDF</li><li><span class="mark">★</span>$cR$ 이 $\theta$ 의 불편추정량이 되는 $c$</li></ol></div>
+</div><!-- /archived -->
 
+<h2 class="sub">3장 확인문제 <span class="en">check problems</span></h2>
+<div class="qrow"><span class="qid">3.1</span>독립·동일분포 표본의 평균이 $\mu$, 분산이 $\sigma^2$ 이고 $T=(X_1+2X_2+3X_3)/6$ 일 때 다음을 구하여라.
+  <ol><li>$E(T)$</li><li>$Var(T)$</li><li>$Var(\bar X_3)$ 와 $Var(T)$ 의 비교</li></ol></div>
+<div class="qrow"><span class="qid">3.2</span>$n\ge2$ 이고 $V_n=\dfrac1n\sum_i(X_i-\bar X)^2$ 일 때
+  <ol><li>$E(V_n)$ 을 구하여라.</li><li>$V_n$ 과 $S^2$ 중 $\sigma^2$ 의 불편추정량은 어느 것인가?</li></ol></div>
+<div class="qrow"><span class="qid">3.3</span>$X_i\overset{\text{iid}}{\sim}\text{Poisson}(3)$, $n=4$, $T=\sum_iX_i$ 일 때 다음을 구하여라.
+  <ol><li>$T$ 의 MGF</li><li>$T$ 의 분포</li><li><span class="mark">★</span>$P(\bar X=2)$</li></ol></div>
+<div class="qrow"><span class="qid">3.4</span>$X_i\overset{\text{iid}}{\sim}$N(10,9)$, $n=9$ 일 때 다음을 표준적인 분포로 표현하라.
+  <ol><li>$P(9\lt\bar X\lt11)$</li><li>$P(S^2\gt18)$</li></ol></div>
+<div class="qrow"><span class="qid">3.5</span>$Z\sim N(0,1)$, $U\sim\chi^2(6)$, $V\sim\chi^2(10)$ 이 서로 독립일 때 다음의 분포를 구하여라.
+  <ol><li>$Z/\sqrt{U/6}$</li><li>$(U/6)/(V/10)$</li><li>$Z^2/(U/6)$</li></ol></div>
+<div class="qrow"><span class="qid">3.6</span>$X_i\overset{\text{iid}}{\sim}\text{Bernoulli}(p)$ 이다. Chebyshev 부등식으로 $P(|\bar X-p|\ge0.1)\le0.01$ 을 모든 $p$ 에 대해 보장하는 충분한 표본 수를 구하여라.</div>
+<div class="qrow"><span class="qid">3.7</span>$X_i\overset{\text{iid}}{\sim}\text{EXP}(\tfrac12)$ ($\lambda=\tfrac12$ 는 rate), $n=100$ 일 때
+  <ol><li><span class="mark">★</span>중심극한정리로 $P(\bar X\le2.4)$ 를 근사하라.</li><li><span class="mark">★</span>$\bar X$ 의 정확분포를 쓰라.</li></ol></div>
+<div class="qrow"><span class="qid">3.8</span><span class="mark">★</span>$X_i\overset{\text{iid}}{\sim}U(0,\theta)$ 이다. $M_n=X_{(n)}$ 이 $\theta$ 에 확률수렴함을 CDF 를 이용하여 직접 증명하라.</div>
+<div class="qrow"><span class="qid">3.9</span>$X_1,\dots,X_4\overset{\text{iid}}{\sim}U(0,1)$ 일 때 다음을 구하여라.
+  <ol><li>$X_{(2)}$ 의 PDF</li><li>$E(X_{(2)})$</li><li><span class="mark">★</span>$P(X_{(2)}\le1/2)$</li></ol></div>
+<div class="qrow"><span class="qid">3.10</span>$X_1,\dots,X_4\overset{\text{iid}}{\sim}U(0,\theta)$, $R=X_{(4)}-X_{(1)}$ 일 때 다음을 구하여라.
+  <ol><li><span class="mark">★</span>$R$ 의 PDF</li><li><span class="mark">★</span>$cR$ 이 $\theta$ 의 불편추정량이 되는 $c$</li></ol></div>
 </div><!-- /sheet -->
 
 <nav class="pager">
