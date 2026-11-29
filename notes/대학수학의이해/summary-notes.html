@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>대학수학의 이해 · 핵심 요약</title>
+<title>대학수학의 이해 · 선형대수 · 핵심 요약</title>
 <link rel="stylesheet" href="../../assets/note.css">
 <script>
   MathJax = {
@@ -13,17 +13,24 @@
   };
 </script>
 <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-svg.js"></script>
+<style>
+  h2.part{ font-size:1.3rem; margin:34px 0 6px; padding-bottom:6px; border-bottom:2px solid var(--def); color:var(--def); }
+  h2.part:first-of-type{ margin-top:18px; }
+</style>
 </head>
 <body>
 
 <header class="doc">
   <a class="home" href="../../index.html">⌂ 홈</a>
-  <div class="ch">대학수학의 이해 · 요약 노트</div>
+  <div class="ch">대학수학의 이해 · 선형대수 · 요약 노트</div>
   <h1>핵심 요약 <span class="en">key summary</span></h1>
 </header>
 
-<p class="lead">시험 직전에 볼 핵심만 모았다. 함수의 정의, 전사·단사함수, 삼각함수의 진폭·주기·위상각, 교대급수 판정법,
-$\ln x$ 의 극한, 주요 삼각함수값, 타원, 단조수렴정리.</p>
+<p class="lead">시험 직전에 볼 핵심만 모았다.
+<a href="#um">1부 대학수학의 이해</a> — 함수의 정의, 전사·단사함수, 진폭·주기·위상각, 교대급수 판정법, $\ln x$ 의 극한, 주요 삼각함수값, 타원, 단조수렴정리.
+<a href="#la">2부 선형대수</a> — 개념 문제용 정의·성질: 연립방정식의 해, 행렬의 종류(행제형·삼각행렬), 기본행렬, 행렬식의 성질, 크래머 공식, 벡터와 직선, 부분공간, 선형변환, 고유벡터, 직교.</p>
+
+<h2 class="part" id="um">1부 · 대학수학의 이해 <span class="en">college mathematics</span></h2>
 
 <h2 class="sub">함수의 정의 <span class="en">definition of a function</span></h2>
 
@@ -115,6 +122,281 @@ $\ln x$ 의 극한, 주요 삼각함수값, 타원, 단조수렴정리.</p>
 <div class="box thm">
   <span class="tag">정리</span><span class="title">단조수렴정리</span>
   <p>단조이면서 유계인 수열은 수렴한다.</p>
+</div>
+
+<h2 class="part" id="la">2부 · 선형대수 <span class="en">linear algebra</span></h2>
+
+<p class="lead">2019학년도 2학기 기출(출석수업대체 31~45번, 기말 1~25번)의 개념 문제를 푸는 데 필요한 정의·성질만 모았다.
+<b>★</b> 은 시험지에 빨간색으로 표시한 개념이다. 괄호 안 번호는 그 개념을 묻는 기출 문항.</p>
+
+<h2 class="sub">연립방정식의 해 <span class="en">solutions of linear systems</span></h2>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">$ax=b$ 의 세 경우 (출 31)</span>
+  <ol class="props">
+    <li>$a\ne0$: 유일한 해 $x=b/a$.</li>
+    <li>$a=0,\ b\ne0$: 해가 없다 (<b>불능</b>). $0=b$ 처럼 말이 안 되는 식.</li>
+    <li>$a=0,\ b=0$: 해가 무수히 많다 (<b>부정</b>). $0=0$ 처럼 항상 참인 식.</li>
+  </ol>
+  <p>“$a=0$ 이면 해가 없다” 는 틀린 말이다. $b$ 까지 봐야 한다.</p>
+</div>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">확대행렬 (기 1)</span>
+  <p>계수행렬 $A$ 오른쪽에 상수항 열 $B$ 를 붙인 $[A\,|\,B]$. 3원 연립방정식 3개면 $3\times4$ 행렬.</p>
+</div>
+
+<div class="box thm">
+  <span class="tag">정리</span><span class="title">정칙행렬과 동치인 명제 (기 13 · 출 38)</span>
+  <p>$n$ 차 정방행렬 $A$ 에 대해 다음은 모두 같은 말이다.</p>
+  <ol class="props">
+    <li>$A$ 는 정칙행렬이다 (역행렬이 존재한다).</li>
+    <li>$|A|\ne0$.</li>
+    <li>$A$ 는 $I_n$ 과 행상등하다 (기본행연산으로 $I_n$ 이 된다).</li>
+    <li>$A$ 는 유한개의 기본행렬의 곱이다.</li>
+    <li>$AX=O$ 는 자명해 $X=O$ 만 갖는다. <b>영이 아닌 해를 가지면 정칙이 아니다.</b></li>
+    <li>모든 $B$ 에 대해 $AX=B$ 는 유일한 해를 갖는다.</li>
+  </ol>
+</div>
+
+<h2 class="sub">★ 행렬의 종류 <span class="en">types of matrices</span></h2>
+
+<table class="anova">
+  <tr><th>이름</th><th>정의</th></tr>
+  <tr><td>정방행렬</td><td>행 수 $=$ 열 수 ($n\times n$)</td></tr>
+  <tr><td>대각행렬</td><td>정방행렬이고 대각성분 밖이 모두 $0$</td></tr>
+  <tr><td>스칼라행렬</td><td>대각성분이 모두 같은 대각행렬, $kI_n$</td></tr>
+  <tr><td>단위행렬 $I_n$</td><td>대각성분이 모두 $1$ 인 대각행렬</td></tr>
+  <tr><td><b>상삼각행렬</b></td><td>정방행렬이고 <b>주대각선 아래</b>가 모두 $0$ ($a_{ij}=0,\ i>j$). 대각·위쪽은 아무 값</td></tr>
+  <tr><td><b>하삼각행렬</b></td><td>정방행렬이고 <b>주대각선 위</b>가 모두 $0$ ($a_{ij}=0,\ i<j$)</td></tr>
+  <tr><td>대칭행렬</td><td>$A^T=A$, 즉 $a_{ij}=a_{ji}$ (대각선 기준으로 거울 대칭)</td></tr>
+  <tr><td>정칙행렬</td><td>역행렬이 존재하는 정방행렬 ($|A|\ne0$)</td></tr>
+  <tr><td>직교행렬</td><td>$M^{-1}=M^T$</td></tr>
+</table>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">★ 행제형 · 소거행제형</span>
+  <p>영행이 아닌 행에서 왼쪽부터 처음 나오는 $0$ 아닌 성분을 <b>선행성분</b>이라 한다.</p>
+  <p><b>행제형 행렬</b>: 다음 세 조건을 모두 만족 (크기는 $m\times n$ 아무거나).</p>
+  <ol class="props">
+    <li>영행은 맨 아래에 모여 있다.</li>
+    <li>각 행의 선행성분은 $1$ 이다 (<b>선행 1</b>).</li>
+    <li>아래 행의 선행 1 은 위 행의 선행 1 보다 오른쪽에 있다 (계단 모양).</li>
+  </ol>
+  <p><b>소거행제형 행렬</b>: 행제형 + 선행 1 이 있는 열의 나머지 성분이 위아래 모두 $0$.</p>
+</div>
+
+<div class="box thm">
+  <span class="tag">성질</span><span class="title">포함 관계와 함정</span>
+  <ol class="props">
+    <li>소거행제형 $\Rightarrow$ 행제형. 역은 X.</li>
+    <li>정방행렬이 행제형이면 상삼각행렬이다. 역은 X (상삼각이어도 대각성분이 $1$ 이 아니면 행제형 아님).</li>
+    <li>대각행렬은 상삼각이면서 하삼각이고, 대칭행렬이기도 하다.</li>
+    <li>행제형은 <b>선행 1</b> 로, 삼각행렬은 <b>주대각선</b> 으로 정의한다는 게 핵심 차이.</li>
+  </ol>
+</div>
+
+<div class="box ex">
+  <span class="tag">예</span><span class="title">기출 판별</span>
+  <table class="anova">
+    <tr><th>행렬</th><th>해당</th><th>아님</th></tr>
+    <tr><td>$3I_3=\begin{pmatrix}3&0&0\\0&3&0\\0&0&3\end{pmatrix}$ (기 5)</td>
+        <td>정방 · 대칭 · 대각 · 스칼라 · 상/하삼각 · 정칙</td><td><b>행제형</b> (선행성분 $3\ne1$)</td></tr>
+    <tr><td>$\begin{pmatrix}1&0&0\\0&1&0\\5&0&1\end{pmatrix}$ (기 12)</td>
+        <td>정방 · 하삼각 · 정칙 · 기본행렬 $E_{1,3}(5)$</td><td><b>상삼각</b> (대각선 아래에 $5$)</td></tr>
+    <tr><td>$\begin{pmatrix}1&0&3\\0&1&0\\0&0&1\end{pmatrix}$ (출 32)</td>
+        <td>행제형 · 상삼각 · 정칙</td><td><b>대각</b> · 소거행제형 ($3$ 이 선행 1 위에 남음)</td></tr>
+  </table>
+</div>
+
+<h2 class="sub">★ 기본행연산과 기본행렬 <span class="en">elementary row operations</span></h2>
+
+<p>기본행렬 $=$ 단위행렬에 기본행연산을 <b>한 번</b> 적용한 행렬. 교재 표기는 다음과 같다.</p>
+
+<table class="anova">
+  <tr><th>연산</th><th>뜻</th><th>기본행렬</th><th>행렬식</th><th>역행렬</th></tr>
+  <tr><td>$R_{i,j}$</td><td>$i$ 행과 $j$ 행을 바꾼다</td><td>$E_{i,j}$</td><td>$-1$</td><td>$E_{i,j}$</td></tr>
+  <tr><td>$R_i(k)$</td><td>$i$ 행에 $k\ (\ne0)$ 를 곱한다</td><td>$E_i(k)$</td><td>$k$</td><td>$E_i(1/k)$</td></tr>
+  <tr><td>$R_{i,j}(k)$</td><td>$i$ 행의 $k$ 배를 $j$ 행에 더한다</td><td>$E_{i,j}(k)$</td><td>$1$</td><td>$E_{i,j}(-k)$</td></tr>
+</table>
+
+<div class="box ex">
+  <span class="tag">예</span><span class="title">기본행렬 기출 (출 33 · 37 · 40 · 41)</span>
+  <ol class="props">
+    <li>$R_{2,3}(3)$ 에 대응하는 3차 기본행렬: $I_3$ 의 3행에 2행의 3배를 더함 $\to$ $(3,2)$ 성분이 $3$.</li>
+    <li>$\begin{pmatrix}1&0&3\\0&1&0\\0&0&1\end{pmatrix}$ 을 소거행제형으로: 1행의 $3$ 을 없애야 하므로 3행의 $-3$ 배를 1행에 더한다, $R_{3,1}(-3)$.</li>
+    <li>$|E_{1,2}|=-1,\ |E_2(4)|=4,\ |E_{1,2}(3)|=1,\ |E_{2,3}(4)|=1$.</li>
+    <li>$|E_{1,2}E_3(2)E_{1,3}(3)|=(-1)(2)(1)=-2$.</li>
+  </ol>
+</div>
+
+<h2 class="sub">★ 행렬식의 성질 <span class="en">properties of determinants</span></h2>
+
+<div class="box thm">
+  <span class="tag">성질</span><span class="title">★ 행렬식의 성질 ($A,B$ 는 $n$ 차) (기 14 · 출 39)</span>
+  <ol class="props">
+    <li>$|AB|=|A||B|$, $\ |A^T|=|A|$, $\ |A^{-1}|=\dfrac1{|A|}$.</li>
+    <li>$|cA|=c^{n}|A|$. 모든 행에 $c$ 가 곱해지므로 $c$ 가 아니라 $c^n$.</li>
+    <li>$|A+B|\ne|A|+|B|$ (일반적으로 성립하지 않는다).</li>
+    <li>삼각행렬(대각행렬 포함)의 행렬식 $=$ 대각성분의 곱.</li>
+    <li>두 행을 바꾸면 부호가 바뀌고, 한 행에 $k$ 를 곱하면 $k$ 배, 한 행의 배수를 다른 행에 더하면 그대로.</li>
+    <li>한 행이 모두 $0$ 이거나 두 행이 같으면 $|A|=0$.</li>
+    <li>$2\times2$: $\begin{pmatrix}a&b\\c&d\end{pmatrix}^{-1}=\dfrac1{ad-bc}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}$.</li>
+  </ol>
+</div>
+
+<div class="box ex">
+  <span class="tag">예</span><span class="title">3차, $|A|=1,\ |B|=3$ (출 39)</span>
+  <p>$|2A|=2^3\cdot1=8$, $\ |3B^{-1}|=3^3\cdot\tfrac13=9$, $\ |AB|=|A||B|=3$. $\ |A+B|=|A|+|B|$ 는 틀림.</p>
+</div>
+
+<h2 class="sub">행렬 연산의 법칙 <span class="en">matrix algebra</span></h2>
+
+<div class="box thm">
+  <span class="tag">성질</span><span class="title">전치 · 역행렬 (기 10 · 11)</span>
+  <ol class="props">
+    <li>$(A+B)^T=A^T+B^T$, $\ (AB)^T=B^TA^T$ (순서가 뒤집힌다).</li>
+    <li>$(AB)^{-1}=B^{-1}A^{-1}$ (순서가 뒤집힌다). $A^{-1}B^{-1}$ 이라 하면 틀림.</li>
+    <li>$(A^{-1})^{-1}=A$, $\ (cA)^{-1}=c^{-1}A^{-1}\ (c\ne0)$, $\ (A^T)^{-1}=(A^{-1})^T$.</li>
+  </ol>
+</div>
+
+<div class="box def">
+  <span class="tag">성질</span><span class="title">실수와 다른 점 — 항상 성립하지 않는 것</span>
+  <ol class="props">
+    <li>$AB=BA$ (교환법칙 X).</li>
+    <li>$A\ne O,\ B\ne O$ 이면 $AB\ne O$ (X). 영이 아닌 두 행렬의 곱이 $O$ 일 수 있다.</li>
+    <li>$A\ne O,\ B\ne C$ 이면 $AB\ne AC$ (X). 소거법칙이 없다.</li>
+  </ol>
+</div>
+
+<h2 class="sub">★ 크래머 공식 <span class="en">Cramer's rule</span></h2>
+
+<div class="box thm">
+  <span class="tag">공식</span><span class="title">★ 크래머 공식</span>
+  <p>$AX=B$, $|A|\ne0$ 일 때 $x_j=\dfrac{|A_j|}{|A|}$. $A_j$ 는 $A$ 의 <b>$j$ 번째 열</b>을 상수항 열 $B$ 로 바꾼 행렬.</p>
+  <p>계수는 <b>열(세로)</b> 로 넣는다. $x$ 의 계수들이 1열, $y$ 의 계수들이 2열, $z$ 의 계수들이 3열.</p>
+</div>
+
+<div class="box ex">
+  <span class="tag">예</span><span class="title">$y$ 구하기 (기 15)</span>
+  $$4x+3y+3z=8,\quad x+y+z=2,\quad x+z=1,\qquad
+    y=\frac{\begin{vmatrix}4&8&3\\1&2&1\\1&1&1\end{vmatrix}}{|A|}$$
+  <p>1열 $(a,b,c)=(4,1,1)$ 은 $x$ 의 계수, 2열 $(d,e,f)=(8,2,1)$ 은 상수항, 3열 $(g,h,i)=(3,1,1)$ 은 $z$ 의 계수,
+  분모 $j=|A|=1$. 행으로 읽은 $(4,3,3)$ 은 함정.</p>
+</div>
+
+<h2 class="sub">★ 벡터 <span class="en">vectors in $R^3$</span></h2>
+
+<div class="box def">
+  <span class="tag">공식</span><span class="title">크기 · 내적 · 외적 (출 42~43 · 기 17~18)</span>
+  <ol class="props">
+    <li>크기: $|A|=\sqrt{a_1^2+a_2^2+a_3^2}$.</li>
+    <li>내적: $A\cdot B=a_1b_1+a_2b_2+a_3b_3$ (스칼라). <b>$A\perp B\iff A\cdot B=0$</b>.</li>
+    <li>외적: $A\times B=(a_2b_3-a_3b_2,\ a_3b_1-a_1b_3,\ a_1b_2-a_2b_1)$ (벡터). $A$, $B$ 모두에 수직.</li>
+    <li>$B\times A=-(A\times B)$, 결합법칙 X: $(A\times B)\times C\ne A\times(B\times C)$.</li>
+  </ol>
+</div>
+
+<div class="box thm">
+  <span class="tag">공식</span><span class="title">★ 두 점을 지나는 직선의 방정식 (기 16)</span>
+  <p>두 점 $A(a_1,a_2,a_3)$, $P(p_1,p_2,p_3)$ 를 지나는 직선은 방향벡터 $P-A=(l,m,n)$ 을 써서</p>
+  $$\frac{x-a_1}{l}=\frac{y-a_2}{m}=\frac{z-a_3}{n}$$
+  <p>분모가 $0$ 인 좌표는 분수로 쓰지 않고 $x=a_1$ 처럼 따로 쓴다.</p>
+  <p>예: $A(1,0,0)$, $P(3,1,2)$ $\to$ 방향 $(2,1,2)$ $\to$ $\dfrac{x-1}{2}=y=\dfrac z2$.
+  확인은 두 점을 대입해 세 변이 같은지 보면 된다.</p>
+</div>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">일차결합 (출 44 · 기 19)</span>
+  <p>$P=xA+yB+zC$ 꼴로 쓰는 것. 성분별로 연립방정식을 세워 $x,y,z$ 를 구한다.</p>
+</div>
+
+<h2 class="sub">★ 벡터공간과 부분공간 <span class="en">vector spaces and subspaces</span></h2>
+
+<div class="box thm">
+  <span class="tag">정리</span><span class="title">★ 부분공간 판정 (출 45)</span>
+  <p>벡터공간 $V$ 의 부분집합 $S$ 가 다음을 만족하면 부분공간이다 (연산은 $V$ 와 같다).</p>
+  <ol class="props">
+    <li><b>영벡터를 포함한다</b> (공집합이 아니다).</li>
+    <li>덧셈에 대해 닫혀 있다: $u,v\in S\Rightarrow u+v\in S$.</li>
+    <li>스칼라배에 대해 닫혀 있다: $u\in S\Rightarrow ku\in S$.</li>
+  </ol>
+  <p>빠른 판정: 성분에 <b>상수항</b>($+1$ 등)이 붙어 있으면 영벡터가 안 들어가서 부분공간이 아니다.</p>
+</div>
+
+<div class="box ex">
+  <span class="tag">예</span><span class="title">$R^2$ 의 부분집합 (출 45)</span>
+  <ol class="props">
+    <li>$\{(x,0)\}$, $\{(x,2x)\}$: 원점을 지나는 직선 $\to$ 부분공간.</li>
+    <li>$\{(x,x+1)\}$: $(0,0)$ 이 없다 ($x=0$ 이면 $(0,1)$) $\to$ <b>부분공간 아님</b>.</li>
+    <li>$\{(x,2y+1)\mid x,y\in R\}$: 상수항이 있지만 $y$ 가 자유라서 $2y+1$ 이 모든 실수 $\to$ $R^2$ 전체, 부분공간. 변수가 몇 개인지 보고 판정한다.</li>
+  </ol>
+</div>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">일차독립 · 기저 · 차원 · 좌표 (기 22)</span>
+  <ol class="props">
+    <li><b>일차독립</b>: $c_1v_1+\cdots+c_kv_k=0$ 이면 $c_1=\cdots=c_k=0$ 뿐. 두 벡터면 서로 상수배가 아니라는 뜻.</li>
+    <li><b>기저</b>: 일차독립이면서 공간 전체를 생성하는 벡터 집합.</li>
+    <li><b>차원</b>: 기저 벡터의 개수.</li>
+    <li><b>좌표</b>: 기저로 나타낸 계수. 기저 $\{(1,0),(1,1)\}$ 에서 $(3,2)=1(1,0)+2(1,1)$ 이므로 좌표는 $(1,2)$.</li>
+  </ol>
+</div>
+
+<h2 class="sub">선형변환 <span class="en">linear transformations</span></h2>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">표준행렬 · 핵 · 치역 (기 20 · 21)</span>
+  <ol class="props">
+    <li><b>표준행렬</b>: 표준기저의 상 $T(e_1),T(e_2),\dots$ 를 <b>열</b>로 나열한 행렬.
+      $T(x,y,z)=(x+2y,\ z)$ 이면 $T(e_1)=(1,0),\ T(e_2)=(2,0),\ T(e_3)=(0,1)$ $\to$ $\begin{pmatrix}1&2&0\\0&0&1\end{pmatrix}$.</li>
+    <li><b>핵</b> $\mathrm{Ker}(T)=\{X\mid T(X)=0\}$. 위 $T$ 는 $x+2y=0,\ z=0$ $\to$ $\{(2k,-k,0)\}$.</li>
+    <li><b>치역</b> $\mathrm{Im}(T)=\{T(X)\}$. 차원정리: $\dim V=\dim\mathrm{Ker}(T)+\dim\mathrm{Im}(T)$.</li>
+    <li><b>동형변환</b>: 일대일($\mathrm{Ker}=\{0\}$)이면서 위로(치역 $=$ 공역)인 선형변환.</li>
+  </ol>
+</div>
+
+<h2 class="sub">★ 고유값과 고유벡터 <span class="en">eigenvalues and eigenvectors</span></h2>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">★ 고유값 · 고유벡터 구하는 방법 (기 23)</span>
+  <p>$AX=\lambda X$ 이고 $X\ne0$ 이면 $\lambda$ 는 고유값, $X$ 는 고유벡터.</p>
+  <ol class="props">
+    <li>고유값: $|A-\lambda I|=0$ 을 푼다. 삼각행렬이면 <b>대각성분이 곧 고유값</b>.</li>
+    <li>고유벡터: 각 $\lambda$ 마다 $(A-\lambda I)X=0$ 을 풀어 영이 아닌 해를 구한다. 상수배는 모두 같은 고유벡터.</li>
+    <li>보기 확인법: 보기의 벡터 $X$ 에 $A$ 를 곱해 $AX$ 가 $X$ 의 상수배인지 본다. 영벡터는 고유벡터가 될 수 없다.</li>
+  </ol>
+</div>
+
+<div class="box ex">
+  <span class="tag">예</span><span class="title">$M=\begin{pmatrix}1&2\\0&3\end{pmatrix}$ (기 23)</span>
+  <p>상삼각이므로 고유값은 $1,\ 3$.</p>
+  <p>$\lambda=1$: $\begin{pmatrix}0&2\\0&2\end{pmatrix}X=0\Rightarrow y=0$ $\to$ $(1,0)^T$. $\ \lambda=3$: $\begin{pmatrix}-2&2\\0&0\end{pmatrix}X=0\Rightarrow x=y$ $\to$ $(1,1)^T$.</p>
+  <p>$(1,3)^T$: $M(1,3)^T=(7,9)^T$ 은 상수배가 아니라 고유벡터 아님. $(0,2)^T$ 도 $(4,6)^T$ 라 아님.</p>
+</div>
+
+<div class="box thm">
+  <span class="tag">정리</span><span class="title">대각화</span>
+  <p>$n$ 차 행렬이 일차독립인 고유벡터를 $n$ 개 가지면 대각화 가능 ($P^{-1}AP=D$, $P$ 의 열 $=$ 고유벡터). 대칭행렬은 항상 직교대각화 가능.</p>
+</div>
+
+<h2 class="sub">내적공간과 직교 <span class="en">inner product spaces</span></h2>
+
+<div class="box def">
+  <span class="tag">정의</span><span class="title">직교 관련 용어 (기 24)</span>
+  <ol class="props">
+    <li><b>직교행렬</b>: $M^{-1}=M^T$. 행벡터(열벡터)들이 단위직교집합을 이룬다. $\det M=\pm1$.</li>
+    <li><b>단위직교집합</b>: 길이가 $1$ 이면서 서로 직교인 벡터들의 집합.</li>
+    <li><b>정규화</b>: 벡터 $A$ 를 $|A|$ 로 나눠 방향은 그대로 두고 길이만 $1$ 로 만드는 것. 이걸 “직교화” 라고 하면 틀림.</li>
+    <li><b>직교화</b>: 기저를 서로 수직인 기저로 바꾸는 것 (그램–슈미트).</li>
+  </ol>
+</div>
+
+<div class="box thm">
+  <span class="tag">공식</span><span class="title">그램–슈미트 직교화 (기 25)</span>
+  $$B_1=A_1,\qquad B_2=A_2-\frac{\langle A_2,B_1\rangle}{\langle B_1,B_1\rangle}B_1$$
+  <p>$A_2$ 에서 $B_1$ 방향 성분(정사영)을 뺀다. $A_1=(1,0),\ A_2=(1,2)$ 이면 $B_2=(1,2)-\tfrac11(1,0)=(0,2)$.</p>
 </div>
 
 </body>
