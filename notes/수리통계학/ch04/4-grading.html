@@ -61,22 +61,22 @@
 
 <table class="rub">
   <tr><th>구분</th><th>1차 (2026-12-24)</th></tr>
-  <tr><td>확인문제 4.1–4.8</td><td class="n">166 / 200 (83.0%)</td></tr>
-  <tr><td>연습문제 01–40</td><td class="n">461 / 690 (66.8%)</td></tr>
+  <tr><td>확인문제 4.1–4.8</td><td class="n">169 / 200 (84.5%)</td></tr>
+  <tr><td>연습문제 01–40</td><td class="n">462 / 690 (67.0%)</td></tr>
   <tr><td>미제출</td><td>확인문제 4.9–4.12, 연습문제 41–53</td></tr>
 </table>
 
 <table class="rub">
   <tr><th>문항</th><th>1차 소번호별</th><th>합계</th></tr>
-  <tr><td>4.1</td><td>10 · 8 · 10 · 8</td><td class="n">36/40</td></tr>
+  <tr><td>4.1</td><td>10 · 8 · 10 · 10</td><td class="n">38/40</td></tr>
   <tr><td>4.2</td><td>5 · 10</td><td class="n">15/20</td></tr>
-  <tr><td>4.3</td><td>8 · 9 · 10 · 9 · 9</td><td class="n">45/50</td></tr>
+  <tr><td>4.3</td><td>8 · 9 · 10 · 10 · 9</td><td class="n">46/50</td></tr>
   <tr><td>4.4</td><td>10 · 8</td><td class="n">18/20</td></tr>
   <tr><td>4.5</td><td>10 · 8 · 8</td><td class="n">26/30</td></tr>
   <tr><td>4.6</td><td>5</td><td class="n">5/10</td></tr>
   <tr><td>4.7</td><td>5 · 10</td><td class="n">15/20</td></tr>
   <tr><td>4.8</td><td>6</td><td class="n">6/10</td></tr>
-  <tr><td>01–10</td><td>01: 8 · 02: 10 · 03: 7 · 04: 4 · 05: 10, 8 · 06: 6 · 07: 10 · 08: 9 · 09: 10 · 10: 9</td><td class="n">91/110</td></tr>
+  <tr><td>01–10</td><td>01: 9 · 02: 10 · 03: 7 · 04: 4 · 05: 10, 8 · 06: 6 · 07: 10 · 08: 9 · 09: 10 · 10: 9</td><td class="n">92/110</td></tr>
   <tr><td>11–20</td><td>11: 0 · 12: 9, 7, 6 · 13: 10 · 14: 10 · 15: 9 · 16: 0 · 17: 10 · 18: 0 · 19: 10, 6 · 20: 6, 0</td><td class="n">83/140</td></tr>
   <tr><td>21–30</td><td>21: 10, 10 · 22: 9 · 23: 8 · 24: 10, 4, 9 · 25: 8, 5, 8 · 26: 10, 4 · 27: 10, 10, 10, 10 · 28: 10, 10, 4 · 29: 10, 10, 0 · 30: 10</td><td class="n">189/230</td></tr>
   <tr><td>31–40</td><td>31: 4, 0, 0 · 32: 9, 0 · 33: 0 · 34: 8, 5, 10, 6, 2 · 35: 6, 7, 10, 7 · 36: 0 · 37: 0 · 38: 9 · 39: 8, 0 · 40: 7</td><td class="n">98/210</td></tr>
@@ -88,7 +88,7 @@
   <tr><td><span class="tag t-cond">조건 누락</span></td><td class="n">10</td><td>UMVUE에서 완비충분통계량·레만–쉐페를 밝히지 않음(4.6·4.8·25·34), CRLB에서 비편향·정칙조건을 밝히지 않음(4.5·24·25·35)</td></tr>
   <tr><td><span class="tag t-omit">요구 누락</span></td><td class="n">9</td><td>"비교하라"에서 대소 결론이 없음(12·19·26), 최종 추정량이나 수치를 쓰지 않음(4.7·35), 미작성 11개 소번호는 별도</td></tr>
   <tr><td><span class="tag t-verify">검증 누락</span></td><td class="n">6</td><td>지지집합이 모수에 의존하는 MLE에서 가능도의 단조성 근거를 생략함(4.1·04·06·12)</td></tr>
-  <tr><td><span class="tag t-logic">논리 비약</span></td><td class="n">13</td><td>비교 결론이 거꾸로임(04·23·28), $E(X_{(n)})$ 등을 유도하지 않고 씀</td></tr>
+  <tr><td><span class="tag t-logic">논리 비약</span></td><td class="n">10</td><td>비교 결론이 거꾸로임(04·23·28), 모수 자리에 통계량을 넣음(4.4·03)</td></tr>
   <tr><td><span class="tag t-calc">계산 실수</span></td><td class="n">18</td><td>순서통계량 적분의 분모 부호($3n\pm1$), $\prod$ 를 $\sum$ 으로 씀, 연립식 이항</td></tr>
   <tr><td><span class="tag t-concept">개념 오류</span></td><td class="n">5</td><td>지수족의 $c(\theta)$ 를 잘못 잡음(25·34), $\mathrm{EXP}(\lambda)$ 의 분산(20), 감마의 척도모수(4.2)</td></tr>
 </table>
@@ -99,17 +99,16 @@
 <!-- 4.1 -->
 <div class="q">
 <div class="qh"><span class="qn">4.1</span>$X_i\overset{\text{iid}}{\sim}U(0,\theta)$ 일 때 (1) $\theta$ 의 적률추정량 (2) $\theta$ 의 MLE (3) 적률추정량의 편향 (4) MLE 의 편향</div>
-<div class="rnd"><div class="rh">1차 <span class="score">36 / 40</span></div>
+<div class="rnd"><div class="rh">1차 <span class="score">38 / 40</span></div>
   <div class="sub"><div class="sh">(1)<span class="pt ok">10</span></div>
     <div class="mine">$E(X)=\frac{\theta}{2}=\bar X\ \Rightarrow\ \hat\theta_{MM}=2\bar X$</div></div>
   <div class="sub"><div class="sh">(2)<span class="pt">8</span></div>
     <div class="mine">$L(\theta)=\frac{1}{\theta^n}I(x_{(n)}\le\theta)$ 이므로 $\theta=x_{(n)}$ 에서 가능도가 최대가 된다. 따라서 $\hat\theta_{MLE}=x_{(n)}$</div>
     <ul class="ded"><li><span class="tag t-verify">검증 누락</span> −2 &nbsp; 왜 $x_{(n)}$ 에서 최대인지 근거가 없음: $\theta\ge x_{(n)}$ 에서 $\theta^{-n}$ 이 감소하므로 허용범위의 왼쪽 끝 $x_{(n)}$ 에서 최대</li></ul></div>
-  <div class="sub"><div class="sh">(3)<span class="pt ok">10</span> · (4)<span class="pt">8</span></div>
+  <div class="sub"><div class="sh">(3)<span class="pt ok">10</span> · (4)<span class="pt ok">10</span></div>
     <div class="mine">$\text{bias}=E(T)-g(\theta)$<br>
       $\text{bias}_{MM}=E(2\bar X)-\theta=\theta-\theta=0$<br>
-      $\text{bias}_{MLE}=E(X_{(n)})-\theta=\frac{n}{n+1}\theta-\theta=-\frac{\theta}{n+1}$</div>
-    <ul class="ded"><li>(4) <span class="tag t-logic">논리 비약</span> −2 &nbsp; $E(X_{(n)})=\frac{n}{n+1}\theta$ 를 유도하지 않음. $f_{X_{(n)}}(x)=\frac{nx^{n-1}}{\theta^n}$ 에서 적분해 보여야 함</li></ul></div>
+      $\text{bias}_{MLE}=E(X_{(n)})-\theta=\frac{n}{n+1}\theta-\theta=-\frac{\theta}{n+1}$</div></div>
 </div></div>
 
 <!-- 4.2 -->
@@ -132,7 +131,7 @@
 <!-- 4.3 -->
 <div class="q">
 <div class="qh"><span class="qn">4.3</span>정규표본 $n=6$, $\sum(x_i-\bar x)^2=20$ — (1) $\sigma^2$ 의 MLE 추정값 (2) 불편추정값 (3) MLE $\hat\sigma^2$ 의 MSE (4) $S^2$ 의 MSE (5) MSE 가 작은 쪽</div>
-<div class="rnd"><div class="rh">1차 <span class="score">45 / 50</span></div>
+<div class="rnd"><div class="rh">1차 <span class="score">46 / 50</span></div>
   <div class="sub"><div class="sh">(1)<span class="pt">8</span></div>
     <div class="mine">$f(x)=\frac{1}{\sqrt{2\pi\sigma^2}}\exp\!\left(-\frac{(x-\mu)^2}{2\sigma^2}\right)$<br>
       $L(\theta)=(2\pi\sigma^2)^{-n/2}\exp\!\left(-\frac{\Sigma(x_i-\mu)^2}{2\sigma^2}\right)$, &nbsp; $l(\theta)=-\frac n2\ln2\pi\sigma^2-\frac{\Sigma(x_i-\mu)^2}{2\sigma^2}$<br>
@@ -147,11 +146,10 @@
   <div class="sub"><div class="sh">(2)<span class="pt">9</span></div>
     <div class="mine">$E\!\left(\frac{\Sigma(x_i-\bar x)^2}{n}\right)=E\!\left(\frac{(n-1)S^2}{n}\right)=\frac{n-1}{n}\sigma^2$ 이므로 &nbsp; $\hat\sigma_{U.E}=\frac{\Sigma(x_i-\bar x)^2}{n-1}=\frac{20}{5}=4$</div>
     <ul class="ded"><li><span class="tag t-note">표기</span> −1 &nbsp; 구한 것은 $\sigma^2$ 의 추정값이므로 $\hat\sigma^2_{UE}$</li></ul></div>
-  <div class="sub"><div class="sh">(4) $S^2$<span class="pt">9</span> · (3) MLE<span class="pt ok">10</span></div>
+  <div class="sub"><div class="sh">(4) $S^2$<span class="pt ok">10</span> · (3) MLE<span class="pt ok">10</span></div>
     <div class="mine">$MSE=Var(T(X))+\text{bias}^2$<br>
       $MSE(S^2)=Var(S^2)=Var\!\left(\frac{\Sigma(x_i-\bar x)^2}{n-1}\right)=\frac{\sigma^4}{(n-1)^2}\cdot2(n-1)=\frac{2\sigma^4}{(n-1)}=\frac{2\sigma^4}{5}$<br>
-      $MSE(\hat\sigma^2_{MLE})=Var\!\left(\frac{\Sigma(x_i-\bar x)^2}{n}\right)+\left[E\!\left(\frac{\Sigma(x_i-\bar x)^2}{n}\right)-\sigma^2\right]^2=\frac{\sigma^4}{n^2}Var\!\left(\frac{(n-1)S^2}{\sigma^2}\right)+\frac{\sigma^4}{n^2}=\frac{2(n-1)\sigma^4}{n^2}+\frac{\sigma^4}{n^2}=\frac{2(n-1)\sigma^4+\sigma^4}{36}=\frac{11}{36}\sigma^4$</div>
-    <ul class="ded"><li>(4) <span class="tag t-logic">논리 비약</span> −1 &nbsp; $Var=2(n-1)$ 의 근거 $\frac{(n-1)S^2}{\sigma^2}\sim\chi^2(n-1)$ 를 쓰지 않음 (같은 근거를 쓴 (3)에서는 다시 감점하지 않음)</li></ul></div>
+      $MSE(\hat\sigma^2_{MLE})=Var\!\left(\frac{\Sigma(x_i-\bar x)^2}{n}\right)+\left[E\!\left(\frac{\Sigma(x_i-\bar x)^2}{n}\right)-\sigma^2\right]^2=\frac{\sigma^4}{n^2}Var\!\left(\frac{(n-1)S^2}{\sigma^2}\right)+\frac{\sigma^4}{n^2}=\frac{2(n-1)\sigma^4}{n^2}+\frac{\sigma^4}{n^2}=\frac{2(n-1)\sigma^4+\sigma^4}{36}=\frac{11}{36}\sigma^4$</div></div>
   <div class="sub"><div class="sh">(5)<span class="pt">9</span></div>
     <div class="mine">$MLE(\hat\sigma^2_{UE})\gt MSE(\hat\sigma^2_{MLE})$</div>
     <ul class="ded"><li><span class="tag t-final">결론 미정리</span> −1 &nbsp; "MLE $\hat\sigma^2$ 의 MSE가 더 작다"로 답해야 함. 좌변의 "MLE(" 는 "MSE(" 의 오기</li></ul></div>
@@ -250,13 +248,12 @@
 <!-- 01 -->
 <div class="q">
 <div class="qh"><span class="qn">01</span>$U(\mu-\sqrt3\sigma,\ \mu+\sqrt3\sigma)$ 에서 적률로 $\mu,\sigma$ 추정</div>
-<div class="rnd"><div class="rh">1차 <span class="score">8 / 10</span></div>
+<div class="rnd"><div class="rh">1차 <span class="score">9 / 10</span></div>
   <div class="sub">
     <div class="mine">$E(X)=\mu=\bar x$, $\hat\mu=\bar x$<br>
       $E(X^2)=Var(X)+E(X)^2=\sigma^2+\bar x^2=\frac{\Sigma x_i^2}{n}$<br>
       $\hat\sigma^2=\frac{\Sigma(x_i-\bar x)^2}{n}$, &nbsp; $\hat\sigma=\sqrt{\frac{\Sigma(x_i-\bar x)^2}{n}}$</div>
     <ul class="ded">
-      <li><span class="tag t-logic">논리 비약</span> −1 &nbsp; 모적률 계산을 생략함: $E(X)=\mu$, $Var(X)=\frac{(2\sqrt3\sigma)^2}{12}=\sigma^2$</li>
       <li><span class="tag t-note">표기</span> −1 &nbsp; 모적률 식에는 $\sigma^2+\mu^2=\frac1n\sum X_i^2$ 로 쓰고 나서 연립해야 함 ($\mu$ 자리에 $\bar x$ 를 먼저 넣음)</li>
     </ul></div>
 </div></div>
