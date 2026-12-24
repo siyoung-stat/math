@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>수리통계학 · 4장 답안 채점</title>
+<link rel="stylesheet" href="../../../assets/note.css">
+<script>
+  MathJax = {
+    tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+    output: { font: 'mathjax-fira', mtextInheritFont: true, linebreaks: { inline: false } },
+    svg: { fontCache: 'global' }
+  };
+</script>
+<style>
+  body{ max-width:1000px; }
+  table.rub{ border-collapse:collapse; width:100%; margin:10px 0 18px; font-size:.9rem; }
+  table.rub th, table.rub td{ border:1px solid #d9dde1; padding:5px 9px; text-align:left; vertical-align:top; }
+  table.rub th{ background:#f3f5f7; font-weight:800; }
+  table.rub td.n{ text-align:right; white-space:nowrap; font-weight:700; }
+  .tag{ display:inline-block; padding:1px 7px; border-radius:4px; font-size:.8em; font-weight:800; color:#fff; white-space:nowrap; }
+  .t-method{ background:#b03a2e; } .t-concept{ background:#c0392b; } .t-cond{ background:#d35400; }
+  .t-verify{ background:#e67e22; } .t-logic{ background:#ca6f1e; } .t-omit{ background:#7d3c98; }
+  .t-calc{ background:#2471a3; } .t-final{ background:#1f618d; } .t-note{ background:#7f8c8d; }
+  .mark{ color:#d64541; font-weight:800; letter-spacing:1px; }
+  .q{ margin:26px 0; padding-top:6px; border-top:2px solid #e4e7ea; }
+  .qh{ font-weight:700; line-height:1.7; margin-bottom:6px; }
+  .qn{ display:inline-block; min-width:3em; font-weight:800; color:var(--def); }
+  .rnd{ margin:8px 0 0; padding:8px 14px 10px; border-left:4px solid #aab4be; background:#fcfcfd; }
+  .rh{ font-weight:800; font-size:.95rem; margin-bottom:4px; }
+  .score{ float:right; font-weight:800; }
+  .sub{ margin:10px 0 4px; }
+  .sh{ font-weight:800; font-size:.92rem; }
+  .pt{ display:inline-block; min-width:2.6em; margin-left:6px; padding:0 6px; border-radius:4px; font-size:.85em;
+       text-align:center; background:#fdecea; color:#b03a2e; }
+  .pt.ok{ background:#e8f5e9; color:#2e7d32; }
+  .mine{ background:#f4f6f8; padding:7px 11px; border-radius:4px; margin:4px 0; line-height:1.9; }
+  .mine .memo{ color:#d64541; font-size:.9em; }
+  .mine.blank{ color:#888; font-style:italic; }
+  ul.ded{ margin:4px 0 0; padding-left:18px; }
+  ul.ded li{ margin:3px 0; line-height:1.7; }
+  .rnd mjx-container[display="true"]{ overflow-x:auto; overflow-y:hidden; }
+  @media print{ .home, .pager{ display:none; } .mark{ color:#000; } }
+</style>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-svg.js"></script>
+</head>
+<body>
+
+<header class="doc">
+  <a class="home" href="../../../index.html">⌂ 홈</a>
+  <div class="ch">수리통계학 · 4장 추정</div>
+  <h1><span class="no">채점</span>4장 답안 채점 <span class="en">graded answers</span></h1>
+</header>
+
+<p>기준은 <a href="../grading-guide.html">답안 채점 가이드라인</a>을 따른다. 소번호 하나당 10점이다.
+각 회차에는 손풀이를 고치지 않고 그대로 옮겼고, <span class="memo" style="color:#d64541">빨간 글씨</span>는 답안지에 적힌 본인 메모다.
+별표는 문제지(<a href="4-quiz.html">확인문제</a>, <a href="4-exercises.html">연습문제</a>)에만 단다 — 1차에서 감점이 있거나 본인이 별표한 소번호.</p>
+
+<!-- ═══════════════════ 점수표 ═══════════════════ -->
+<h2>점수표 <span class="en">Score Table</span></h2>
+
+<table class="rub">
+  <tr><th>구분</th><th>1차 (2026-12-24)</th></tr>
+  <tr><td>확인문제 4.1–4.8</td><td class="n">166 / 200 (83.0%)</td></tr>
+  <tr><td>연습문제 01–40</td><td class="n">461 / 690 (66.8%)</td></tr>
+  <tr><td>미제출</td><td>확인문제 4.9–4.12, 연습문제 41–53</td></tr>
+</table>
+
+<table class="rub">
+  <tr><th>문항</th><th>1차 소번호별</th><th>합계</th></tr>
+  <tr><td>4.1</td><td>10 · 8 · 10 · 8</td><td class="n">36/40</td></tr>
+  <tr><td>4.2</td><td>5 · 10</td><td class="n">15/20</td></tr>
+  <tr><td>4.3</td><td>8 · 9 · 10 · 9 · 9</td><td class="n">45/50</td></tr>
+  <tr><td>4.4</td><td>10 · 8</td><td class="n">18/20</td></tr>
+  <tr><td>4.5</td><td>10 · 8 · 8</td><td class="n">26/30</td></tr>
+  <tr><td>4.6</td><td>5</td><td class="n">5/10</td></tr>
+  <tr><td>4.7</td><td>5 · 10</td><td class="n">15/20</td></tr>
+  <tr><td>4.8</td><td>6</td><td class="n">6/10</td></tr>
+  <tr><td>01–10</td><td>01: 8 · 02: 10 · 03: 7 · 04: 4 · 05: 10, 8 · 06: 6 · 07: 10 · 08: 9 · 09: 10 · 10: 9</td><td class="n">91/110</td></tr>
+  <tr><td>11–20</td><td>11: 0 · 12: 9, 7, 6 · 13: 10 · 14: 10 · 15: 9 · 16: 0 · 17: 10 · 18: 0 · 19: 10, 6 · 20: 6, 0</td><td class="n">83/140</td></tr>
+  <tr><td>21–30</td><td>21: 10, 10 · 22: 9 · 23: 8 · 24: 10, 4, 9 · 25: 8, 5, 8 · 26: 10, 4 · 27: 10, 10, 10, 10 · 28: 10, 10, 4 · 29: 10, 10, 0 · 30: 10</td><td class="n">189/230</td></tr>
+  <tr><td>31–40</td><td>31: 4, 0, 0 · 32: 9, 0 · 33: 0 · 34: 8, 5, 10, 6, 2 · 35: 6, 7, 10, 7 · 36: 0 · 37: 0 · 38: 9 · 39: 8, 0 · 40: 7</td><td class="n">98/210</td></tr>
+</table>
+
+<h3>1차에서 반복된 감점</h3>
+<table class="rub">
+  <tr><th>유형</th><th>횟수</th><th>어디서</th></tr>
+  <tr><td><span class="tag t-cond">조건 누락</span></td><td class="n">10</td><td>UMVUE에서 완비충분통계량·레만–쉐페를 밝히지 않음(4.6·4.8·25·34), CRLB에서 비편향·정칙조건을 밝히지 않음(4.5·24·25·35)</td></tr>
+  <tr><td><span class="tag t-omit">요구 누락</span></td><td class="n">9</td><td>"비교하라"에서 대소 결론이 없음(12·19·26), 최종 추정량이나 수치를 쓰지 않음(4.7·35), 미작성 11개 소번호는 별도</td></tr>
+  <tr><td><span class="tag t-verify">검증 누락</span></td><td class="n">6</td><td>지지집합이 모수에 의존하는 MLE에서 가능도의 단조성 근거를 생략함(4.1·04·06·12)</td></tr>
+  <tr><td><span class="tag t-logic">논리 비약</span></td><td class="n">13</td><td>비교 결론이 거꾸로임(04·23·28), $E(X_{(n)})$ 등을 유도하지 않고 씀</td></tr>
+  <tr><td><span class="tag t-calc">계산 실수</span></td><td class="n">18</td><td>순서통계량 적분의 분모 부호($3n\pm1$), $\prod$ 를 $\sum$ 으로 씀, 연립식 이항</td></tr>
+  <tr><td><span class="tag t-concept">개념 오류</span></td><td class="n">5</td><td>지수족의 $c(\theta)$ 를 잘못 잡음(25·34), $\mathrm{EXP}(\lambda)$ 의 분산(20), 감마의 척도모수(4.2)</td></tr>
+</table>
+
+<!-- ═══════════════════ 확인문제 ═══════════════════ -->
+<h2>확인문제 <span class="en">Check Problems</span></h2>
+
+<!-- 4.1 -->
+<div class="q">
+<div class="qh"><span class="qn">4.1</span>$X_i\overset{\text{iid}}{\sim}U(0,\theta)$ 일 때 (1) $\theta$ 의 적률추정량 (2) $\theta$ 의 MLE (3) 적률추정량의 편향 (4) MLE 의 편향</div>
+<div class="rnd"><div class="rh">1차 <span class="score">36 / 40</span></div>
+  <div class="sub"><div class="sh">(1)<span class="pt ok">10</span></div>
+    <div class="mine">$E(X)=\frac{\theta}{2}=\bar X\ \Rightarrow\ \hat\theta_{MM}=2\bar X$</div></div>
+  <div class="sub"><div class="sh">(2)<span class="pt">8</span></div>
+    <div class="mine">$L(\theta)=\frac{1}{\theta^n}I(x_{(n)}\le\theta)$ 이므로 $\theta=x_{(n)}$ 에서 가능도가 최대가 된다. 따라서 $\hat\theta_{MLE}=x_{(n)}$</div>
+    <ul class="ded"><li><span class="tag t-verify">검증 누락</span> −2 &nbsp; 왜 $x_{(n)}$ 에서 최대인지 근거가 없음: $\theta\ge x_{(n)}$ 에서 $\theta^{-n}$ 이 감소하므로 허용범위의 왼쪽 끝 $x_{(n)}$ 에서 최대</li></ul></div>
+  <div class="sub"><div class="sh">(3)<span class="pt ok">10</span> · (4)<span class="pt">8</span></div>
+    <div class="mine">$\text{bias}=E(T)-g(\theta)$<br>
+      $\text{bias}_{MM}=E(2\bar X)-\theta=\theta-\theta=0$<br>
+      $\text{bias}_{MLE}=E(X_{(n)})-\theta=\frac{n}{n+1}\theta-\theta=-\frac{\theta}{n+1}$</div>
+    <ul class="ded"><li>(4) <span class="tag t-logic">논리 비약</span> −2 &nbsp; $E(X_{(n)})=\frac{n}{n+1}\theta$ 를 유도하지 않음. $f_{X_{(n)}}(x)=\frac{nx^{n-1}}{\theta^n}$ 에서 적분해 보여야 함</li></ul></div>
+</div></div>
+
+<!-- 4.2 -->
+<div class="q">
+<div class="qh"><span class="qn">4.2</span>$X_i\overset{\text{iid}}{\sim}\text{GAM}(k,\theta)$, $k$ 기지, $\theta\gt0$ 미지 — (1) $\theta$ 의 MLE (2) (1) 이 최댓값임을 확인</div>
+<div class="rnd"><div class="rh">1차 <span class="score">15 / 20</span></div>
+  <div class="sub"><div class="sh">(1)<span class="pt">5</span> · (2)<span class="pt ok">10</span></div>
+    <div class="mine">$X_i\sim GAM(a,b)$, $a$ is known, &nbsp; $f(x)=\frac{b^a}{\Gamma(a)}x^{a-1}e^{-bx}$, $x\gt0$<br>
+      $L(b)=\left(\frac{b^a}{\Gamma(a)}\right)^n(\Sigma x_i)^{a-1}e^{-b\Sigma x_i}$<br>
+      $l(b)=na\ln b-n\ln\Gamma(a)+(a-1)\ln\Sigma x_i-b\Sigma x_i=0$<br>
+      $\frac{\partial}{\partial b}l(b)=\frac{na}{b}-\Sigma x_i=0$ &nbsp; $na-b\Sigma x_i=0\Rightarrow\hat b_{MLE}=\frac{a}{\bar x}$<br>
+      $\frac{\partial^2}{\partial b^2}l(b)=\frac{-na}{b^2}\lt0$ 이므로 $\hat b$ 은 최대가능도</div>
+    <ul class="ded">
+      <li>(1) <span class="tag t-concept">개념 오류</span> −4 &nbsp; 이 과목의 $\text{GAM}(k,\theta)$ 는 척도모수형 $f=\frac{1}{\Gamma(k)\theta^k}x^{k-1}e^{-x/\theta}$ 이다. 비율모수 $b=1/\theta$ 로 풀어 다른 모수의 MLE를 구함. 정답은 $\hat\theta=\bar X/k$</li>
+      <li>(1) <span class="tag t-calc">계산 실수</span> −1 &nbsp; 가능도의 $(\Sigma x_i)^{a-1}$ 는 $\left(\prod x_i\right)^{a-1}$, 로그는 $(a-1)\sum\ln x_i$</li>
+      <li><span class="tag t-note">표기</span> 0 &nbsp; $l(b)$ 식 끝의 "$=0$" 은 쓰면 안 됨</li>
+    </ul></div>
+</div></div>
+
+<!-- 4.3 -->
+<div class="q">
+<div class="qh"><span class="qn">4.3</span>정규표본 $n=6$, $\sum(x_i-\bar x)^2=20$ — (1) $\sigma^2$ 의 MLE 추정값 (2) 불편추정값 (3) MLE $\hat\sigma^2$ 의 MSE (4) $S^2$ 의 MSE (5) MSE 가 작은 쪽</div>
+<div class="rnd"><div class="rh">1차 <span class="score">45 / 50</span></div>
+  <div class="sub"><div class="sh">(1)<span class="pt">8</span></div>
+    <div class="mine">$f(x)=\frac{1}{\sqrt{2\pi\sigma^2}}\exp\!\left(-\frac{(x-\mu)^2}{2\sigma^2}\right)$<br>
+      $L(\theta)=(2\pi\sigma^2)^{-n/2}\exp\!\left(-\frac{\Sigma(x_i-\mu)^2}{2\sigma^2}\right)$, &nbsp; $l(\theta)=-\frac n2\ln2\pi\sigma^2-\frac{\Sigma(x_i-\mu)^2}{2\sigma^2}$<br>
+      $\frac{\partial}{\partial\mu}l=\frac{2\Sigma(x_i-\mu)}{2\sigma^2}=0\Rightarrow\Sigma x_i-n\mu=0\Rightarrow\hat\mu_{MLE}=\bar x$, &nbsp; $\frac{\partial^2}{\partial\mu^2}l=\frac{-n}{\sigma^2}\lt0$ 이므로 최대가능도<br>
+      $\frac{\partial}{\partial\sigma^2}l=-\frac n2\frac{2\pi}{2\pi\sigma^2}+\frac{\Sigma(x_i-\mu)^2}{2\sigma^3}=0\Rightarrow-n\sigma^2+\Sigma(x_i-\mu)^2=0$ &nbsp; $\hat\mu=\bar x$ 대입후 정리하면 $\hat\sigma^2_{MLE}=\frac{\Sigma(x_i-\bar x)^2}{n}$<br>
+      $\frac{\partial^2}{\partial(\sigma^2)^2}l=\frac{n}{2\sigma^4}-\frac{S}{\sigma^6}=\frac{n}{2\sigma^4}-\frac{n\sigma^2}{\sigma^6}=-\frac{n}{2\sigma^4}\lt0$ 이므로 최대가능도<br>
+      $\hat\sigma^2_{MLE}=\frac{20}{6}=\frac{10}{3}$</div>
+    <ul class="ded">
+      <li><span class="tag t-calc">계산 실수</span> −1 &nbsp; $\sigma^2$ 로 미분한 둘째 항의 분모는 $2\sigma^3$ 이 아니라 $2\sigma^4$</li>
+      <li><span class="tag t-verify">검증 누락</span> −1 &nbsp; 모수가 둘이므로 헤시안으로 확인해야 함. 정지점에서 $\partial^2 l/\partial\mu\partial\sigma^2=-\Sigma(x_i-\mu)/\sigma^4=0$ 이라 대각행렬이 된다는 한 줄이 필요</li>
+    </ul></div>
+  <div class="sub"><div class="sh">(2)<span class="pt">9</span></div>
+    <div class="mine">$E\!\left(\frac{\Sigma(x_i-\bar x)^2}{n}\right)=E\!\left(\frac{(n-1)S^2}{n}\right)=\frac{n-1}{n}\sigma^2$ 이므로 &nbsp; $\hat\sigma_{U.E}=\frac{\Sigma(x_i-\bar x)^2}{n-1}=\frac{20}{5}=4$</div>
+    <ul class="ded"><li><span class="tag t-note">표기</span> −1 &nbsp; 구한 것은 $\sigma^2$ 의 추정값이므로 $\hat\sigma^2_{UE}$</li></ul></div>
+  <div class="sub"><div class="sh">(4) $S^2$<span class="pt">9</span> · (3) MLE<span class="pt ok">10</span></div>
+    <div class="mine">$MSE=Var(T(X))+\text{bias}^2$<br>
+      $MSE(S^2)=Var(S^2)=Var\!\left(\frac{\Sigma(x_i-\bar x)^2}{n-1}\right)=\frac{\sigma^4}{(n-1)^2}\cdot2(n-1)=\frac{2\sigma^4}{(n-1)}=\frac{2\sigma^4}{5}$<br>
+      $MSE(\hat\sigma^2_{MLE})=Var\!\left(\frac{\Sigma(x_i-\bar x)^2}{n}\right)+\left[E\!\left(\frac{\Sigma(x_i-\bar x)^2}{n}\right)-\sigma^2\right]^2=\frac{\sigma^4}{n^2}Var\!\left(\frac{(n-1)S^2}{\sigma^2}\right)+\frac{\sigma^4}{n^2}=\frac{2(n-1)\sigma^4}{n^2}+\frac{\sigma^4}{n^2}=\frac{2(n-1)\sigma^4+\sigma^4}{36}=\frac{11}{36}\sigma^4$</div>
+    <ul class="ded"><li>(4) <span class="tag t-logic">논리 비약</span> −1 &nbsp; $Var=2(n-1)$ 의 근거 $\frac{(n-1)S^2}{\sigma^2}\sim\chi^2(n-1)$ 를 쓰지 않음 (같은 근거를 쓴 (3)에서는 다시 감점하지 않음)</li></ul></div>
+  <div class="sub"><div class="sh">(5)<span class="pt">9</span></div>
+    <div class="mine">$MLE(\hat\sigma^2_{UE})\gt MSE(\hat\sigma^2_{MLE})$</div>
+    <ul class="ded"><li><span class="tag t-final">결론 미정리</span> −1 &nbsp; "MLE $\hat\sigma^2$ 의 MSE가 더 작다"로 답해야 함. 좌변의 "MLE(" 는 "MSE(" 의 오기</li></ul></div>
+</div></div>
+
+<!-- 4.4 -->
+<div class="q">
+<div class="qh"><span class="qn">4.4</span>Bernoulli 표본에서 (1) $\bar X^2$ 의 편향 (2) 보정한 $p^2$ 의 불편추정량</div>
+<div class="rnd"><div class="rh">1차 <span class="score">18 / 20</span> &nbsp;<small>(본인 별표)</small></div>
+  <div class="sub"><div class="sh">(1)<span class="pt ok">10</span></div>
+    <div class="mine">$\text{bias}(\bar X^2)=E(\bar X^2)-p^2=Var(\bar X)+E(\bar X)^2-p^2=\frac{p(1-p)}{n}$</div></div>
+  <div class="sub"><div class="sh">(2)<span class="pt">8</span></div>
+    <div class="mine">$E(\bar X^2)=Var(\bar X)+E(\bar X)^2=\frac{p(1-p)}{n}+p^2=\frac{p-p^2+np^2}{n}=\frac{(n-1)p^2+p}{n}=\frac{(n-1)p^2+\bar x}{n}$<br>
+      $\hat{p^2}_{UE}=\frac{n\bar x^2-\bar x}{n-1}=\frac{\bar x(n\bar x-1)}{n-1}$, &nbsp; $n\ge2$</div>
+    <ul class="ded"><li><span class="tag t-logic">논리 비약</span> −2 &nbsp; 기댓값 식 안의 모수 $p$ 를 통계량 $\bar x$ 로 바꿔 넣음. $E(\bar X^2)-\frac1nE(\bar X)=\frac{n-1}{n}p^2$ 이므로 $E\!\left[\frac{n\bar X^2-\bar X}{n-1}\right]=p^2$ 으로 보여야 함</li></ul></div>
+</div></div>
+
+<!-- 4.5 -->
+<div class="q">
+<div class="qh"><span class="qn">4.5</span>$X_i\overset{\text{iid}}{\sim}\text{Poisson}(\lambda)$ — (1) $I_1(\lambda)$ (2) $\lambda$ 의 불편추정량의 CRLB (3) $\bar X$ 가 하한을 달성하는지</div>
+<div class="rnd"><div class="rh">1차 <span class="score">26 / 30</span></div>
+  <div class="sub"><div class="sh">(1)<span class="pt ok">10</span></div>
+    <div class="mine">$I_1(\theta)=E\!\left[\left(\frac{\partial}{\partial\theta}\log f(x_i)\right)^2\right]=-E\!\left(\frac{\partial^2}{\partial\theta^2}\log f(x_i)\right)$, (cf) $I_n(\theta)=nI_1(\theta)$<br>
+      $f(x)=\frac{e^{-\lambda}\lambda^x}{x!}$, &nbsp; $\log f(x)=-\lambda+x\log\lambda-\log x!$, &nbsp; $\frac{\partial}{\partial\lambda}\log f=-1+\frac x\lambda$, &nbsp; $\frac{\partial^2}{\partial\lambda^2}\log f=-\frac{x}{\lambda^2}$<br>
+      $I(\theta)=-E\!\left(-\frac{x}{\lambda^2}\right)=\frac{1}{\lambda^2}E(x)=\frac1\lambda$</div>
+    <ul class="ded"><li><span class="tag t-note">표기</span> 0 &nbsp; 모수가 $\lambda$ 이므로 $I_1(\lambda)$</li></ul></div>
+  <div class="sub"><div class="sh">(2)<span class="pt">8</span> · (3)<span class="pt">8</span></div>
+    <div class="mine">$Var(T(X))\ge\frac{1}{nI_1(\theta)}=\frac\lambda n$ 이며<br>
+      $Var(\bar X)=\frac\lambda n$ 이므로 $\bar X$ 가 CRLB 달성</div>
+    <ul class="ded">
+      <li>(2) <span class="tag t-cond">조건 누락</span> −2 &nbsp; "$T$ 가 $\lambda$ 의 비편향추정량"이라는 조건과 정칙조건(지지집합 $\{0,1,\dots\}$ 이 $\lambda$ 와 무관)을 쓰지 않음</li>
+      <li>(3) <span class="tag t-cond">조건 누락</span> −2 &nbsp; 하한과 비교하려면 먼저 $E(\bar X)=\lambda$ (비편향)임을 보여야 함</li>
+    </ul></div>
+</div></div>
+
+<!-- 4.6 -->
+<div class="q">
+<div class="qh"><span class="qn">4.6</span>$X_i\overset{\text{iid}}{\sim}\text{Bernoulli}(p)$, $n\ge2$ 일 때 $p(1-p)$ 의 UMVUE</div>
+<div class="rnd"><div class="rh">1차 <span class="score">5 / 10</span> &nbsp;<small>(본인 별표)</small></div>
+  <div class="sub">
+    <div class="mine">① 충분성 확인 &nbsp; $L(\theta)=p^{\Sigma x_i}(1-p)^{n-\Sigma x_i}=\underbrace{\left(\frac{p}{1-p}\right)^{\Sigma x_i}}_{g(S;\theta)}\underbrace{(1-p)^n}_{h(x)}$<br>
+      인수분해 정리에 의해 $\Sigma x_i$ 는 $p$ 의 충분통계량, &nbsp; $T=\Sigma x_i\sim B(n,p)$<br>
+      ② 완비성 확인 &nbsp; $E(g(t))=\Sigma g(t)p^t(1-p)^{n-t}=0$ 이 되려면 $g(t)=0$. 따라서 $T=\Sigma x_i$ 는 완비성을 가진다.<br>
+      ③ $p(1-p)$ 의 완비충분통계량 구하기 &nbsp; $E(T)=np$, $Var(T)=np(1-p)$<br>
+      $E(T(T-1))=E(T^2)-E(T)=Var(T)+E(T)^2-E(T)=np(1-p)+n^2p^2-np=n(n-1)p^2$<br>
+      $\hat{p^2}_{MVUE}=\frac{T(T-1)}{n(n-1)}$, &nbsp; $\hat p_{MVUE}=\frac Tn$, &nbsp; $p(1-p)=p-p^2=\frac Tn-\frac{T(T-1)}{n(n-1)}$<br>
+      <span class="memo">* 추정량이 CSS의 함수이면 MVUE &nbsp; * 서로다른 MVUE의 선형결합도 MVUE</span></div>
+    <ul class="ded">
+      <li><span class="tag t-concept">개념 오류</span> −2 &nbsp; $(1-p)^n$ 은 $p$ 를 포함하므로 $h(x)$ 가 될 수 없음. $g(t;p)=\left(\frac p{1-p}\right)^t(1-p)^n$, $h(x)=1$</li>
+      <li><span class="tag t-logic">논리 비약</span> −3 &nbsp; 완비성의 근거가 없음. $\sum_t g(t)\binom nt\left(\frac p{1-p}\right)^t=0$ 이 모든 $p\in(0,1)$ 에서 성립하면 $r=\frac p{1-p}\in(0,\infty)$ 의 다항식이 항등적으로 0이므로 모든 계수가 0, 즉 $g(t)=0$ ($\binom nt$ 도 빠짐)</li>
+      <li><span class="tag t-note">표기</span> 0 &nbsp; 마지막에 "$\frac Tn-\frac{T(T-1)}{n(n-1)}=\frac{T(n-T)}{n(n-1)}$ 은 $T$ 의 함수이고 비편향이므로 레만–쉐페에 의해 UMVUE"라고 결론을 써야 함</li>
+    </ul></div>
+</div></div>
+
+<!-- 4.7 -->
+<div class="q">
+<div class="qh"><span class="qn">4.7</span>Poisson 표본 $n=5$, 합계 $10$ — (1) $e^{-\lambda}$ 의 UMVUE (2) $e^{-\lambda}$ 의 MLE</div>
+<div class="rnd"><div class="rh">1차 <span class="score">15 / 20</span></div>
+  <div class="sub"><div class="sh">CSS · (2) MLE<span class="pt ok">10</span></div>
+    <div class="mine">① CSS 찾기 &nbsp; $f(x)=\frac{e^{-\lambda}\lambda^x}{x!}=e^{-\lambda}\cdot\frac1{x!}\exp(x\ln\lambda)$<br>
+      $a(\lambda)=e^{-\lambda}$, $b(x)=\frac1{x!}$, $c(\lambda)=\ln\lambda$, $t(x)=x$ 이고 $c(\lambda)=\ln\lambda\in(-\infty,\infty)$ 이므로 $\Sigma x_i$ 는 $\lambda$ 의 CSS<br>
+      ② $e^{-\lambda}$ 의 MLE 찾기 &nbsp; $L(\theta)=\frac{e^{-n\lambda}\lambda^{\Sigma x_i}}{\prod x_i!}$, &nbsp; $l(\theta)=-n\lambda+\Sigma x_i\log\lambda-\log\prod x_i!$<br>
+      $l'(\theta)=-n+\frac{\Sigma x_i}{\lambda}=0$, $\lambda=\bar x$; &nbsp; $l''(\theta)=-\frac{\Sigma x_i}{\lambda^2}\lt0$ 이므로 $\hat\lambda_{MLE}=\bar x$<br>
+      $e^{-\hat\lambda}=e^{-\bar x}=e^{-2}$ by 불변성</div></div>
+  <div class="sub"><div class="sh">(1) UMVUE<span class="pt">5</span> &nbsp;<small>(본인 별표)</small></div>
+    <div class="mine">③ $e^{-\lambda}$ 의 MVUE 찾기 &nbsp; 레만–쉐페정리: $T$ 는 UE, $S$ 는 CSS 이때 $E(T|S)$ 는 MVUE<br>
+      $E(U)=P(X_1=0)=e^{-\lambda}$, $U=I(X_1=0)$. 따라서 $U$ 는 $e^{-\lambda}$ 의 불편추정량<br>
+      $E(U|T=t)=P(X_1=0|T=t)=\frac{P(X_1=0)P(\sum_2^5x_i=t)}{P(T=t)}$, &nbsp; $\Sigma x_i\sim POI(n\lambda)$<br>
+      $=\frac{e^{-\lambda}\,e^{-(n-1)\lambda}((n-1)\lambda)^t/t!}{e^{-n\lambda}(n\lambda)^t/t!}=\left(\frac{n-1}{n}\right)^t$<br>
+      $\widehat{e^{-\lambda}}_{MVUE}=\left(1-\frac1n\right)^t$<br>
+      검산: $\lambda=\frac Tn$, $T=\lambda n$ 이므로 $E\left(1-\frac1n\right)^t=e^{-\lambda}$</div>
+    <ul class="ded">
+      <li><span class="tag t-omit">요구 누락</span> −2 &nbsp; 문제는 수치 계산: $\left(\frac45\right)^{10}\approx0.1074$</li>
+      <li><span class="tag t-cond">조건 누락</span> −2 &nbsp; 분자를 곱으로 쪼갤 때 $X_1$ 과 $\sum_{i=2}^nX_i$ 가 독립이라는 근거, $\sum_{i=2}^nX_i\sim POI((n-1)\lambda)$ 를 쓰지 않음</li>
+      <li><span class="tag t-logic">논리 비약</span> −1 &nbsp; 검산의 "$\lambda=T/n$" 은 성립하지 않음. 검산하려면 $E[(1-\frac1n)^T]=\exp\{n\lambda(1-\frac1n-1)\}=e^{-\lambda}$ (포아송 pgf)</li>
+    </ul></div>
+</div></div>
+
+<!-- 4.8 -->
+<div class="q">
+<div class="qh"><span class="qn">4.8</span>$X_i\overset{\text{iid}}{\sim}U(0,\theta)$ 일 때 $\theta^2$ 의 UMVUE</div>
+<div class="rnd"><div class="rh">1차 <span class="score">6 / 10</span></div>
+  <div class="sub">
+    <div class="mine">$f_{X_{(n)}}(x)=\frac{nx^{n-1}}{\theta^n}I(x_{(1)}\lt x\lt\theta)$<br>
+      $E(X_{(n)}^2)=\int_0^1\frac{nx^{n+1}}{\theta^n}dx=\frac{n}{(n+2)\theta^n}[x^{n+2}]_0^\theta=\frac{n\theta^{n+2}}{(n+2)\theta^n}=\frac{n}{n+2}\theta^2$<br>
+      $\hat{\theta^2}=\frac{n+2}{n}X_{(n)}^2$</div>
+    <ul class="ded">
+      <li><span class="tag t-cond">조건 누락</span> −3 &nbsp; UMVUE 근거가 없음: $X_{(n)}$ 이 완비충분통계량이고, $\frac{n+2}{n}X_{(n)}^2$ 이 그 함수이면서 비편향이므로 레만–쉐페에 의해 UMVUE</li>
+      <li><span class="tag t-note">표기</span> −1 &nbsp; 지시함수는 $I(0\lt x\lt\theta)$, 적분 상한은 $\theta$</li>
+    </ul></div>
+</div></div>
+
+<!-- ═══════════════════ 연습문제 ═══════════════════ -->
+<h2>연습문제 <span class="en">Textbook Exercises</span></h2>
+
+<!-- 01 -->
+<div class="q">
+<div class="qh"><span class="qn">01</span>$U(\mu-\sqrt3\sigma,\ \mu+\sqrt3\sigma)$ 에서 적률로 $\mu,\sigma$ 추정</div>
+<div class="rnd"><div class="rh">1차 <span class="score">8 / 10</span></div>
+  <div class="sub">
+    <div class="mine">$E(X)=\mu=\bar x$, $\hat\mu=\bar x$<br>
+      $E(X^2)=Var(X)+E(X)^2=\sigma^2+\bar x^2=\frac{\Sigma x_i^2}{n}$<br>
+      $\hat\sigma^2=\frac{\Sigma(x_i-\bar x)^2}{n}$, &nbsp; $\hat\sigma=\sqrt{\frac{\Sigma(x_i-\bar x)^2}{n}}$</div>
+    <ul class="ded">
+      <li><span class="tag t-logic">논리 비약</span> −1 &nbsp; 모적률 계산을 생략함: $E(X)=\mu$, $Var(X)=\frac{(2\sqrt3\sigma)^2}{12}=\sigma^2$</li>
+      <li><span class="tag t-note">표기</span> −1 &nbsp; 모적률 식에는 $\sigma^2+\mu^2=\frac1n\sum X_i^2$ 로 쓰고 나서 연립해야 함 ($\mu$ 자리에 $\bar x$ 를 먼저 넣음)</li>
+    </ul></div>
+</div></div>
+
+<!-- 02 -->
+<div class="q">
+<div class="qh"><span class="qn">02</span>$f(x;\theta)=(\theta+1)x^\theta$ 에서 적률추정량이 $(2\bar X-1)/(1-\bar X)$ 임을 보여라</div>
+<div class="rnd"><div class="rh">1차 <span class="score">10 / 10</span></div>
+  <div class="sub">
+    <div class="mine">$E(X)=\int_0^1(1+\theta)x^{\theta+1}dx=\frac{\theta+1}{\theta+2}[x^{\theta+2}]_0^1=\frac{\theta+1}{\theta+2}=\bar x$<br>
+      $(1-\bar x)\theta=2\bar x-1\Rightarrow\hat\theta=\frac{2\bar x-1}{1-\bar x}$</div></div>
+</div></div>
+
+<!-- 03 -->
+<div class="q">
+<div class="qh"><span class="qn">03</span>포아송 $\lambda$ 의 적률추정량을 1차·2차 적률로 구하고 유일하지 않음을 보여라</div>
+<div class="rnd"><div class="rh">1차 <span class="score">7 / 10</span> &nbsp;<small>(본인 별표)</small></div>
+  <div class="sub">
+    <div class="mine">$E(X)=\lambda=\bar x\Rightarrow\hat\lambda=\bar x$<br>
+      $E(X^2)=Var(X)+E(X)^2=\lambda+\lambda^2=\frac{\Sigma x_i^2}{n}$<br>
+      $\Rightarrow\hat\lambda=\frac{\Sigma x_i^2}{n}-\bar x^2=\frac{\Sigma(x_i-\bar x)^2}{n}$ &nbsp; <span class="memo">=~만</span></div>
+    <ul class="ded">
+      <li><span class="tag t-omit">요구 누락</span> −2 &nbsp; "두 추정량 $\bar X$ 와 $\frac1n\sum(X_i-\bar X)^2$ 은 일반적으로 다르므로 적률추정량은 유일하지 않다"는 결론이 없음</li>
+      <li><span class="tag t-logic">논리 비약</span> −1 &nbsp; $\lambda+\lambda^2=m_2'$ 에서 $\lambda^2$ 자리에 $\bar x^2$ 을 넣음. 2차 중심적률 $Var(X)=\lambda=\frac1n\sum(X_i-\bar X)^2$ 로 놓는다고 써야 함</li>
+    </ul></div>
+</div></div>
+
+<!-- 04 -->
+<div class="q">
+<div class="qh"><span class="qn">04</span>$U(0,\theta)$ 에서 적률추정량을 구하고 MLE와 비교하라</div>
+<div class="rnd"><div class="rh">1차 <span class="score">4 / 10</span> &nbsp;<small>(본인 별표: ③)</small></div>
+  <div class="sub">
+    <div class="mine">① 적률추정량 &nbsp; $E(X)=\frac\theta2=\bar x\Rightarrow\hat\theta=2\bar x$<br>
+      ② MLE &nbsp; $L(\theta)=\frac1{\theta^n}I(x_{(n)}\le\theta)$. 가능도는 $\theta=x_{(n)}$ 에서 최대가 되므로 $\hat\theta_{MLE}=x_{(n)}$<br>
+      ③ 두 추정량의 비교 &nbsp; <span class="memo">Hint: U(0,1), U(0,θ)의 평균과 분산</span><br>
+      $MSE=Var(T(X))+\text{bias}^2$<br>
+      $\text{bias}(\hat\theta_{MM})=E(2\bar x)-\theta=2\cdot\frac\theta2-\theta=0$, &nbsp; $MSE(\hat\theta_{MM})=Var(2\bar x)=4\cdot\frac{\theta^2}{12n}=\frac{\theta^2}{3n}$<br>
+      $\text{bias}(\hat\theta_{MLE})=E(x_{(n)})-\theta=\frac n{n+1}\theta-\theta=\frac{-\theta}{n+1}$<br>
+      $MSE(\hat\theta_{MLE})=Var(x_{(n)})+\frac{\theta^2}{n+1}=\frac{n\theta^2}{(n+1)^2(n+2)}+\frac{\theta^2}{(n+1)^2}=\frac{\theta^2+(n+1)(n+2)\theta^2}{(n+1)^2(n+2)}=\frac{n\theta^2+(n+2)\theta^2}{(n+1)^2(n+2)}=\frac{2(n+1)\theta^2}{(n+1)^2(n+2)}=\frac{2\theta^2}{(n+1)(n+2)}$<br>
+      $MSE(\hat\theta_{MM})-MSE(\hat\theta_{MLE})=\frac{\theta^2}{3n}-\frac{2\theta^2}{(n+1)(n+2)}=\frac{(n+1)(n+2)\theta^2-2\theta^2}{3n(n+1)(n+2)}=\frac{(n^2+3n+1)\theta^2}{3n(n+1)(n+2)}\ge0$ 이므로 $\hat\theta_{MM}$ 의 MSE가 더 작다.</div>
+    <ul class="ded">
+      <li><span class="tag t-logic">논리 비약</span> −2 &nbsp; 차이가 $\ge0$ 이면 $MSE_{MM}\ge MSE_{MLE}$ 이므로 <b>MLE</b>의 MSE가 더 작다. 결론이 거꾸로임</li>
+      <li><span class="tag t-calc">계산 실수</span> −2 &nbsp; 통분 분자는 $(n+1)(n+2)-6n=n^2-3n+2=(n-1)(n-2)$. 즉 차이 $=\frac{(n-1)(n-2)\theta^2}{3n(n+1)(n+2)}\ge0$ ($n=1,2$ 에서 같음)</li>
+      <li><span class="tag t-verify">검증 누락</span> −2 &nbsp; ② MLE에서 $\theta^{-n}$ 이 감소함수라는 근거 없음 (4.1과 같은 감점)</li>
+    </ul></div>
+</div></div>
+
+<!-- 05 -->
+<div class="q">
+<div class="qh"><span class="qn">05</span>포아송에서 $g(\lambda)=1/\lambda$ 를 (1) 적률추정법 (2) 최대가능도방법으로 추정</div>
+<div class="rnd"><div class="rh">1차 <span class="score">18 / 20</span></div>
+  <div class="sub"><div class="sh">(1)<span class="pt ok">10</span></div>
+    <div class="mine">$E(\bar X)=\lambda=\bar x$, &nbsp; $\frac1\lambda=\frac1{\bar x}\Rightarrow\widehat{\tfrac1\lambda}_{MM}=\frac1{\bar x}$</div></div>
+  <div class="sub"><div class="sh">(2)<span class="pt">8</span></div>
+    <div class="mine">$L(\lambda)=\frac{e^{-n\lambda}\lambda^{\Sigma x_i}}{\prod x_i!}$, &nbsp; $l(\lambda)=-n\lambda+\Sigma x_i\log\lambda-\log\prod x_i!$<br>
+      $l'(\lambda)=-n+\frac{\Sigma x_i}{\lambda}=0$ &nbsp; $\hat\lambda_{MLE}=\bar x$<br>
+      $g(\hat\lambda)=\frac1{\bar x}$ by invariance property</div>
+    <ul class="ded"><li><span class="tag t-verify">검증 누락</span> −2 &nbsp; $l''(\lambda)=-\Sigma x_i/\lambda^2\lt0$ 으로 최대 확인 없음</li></ul></div>
+</div></div>
+
+<!-- 06 -->
+<div class="q">
+<div class="qh"><span class="qn">06</span>$f=(1/\theta_2)\exp(-(x-\theta_1)/\theta_2)$, $x\gt\theta_1$ 에서 $\theta_1,\theta_2$ 의 MLE</div>
+<div class="rnd"><div class="rh">1차 <span class="score">6 / 10</span> &nbsp;<small>(본인 별표)</small></div>
+  <div class="sub">
+    <div class="mine">1) $\theta_1$ 구하기 &nbsp; $L(\theta)=\theta_2^{-n}\exp(-\Sigma(x_i-\theta_1)/\theta_2)\,I(\theta_1\gt x_{(1)})$. &nbsp; $\theta_1=x_{(1)}$ 일때 가능도가 최대<br>
+      2) $\theta_2$ 구하기 &nbsp; $l(\theta_2)=-n\log\theta_2-\Sigma(x_i-x_{(1)})/\theta_2$<br>
+      $l'(\theta_2)=-\frac n{\theta_2}+\frac{\Sigma(x_i-x_{(1)})}{\theta_2^2}=0\Rightarrow-n\theta_2+\Sigma(x_i-x_{(1)})=0$, &nbsp; $\hat\theta_2=\bar x-x_{(1)}$<br>
+      3) $\theta_2$ 가 최대값임을 보이기 &nbsp; $l''(\theta_2)=\frac n{\theta_2^2}-\frac{2\Sigma(x_i-\bar x)}{\theta_2^3}=\frac n{(\bar x-x_{(1)})^2}-\frac{2\Sigma(x_i-\bar x)}{(\bar x-x_{(1)})^3}$ 에서<br>
+      $\Sigma(x_i-x_{(1)})=n(\bar x-x_{(1)})$ 이므로 대입하면 $\frac n{(\bar x-x_{(1)})^2}-\frac{2n(\bar x-x_{(1)})}{(\bar x-x_{(1)})^2}=-\frac n{(\bar x-x_{(1)})^2}\lt0$</div>
+    <ul class="ded">
+      <li><span class="tag t-verify">검증 누락</span> −2 &nbsp; $L$ 이 $\theta_1$ 에 대해 $e^{n\theta_1/\theta_2}$ 로 증가하므로 허용범위 $\theta_1\le x_{(1)}$ 의 끝에서 최대라는 근거가 없음</li>
+      <li><span class="tag t-note">표기</span> −1 &nbsp; 지시함수 방향이 반대: $I(\theta_1\le x_{(1)})$</li>
+      <li><span class="tag t-calc">계산 실수</span> −1 &nbsp; $l''$ 둘째 항은 $\frac{2\Sigma(x_i-x_{(1)})}{\theta_2^3}$, 대입 후 분모는 $(\bar x-x_{(1)})^3$</li>
+    </ul></div>
+</div></div>
+
+<!-- 07 -->
+<div class="q">
+<div class="qh"><span class="qn">07</span>$P(X=1)=\theta^2$, $P(X=2)=2\theta(1-\theta)$, $P(X=3)=(1-\theta)^2$, 관찰값 $2,2,3$ 일 때 $\theta$ 의 MLE</div>
+<div class="rnd"><div class="rh">1차 <span class="score">10 / 10</span></div>
+  <div class="sub">
+    <div class="mine">$L(\theta)=\prod f(x_i)$ 이고 관찰값에 따르면 $L(\theta)=2\theta(1-\theta)\cdot2\theta(1-\theta)(1-\theta)^2=4\theta^2(1-\theta)^4$<br>
+      $l(\theta)=\log4+2\log\theta+4\log(1-\theta)$, &nbsp; $l'(\theta)=\frac2\theta-\frac4{1-\theta}=0\Rightarrow2(1-\theta)-4\theta=0$, &nbsp; $\hat\theta=\frac13$<br>
+      이차미분하여 최대값임을 확인하기 &nbsp; $l''(\theta)=-\frac2{\theta^2}-\frac4{(1-\theta)^2}\lt0$</div></div>
+</div></div>
+
+<!-- 08 -->
+<div class="q">
+<div class="qh"><span class="qn">08</span>다항분포에서 $(p_1,\dots,p_k)$ 의 MLE가 $(X_1/n,\dots,X_k/n)$ 임을 보여라</div>
+<div class="rnd"><div class="rh">1차 <span class="score">9 / 10</span> &nbsp;<small>(본인 별표)</small></div>
+  <div class="sub">
+    <div class="mine">$l=\log\left(\frac{n!}{x_1!\cdots x_n!}\right)+x_1\log p_1+\cdots$, &nbsp; $g(p)=\Sigma p_i-1=0$<br>
+      ① 그라디언트 구하기 &nbsp; $\nabla L=\left(\frac{x_1}{p_1},\frac{x_2}{p_2},\dots\right)$, $\nabla g=(1,1,\dots)$<br>
+      ② 평행조건 (같은 방향) &nbsp; $\nabla L=\eta\nabla g\Rightarrow\left(\frac{x_1}{p_1},\dots\right)=\eta(1,1,\dots)\Rightarrow\frac{x_i}{p_i}=\eta$ for all $i\Rightarrow p_i=\frac{x_i}\eta$<br>
+      $\Rightarrow\Sigma p_i=\frac{\Sigma x_i}{\eta}=1$, $\eta=n\Rightarrow\hat p_i=\frac{x_i}{n}$<br>
+      ③ 최대확인 &nbsp; $\nabla^2L=\text{diag}\left(-\frac{x_1}{p_1^2},-\frac{x_2}{p_2^2},\dots\right)\lt0$</div>
+    <ul class="ded"><li><span class="tag t-note">표기</span> −1 &nbsp; 미분하는 것은 로그가능도 $l$ 이므로 $\nabla l$, $\nabla^2 l$. 분모는 $x_1!\cdots x_k!$</li></ul></div>
+</div></div>
+
+<!-- 09 -->
+<div class="q">
+<div class="qh"><span class="qn">09</span>독립인 $X\sim B(n,p)$, $Y\sim B(m,p)$ 에서 $p$ 의 MLE</div>
+<div class="rnd"><div class="rh">1차 <span class="score">10 / 10</span></div>
+  <div class="sub">
+    <div class="mine">$L=f_{X,Y}(x,y)=\binom nx\binom my p^{x+y}(1-p)^{n+m-x-y}$<br>
+      $l(p)=(x+y)\log p+(n+m-x-y)\log(1-p)$, &nbsp; $l'(p)=\frac{x+y}{p}-\frac{n+m-x-y}{1-p}=0$<br>
+      정리하면 $\hat p_{MLE}=\frac{x+y}{n+m}$<br>
+      $l''(p)=\frac{-(x+y)}{p^2}-\frac{n+m-x-y}{(1-p)^2}\lt0$ 이므로 가능도 함수는 $\hat p$ 에서 최댓값을 가진다.</div></div>
+</div></div>
+
+<!-- 10 -->
+<div class="q">
+<div class="qh"><span class="qn">10</span>$U(\theta-\frac12,\theta+\frac12)$ 의 가능도함수를 구하고 MLE가 유일하지 않음을 보여라</div>
+<div class="rnd"><div class="rh">1차 <span class="score">9 / 10</span></div>
+  <div class="sub">
+    <div class="mine">$f(x)=1\cdot I(\theta-\frac12\lt x\lt\theta+\frac12)$<br>
+      $L(\theta)=\prod I(\theta-\frac12\lt x\lt\theta+\frac12)=\prod I(\theta\lt x_{(1)}+\frac12)\,I(\theta\gt x_{(n)}-\frac12)=\begin{cases}1,& x_{(n)}-\frac12\le\theta\le x_{(1)}+\frac12\\0,&\text{o.w}\end{cases}$ 이므로<br>
+      $x_{(n)}-\frac12\le\theta\le x_{(1)}+\frac12$ 에서 최대가능도를 갖는다. 따라서 MLE가 유일하지 않다.</div>
+    <ul class="ded"><li><span class="tag t-logic">논리 비약</span> −1 &nbsp; 이 구간이 한 점이 아님을 밝혀야 함: $x_{(n)}-x_{(1)}\lt1$ (확률 1)이므로 길이 $1-(x_{(n)}-x_{(1)})\gt0$</li></ul></div>
+</div></div>
+
+<!-- 11 -->
+<div class="q">
+<div class="qh"><span class="qn">11</span>$E(X-a)^2$ 는 $a=E(X)$ 일 때 최소화됨을 보여라</div>
+<div class="rnd"><div class="rh">1차 <span class="score">0 / 10</span></div>
+  <div class="sub"><div class="mine blank">(미작성)</div></div>
+</div></div>
+
+<!-- 12 -->
+<div class="q">
+<div class="qh"><span class="qn">12</span>$f(x;\theta)=3\theta^3/x^4$, $0\lt\theta\lt x$ — (1) 적률추정량 (2) MLE (3) MSE 비교</div>
+<div class="rnd"><div class="rh">1차 <span class="score">22 / 30</span></div>
+  <div class="sub"><div class="sh">(1)<span class="pt">9</span></div>
+    <div class="mine">$E(X)=\int_\theta^\infty\frac{3\theta^3}{x^3}=\frac{3\theta^3}{2}\left[\frac1{x^2}\right]_\theta^\infty=\frac32\theta=\bar x$, &nbsp; $\hat\theta_{MM}=\frac23\bar x$</div>
+    <ul class="ded"><li><span class="tag t-calc">계산 실수</span> −1 &nbsp; $\int x^{-3}dx=-\frac1{2x^2}$ 이므로 괄호 안은 $\left[-\frac1{x^2}\right]$ ($dx$ 도 빠짐)</li></ul></div>
+  <div class="sub"><div class="sh">(2)<span class="pt">7</span></div>
+    <div class="mine">$f(x)=\frac{3\theta^3}{x^4}I(0\lt\theta\lt x_{(1)})$, &nbsp; $L(\theta)=\frac{3\theta^{3n}}{\Sigma x_i^4}I(0\lt\theta\lt x_{(1)})$, &nbsp; $\hat\theta_{MLE}=x_{(1)}$</div>
+    <ul class="ded">
+      <li><span class="tag t-verify">검증 누락</span> −2 &nbsp; $\theta^{3n}$ 이 증가함수이므로 허용범위 $\theta\le x_{(1)}$ 의 끝에서 최대라는 근거가 없음</li>
+      <li><span class="tag t-calc">계산 실수</span> −1 &nbsp; $L=\frac{3^n\theta^{3n}}{\prod x_i^4}$ ($3^n$, $\prod$)</li>
+    </ul></div>
+  <div class="sub"><div class="sh">(3)<span class="pt">6</span> &nbsp;<small>(본인 별표)</small></div>
+    <div class="mine">$MSE=Var(T(X))+\text{bias}^2$, &nbsp; $\text{bias}=E(T(X))-g(\theta)$<br>
+      ① MSE(MM) 구하기 &nbsp; $E(X)=\frac32\theta$, &nbsp; $E(X^2)=\int_\theta^\infty\frac{3\theta^3}{x^2}dx=-3\theta^3\left[\frac1x\right]_\theta^\infty=3\theta^2$<br>
+      $Var(\bar X)=3\theta^2-\frac94\theta^2=\frac{12-9}{4}\theta^2=\frac{3}{4n}\theta^2$, &nbsp; $Var(T(X))=Var(\frac23\bar X)=\frac49\cdot\frac3{4n}\theta^2=\frac1{3n}\theta^2$<br>
+      $\text{bias}=E(\frac23\bar X)-\theta=0$, &nbsp; $MSE(MM)=\frac{\theta^2}{3n}$<br>
+      ② MSE($\hat\theta_{MLE}$) 구하기 &nbsp; $f_{X_{(1)}}(x)=n[1-F(x)]^{n-1}f(x)$<br>
+      $P(X\le x)=\int_\theta^x\frac{3\theta^3}{x^4}dx=-\theta^3\left[\frac1{x^3}\right]_\theta^x=-3\theta^3\left(\frac1{x^3}-\frac1{\theta^3}\right)=1-\left(\frac\theta x\right)^3$<br>
+      $f_{X_{(1)}}(x)=n\left(\frac\theta x\right)^{3(n-1)}\cdot\frac{3\theta^3}{x^4}=\frac{3n\theta^{3n}}{x^{3n+1}}$<br>
+      $E(X_{(1)})=\int_\theta^\infty\frac{3n\theta^{3n}}{x^{3n}}dx=3n\theta^{3n}\left[\frac{x^{-3n+1}}{-3n+1}\right]_\theta^\infty=3n\theta^{3n}\cdot\frac{\theta^{-3n+1}}{3n+1}=\frac{3n\theta}{3n+1}$<br>
+      $E(X_{(1)}^2)=\int_\theta^\infty\frac{3n\theta^{3n}}{x^{3n-1}}dx=\frac{3n\theta^{3n}}{-3n+2}[x^{-3n+2}]_\theta^\infty=\frac{3n\theta^{3n}(-\theta)^{-3n+2}}{-3n+2}=\frac{3n}{3n+2}\theta^2$<br>
+      MSE: 추정량과 모수의 오차제곱합의 평균<br>
+      $MSE(\hat\theta_{MLE})=E(\hat\theta_{MLE}-\theta)^2=E(\hat\theta^2_{MLE})-2\theta E(\hat\theta_{MLE})+\theta^2=Var(\hat\theta_{MLE})+E(\hat\theta_{MLE})^2-2\theta E(\hat\theta_{MLE})+\theta^2$<br>
+      $=\frac{3n}{3n+?}\theta^2-\frac{9n^2}{(3n+1)^2}\theta^2-\frac{6n\theta^2}{3n+1}+\theta^2=\frac{2\theta^2}{(3n-1)(3n-2)}$<br>
+      ③ 두 MSE 비교 &nbsp; $MSE(\hat\theta_{MM})-MSE(\hat\theta_{MLE})=\frac{\theta^2}{3n}-\frac{2\theta^2}{(3n-1)(3n-2)}=\frac{\theta^2(9n^2-15n+2)}{3n(3n-1)(3n-2)}$</div>
+    <ul class="ded">
+      <li><span class="tag t-omit">요구 누락</span> −2 &nbsp; 대소 결론이 없음. $9n^2-15n+2\gt0\iff n\ge2$ 이므로 $n\ge2$ 에서 MLE의 MSE가 더 작고, $n=1$ 에서는 적률추정량이 더 작다</li>
+      <li><span class="tag t-calc">계산 실수</span> −2 &nbsp; $E(X_{(1)})=\frac{3n\theta}{3n-1}$, $E(X_{(1)}^2)=\frac{3n\theta^2}{3n-2}$ (분모 부호). MSE 전개에서 $-E(\hat\theta)^2$ 항은 들어가지 않음: $\theta^2\left[\frac{3n}{3n-2}-\frac{6n}{3n-1}+1\right]$. 최종값은 맞음</li>
+      <li><span class="tag t-note">표기</span> 0 &nbsp; $Var(\bar X)$ 줄의 $3\theta^2-\frac94\theta^2$ 는 $Var(X)$</li>
+    </ul></div>
+</div></div>
+
+<!-- 13 -->
+<div class="q">
+<div class="qh"><span class="qn">13</span>상수 $T(X)=\theta_0$ 가 $\theta$ 의 비편향추정량이 아님을 보여라</div>
+<div class="rnd"><div class="rh">1차 <span class="score">10 / 10</span></div>
+  <div class="sub">
+    <div class="mine">비편향 추정량이기 위해 $E(T(X))=\theta\Rightarrow E(T(X))-\theta=0$<br>
+      $E(T(X))=E(\theta_0)=\theta_0$ 이며 $\theta=\theta_0$ 한 점에서만 성립한다. 비편향 추정량이 되기 위해서는 모든 $\theta$ 에 대하여 성립해야 하므로 $\theta_0$ 는 비편향 추정량이 아니다.</div></div>
+</div></div>
+
+<!-- 14 -->
+<div class="q">
+<div class="qh"><span class="qn">14</span>$\mu$ 기지일 때 $\frac1n\sum(X_i-\mu)^2$ 이 $\sigma^2$ 의 비편향추정량임을 보여라</div>
+<div class="rnd"><div class="rh">1차 <span class="score">10 / 10</span></div>
+  <div class="sub">
+    <div class="mine">$\mu$ is known. &nbsp; $E\!\left(\frac{\Sigma(X_i-\mu)^2}{n}\right)=\frac1n\Sigma E(X_i-\mu)^2=\frac{n\sigma^2}{n}=\sigma^2$ 이므로 $\sigma^2$ 의 비편향 추정량</div></div>
+</div></div>
+
+<!-- 15 -->
+<div class="q">
+<div class="qh"><span class="qn">15</span>$X\sim U(0,\theta)$ 일 때 $\theta^2$ 의 비편향추정량</div>
+<div class="rnd"><div class="rh">1차 <span class="score">9 / 10</span></div>
+  <div class="sub">
+    <div class="mine">$f(x)=\frac1\theta I(0\lt x\lt\theta)$<br>
+      $P(X_{(n)}\le x)=P(X_i\le x)^n=\left[\int_0^x\frac1\theta dx\right]^n=\left(\frac x\theta\right)^n$, &nbsp; $f_{X_{(n)}}(x)=n\frac{x^{n-1}}{\theta^n}$<br>
+      $E(X_{(n)}^2)=\int_0^\theta\frac{nx^{n+1}}{\theta^n}dx=\frac n{n+2}\theta^2$, &nbsp; $\hat{\theta^2}=\frac{(n+2)X_{(n)}^2}{n}$</div>
+    <ul class="ded"><li><span class="tag t-final">결론 미정리</span> −1 &nbsp; 문제는 관찰값 $X$ 1개이므로 $n=1$ 을 넣어 $3X^2$ 으로 답해야 함</li></ul></div>
+</div></div>
+
+<!-- 16 -->
+<div class="q">
+<div class="qh"><span class="qn">16</span>$U(-\theta,\theta)$ 에서 $c(X_{(n)}-X_{(1)})$ 이 비편향이 되는 $c$</div>
+<div class="rnd"><div class="rh">1차 <span class="score">0 / 10</span> &nbsp;<small>(본인 별표)</small></div>
+  <div class="sub"><div class="mine">$f(x)=\frac1{2\theta}I(-\theta\lt x\lt\theta)$ &nbsp; <span style="color:#888">(이후 미작성)</span></div></div>
+</div></div>
+
+<!-- 17 -->
+<div class="q">
+<div class="qh"><span class="qn">17</span>$f(x;\theta)=1/\theta$, $0\le x\le\theta$ 에서 $\hat\theta=cX$ 가 비편향이 되는 $c$</div>
+<div class="rnd"><div class="rh">1차 <span class="score">10 / 10</span> &nbsp;<small>(본인 별표)</small></div>
+  <div class="sub">
+    <div class="mine">$f(x)=\frac1\theta I(0\le x\le\theta)$, &nbsp; $E(X)=\int_0^\theta\frac x\theta dx=\left[\frac{x^2}{2\theta}\right]_0^\theta=\frac\theta2$, &nbsp; $\hat\theta=2X$, $c=2$</div></div>
+</div></div>
+
+<!-- 18 -->
+<div class="q">
+<div class="qh"><span class="qn">18</span>$cS$ 가 $\sigma$ 의 비편향추정량이 되는 $c$</div>
+<div class="rnd"><div class="rh">1차 <span class="score">0 / 10</span> &nbsp;<small>(본인 별표)</small></div>
+  <div class="sub"><div class="mine blank">(미작성)</div></div>
+</div></div>
+
+<!-- 19 -->
+<div class="q">
+<div class="qh"><span class="qn">19</span>베르누이에서 $T_1=X$, $T_2=1/2$ — (1) 비편향성 점검 (2) MSE 비교</div>
+<div class="rnd"><div class="rh">1차 <span class="score">16 / 20</span></div>
+  <div class="sub"><div class="sh">(1)<span class="pt ok">10</span></div>
+    <div class="mine">① $E(X)-p=0$, 비편향 추정량 &nbsp; ② $E(\frac12)-p=\frac12-p$, 비편향 추정량 X</div></div>
+  <div class="sub"><div class="sh">(2)<span class="pt">6</span> &nbsp;<small>(본인 별표)</small></div>
+    <div class="mine">① $T_1(X)$: $E(X-p)^2=E(X^2)-2pE(X)+p^2=Var(X)+E(X)^2-2p^2+p^2=p(1-p)+p^2-2p^2+p^2=p(1-p)$<br>
+      ② $T_2(X)$: $E(\frac12-p)^2=E(\frac14)-p+p^2=\frac14-p(1-p)=(p-\frac12)^2$<br>
+      ③ 비교 <span style="color:#888">(미작성)</span></div>
+    <ul class="ded"><li><span class="tag t-omit">요구 누락</span> −4 &nbsp; 비교가 없음. $(p-\frac12)^2\lt p(1-p)\iff 8p^2-8p+1\lt0\iff\frac{2-\sqrt2}4\lt p\lt\frac{2+\sqrt2}4$ 일 때 $T_2$ 의 MSE가 더 작고, 그 밖에서는 $T_1$ 이 더 작다</li></ul></div>
+</div></div>
+
+<!-- 20 -->
+<div class="q">
+<div class="qh"><span class="qn">20</span>$\mathrm{EXP}(\lambda)$ (평균 $\lambda$)에서 $\hat\lambda_1=\bar X$, $\hat\lambda_2=n\bar X/(n+1)$ — (1) 분산 (2) MSE</div>
+<div class="rnd"><div class="rh">1차 <span class="score">6 / 20</span></div>
+  <div class="sub"><div class="sh">(1)<span class="pt">6</span></div>
+    <div class="mine">① $Var(\bar X)=\frac\lambda n$ &nbsp; ② $Var(\frac n{n+1}\bar X)=\frac{n}{(n+1)^2}\lambda$</div>
+    <ul class="ded"><li><span class="tag t-concept">개념 오류</span> −4 &nbsp; 평균이 $\lambda$ 인 지수분포의 분산은 $\lambda^2$ (포아송과 혼동). $Var(\hat\lambda_1)=\frac{\lambda^2}n$, $Var(\hat\lambda_2)=\frac{n\lambda^2}{(n+1)^2}$</li></ul></div>
+  <div class="sub"><div class="sh">(2)<span class="pt">0</span></div>
+    <div class="mine">2) 분산 비교하기 &nbsp; $\frac{\lambda/n}{n\lambda/(n+1)^2}=\frac{(n+1)^2}{n^2}\gt1$ 이므로 $\hat\lambda_1$ 의 분산이 더 크다.</div>
+    <ul class="ded"><li><span class="tag t-omit">요구 누락</span> −10 &nbsp; MSE를 구하지 않고 분산만 비교함. $MSE(\hat\lambda_1)=\frac{\lambda^2}n$, $\text{bias}(\hat\lambda_2)=-\frac\lambda{n+1}$ 이므로 $MSE(\hat\lambda_2)=\frac{n\lambda^2}{(n+1)^2}+\frac{\lambda^2}{(n+1)^2}=\frac{\lambda^2}{n+1}$</li></ul></div>
+</div></div>
+
+<!-- 21 -->
+<div class="q">
+<div class="qh"><span class="qn">21</span>독립 비편향추정량의 결합 $\sum a_i\hat\theta_i$ — (1) 비편향 (2) $n=2$ 일 때 분산 최소화 가중치</div>
+<div class="rnd"><div class="rh">1차 <span class="score">20 / 20</span></div>
+  <div class="sub"><div class="sh">(1)<span class="pt ok">10</span></div>
+    <div class="mine">$E(\Sigma a_i\theta_i)=E(a_1\theta_1)+E(a_2\theta_2)+\cdots=a_1\theta+a_2\theta+\cdots=\theta\sum_{i=1}^na_i=\theta$ 이므로 $\sum_{i=1}^na_i\theta_i$ 은 비편향추정량</div></div>
+  <div class="sub"><div class="sh">(2)<span class="pt ok">10</span> &nbsp;<small>(본인 별표)</small></div>
+    <div class="mine">$f=Var(\sum_{i=1}^2a_i\theta_i)=a_1^2\sigma_1^2+a_2^2\sigma_2^2$, &nbsp; $a_1+a_2=1\Rightarrow a_2=1-a_1$<br>
+      $f=a_1^2\sigma_1^2+(1-a_1)^2\sigma_2^2$, &nbsp; $f'=2\sigma_1^2a_1-2(1-a_1)\sigma_2^2=2\sigma_1^2a_1-2\sigma_2^2+2a_1\sigma_2^2=0$<br>
+      $2(\sigma_1^2+\sigma_2^2)a_1-2\sigma_2^2=0$, &nbsp; $a_1=\frac{\sigma_2^2}{\sigma_1^2+\sigma_2^2}=\frac{1/\sigma_1^2}{\frac1{\sigma_1^2}+\frac1{\sigma_2^2}}$<br>
+      $f''=2(\sigma_1^2+\sigma_2^2)\gt0$ 이므로 최솟값</div>
+    <ul class="ded"><li><span class="tag t-note">표기</span> 0 &nbsp; 추정량에 hat 을 붙여 $\hat\theta_i$ 로</li></ul></div>
+</div></div>
+
+<!-- 22 -->
+<div class="q">
+<div class="qh"><span class="qn">22</span>$Var(\hat\theta_1)=4Var(\hat\theta_2)$ 일 때 비편향 조건에서 분산을 최소화하는 $a_1,a_2$</div>
+<div class="rnd"><div class="rh">1차 <span class="score">9 / 10</span> &nbsp;<small>(본인 별표)</small></div>
+  <div class="sub">
+    <div class="mine">$\hat\theta=a_1\hat\theta_1+a_2\hat\theta_2$, &nbsp; $E(\hat\theta)=a_1E(\hat\theta_1)+a_2E(\hat\theta_2)=a_1\theta+a_2\theta=(a_1+a_2)\theta=\theta$, &nbsp; $a_1+a_2=1$, $a_2=1-a_1$<br>
+      $Var(\hat\theta)=a_1^2Var(\hat\theta_1)+a_2^2Var(\hat\theta_2)=4a_1^2\sigma_2^2+a_2^2\sigma_2^2=\sigma_2^2(4a_1^2+(1-a_1)^2)=\sigma_2^2(5a_1^2-2a_1+1)$. 괄호 안이 최소가 되어야 하므로<br>
+      $a_1=\frac15$, $a_2=\frac45$. &nbsp; 이차미분하면 $5\gt0$ 이므로 최솟값</div>
+    <ul class="ded"><li><span class="tag t-calc">계산 실수</span> −1 &nbsp; $(5a_1^2-2a_1+1)''=10$. 꼭짓점 $a_1=\frac{2}{2\cdot5}$ 의 계산도 한 줄 써야 함</li></ul></div>
+</div></div>
+
+<!-- 23 -->
+<div class="q">
+<div class="qh"><span class="qn">23</span>$\mathrm{EXP}(\theta)$ 표본 3개에서 $(X_1+2X_2+X_3)/4$ 의 $\bar X_3$ 에 대한 효율</div>
+<div class="rnd"><div class="rh">1차 <span class="score">8 / 10</span></div>
+  <div class="sub">
+    <div class="mine">$f(x)=\frac1\theta\exp(-x/\theta)$, $x\gt0$. &nbsp; $E(X)=\theta$, $Var(X)=\theta^2$. &nbsp; $\hat\theta_1=(X_1+2X_2+X_3)/4$, $\hat\theta_2=\bar X$<br>
+      ① $MSE(\hat\theta_1)$ &nbsp; $Var(\hat\theta_1)=\frac1{16}(Var(X_1)+4Var(X_2)+Var(X_3))=\frac1{16}(\theta^2+4\theta^2+\theta^2)=\frac38\theta^2$, &nbsp; $\text{bias}(\hat\theta_1)=\frac14E(X_1+2X_2+X_3)-\theta=0$, &nbsp; $MSE(\hat\theta_1)=\frac38\theta^2$<br>
+      ② $MSE(\hat\theta_2)$ &nbsp; $Var(\bar X)=\frac{\theta^2}3$, &nbsp; $\text{bias}(\bar X)=E(\bar X)-\theta=0$<br>
+      ③ 효율 구하기 &nbsp; $\text{eff}(\hat\theta_1,\hat\theta_2)=\frac{\theta^2/3}{\frac38\theta^2}=\frac89\lt1$ 이므로 $\hat\theta_1$ 이 더 좋은 추정량<br>
+      <span class="memo">효율: MSE의 비</span></div>
+    <ul class="ded"><li><span class="tag t-logic">논리 비약</span> −2 &nbsp; 효율 $\frac89\lt1$ 은 $\hat\theta_1$ 의 분산이 더 크다는 뜻이므로 $\bar X_3$ 이 더 좋은 추정량. 결론이 거꾸로임 (효율값 $\frac89$ 는 맞음)</li></ul></div>
+</div></div>
+
+<!-- 24 -->
+<div class="q">
+<div class="qh"><span class="qn">24</span>평균 $k\theta$, 분산 $k\theta^2$ 인 감마 — (1) 적률추정량 (2) MLE와 그 어려움 (3) $k$ 기지일 때 분산하한</div>
+<div class="rnd"><div class="rh">1차 <span class="score">23 / 30</span></div>
+  <div class="sub"><div class="sh">(1)<span class="pt ok">10</span></div>
+    <div class="mine">$E(X_i)=k\theta$, $Var(X_i)=k\theta^2$<br>
+      $E(X)=k\theta=\bar x$, &nbsp; $E(X^2)=Var(X)+E(X)^2=k\theta^2+k^2\theta^2=\frac1n\Sigma x_i^2$<br>
+      $k\theta^2=\frac1n\Sigma x_i^2-\bar x^2=\frac{\Sigma(x_i-\bar x)^2}{n}$, &nbsp; $\hat\theta_{MME}=\frac{\Sigma(x_i-\bar x)^2}{n\bar x}$, &nbsp; $\hat k_{MME}=\bar x\times\frac{n\bar x}{\Sigma(x_i-\bar x)^2}=\frac{n\bar x^2}{\Sigma(x_i-\bar x)^2}$</div></div>
+  <div class="sub"><div class="sh">(2)<span class="pt">4</span></div>
+    <div class="mine">$L(k,\theta)=\left(\frac1{\Gamma(k)\theta^k}\right)^n\Sigma x_i^{k-1}\exp(-\frac1\theta\Sigma x_i)$<br>
+      $l(k,\theta)=-n\log\Gamma(k)-nk\log\theta+(k-1)\log\Sigma x_i-\frac1\theta\Sigma x_i$<br>
+      $\frac{\partial}{\partial\theta}=\frac{nk}{\theta}+\cdots$ &nbsp; 두 모수가 결합되어있어 미분이 어렵다.</div>
+    <ul class="ded">
+      <li><span class="tag t-omit">요구 누락</span> −4 &nbsp; 끝까지 가야 어려움이 드러남: $\partial_\theta l=0\Rightarrow\hat\theta=\bar x/k$, 이를 $\partial_k l=0$ 에 넣으면 $\log k-\psi(k)=\log\bar x-\frac1n\sum\log x_i$ ($\psi=\Gamma'/\Gamma$). 닫힌 해가 없어 수치적으로 풀어야 한다는 것이 어려움</li>
+      <li><span class="tag t-calc">계산 실수</span> −1 &nbsp; $\left(\prod x_i\right)^{k-1}$, $(k-1)\sum\log x_i$</li>
+      <li><span class="tag t-calc">계산 실수</span> −1 &nbsp; $\partial_\theta l=-\frac{nk}\theta+\frac{\Sigma x_i}{\theta^2}$ (부호)</li>
+    </ul></div>
+  <div class="sub"><div class="sh">(3)<span class="pt">9</span> &nbsp;<small>(본인 별표)</small></div>
+    <div class="mine">CRLB: $Var(T(X))\ge\frac{[g'(\theta)]^2}{nI(\theta)}$, $T(X)$ is U.E, $g(\theta)$ is differentiable<br>
+      $f(x)=\frac1{\Gamma(k)\theta^k}x^{k-1}\exp(-x/\theta)$, &nbsp; $\log f=-\log\Gamma(k)-k\log\theta+(k-1)\log x-x/\theta$<br>
+      $\frac{\partial}{\partial\theta}\log f=-\frac k\theta+\frac x{\theta^2}$, &nbsp; $\frac{\partial^2}{\partial\theta^2}\log f=\frac k{\theta^2}-\frac{2x}{\theta^3}$<br>
+      $I_1(\theta)=-E\left[\frac{\partial^2}{\partial\theta^2}\log f\right]=-E\left(\frac k{\theta^2}-\frac{2x}{\theta^3}\right)=-\left(\frac k{\theta^2}-\frac{2k}{\theta^2}\right)=\frac k{\theta^2}$<br>
+      $Var(T(X))\ge\frac{\theta^2}{nk}$</div>
+    <ul class="ded"><li><span class="tag t-cond">조건 누락</span> −1 &nbsp; 정칙조건(지지집합 $x\gt0$ 이 $\theta$ 와 무관)을 쓰지 않음</li></ul></div>
+</div></div>
+
+<!-- 25 -->
+<div class="q">
+<div class="qh"><span class="qn">25</span>베르누이 — (1) $p(1-p)$ 의 CRLB (2) $p(1-p)$ 의 MVUE (3) $p^2$ 의 MVUE</div>
+<div class="rnd"><div class="rh">1차 <span class="score">21 / 30</span> &nbsp;<small>(본인 별표: 1)·2)·3))</small></div>
+  <div class="sub"><div class="sh">(1)<span class="pt">8</span></div>
+    <div class="mine">$Var(T(X))\ge\frac{[g'(\theta)]^2}{nI(\theta)}$ by CRLB, &nbsp; $g'(\theta)=1-2p$, &nbsp; $f(x)=p^x(1-p)^{1-x}$<br>
+      $\log f=x\log p+(1-x)\log(1-p)$, &nbsp; $\frac{\partial}{\partial p}f=\frac xp-\frac{1-x}{1-p}$, &nbsp; $\frac{\partial^2}{\partial p^2}f=-\frac x{p^2}-\frac{1-x}{(1-p)^2}$<br>
+      $I(\theta)=-E\left[-\frac x{p^2}-\frac{1-x}{(1-p)^2}\right]=\frac1p+\frac1{1-p}=\frac1{p(1-p)}$<br>
+      $Var(T(X))\ge\frac{(1-2p)^2}{n/p(1-p)}=\frac{p(1-p)(1-2p)^2}{n}$</div>
+    <ul class="ded">
+      <li><span class="tag t-cond">조건 누락</span> −2 &nbsp; "$T$ 는 $p(1-p)$ 의 비편향추정량"과 정칙조건을 쓰지 않음</li>
+      <li><span class="tag t-note">표기</span> 0 &nbsp; 미분하는 것은 $\log f$</li>
+    </ul></div>
+  <div class="sub"><div class="sh">(2)<span class="pt">5</span></div>
+    <div class="mine">$f(x)=p^x(1-p)^{1-x}=\left(\frac p{1-p}\right)^x(1-p)=(1-p)\exp(x\log(1-p))$<br>
+      $a(x)=1$, $b(p)=1-p$, $t(x)=x$, $c(p)=\log(1-p)$. &nbsp; $T=\Sigma x_i$ 는 베르누이 분포의 CSS<br>
+      $E(T(n-T))=nE(T)-E(T^2)=n^2p-np(1-p)-n^2p^2=n^2p-np+np^2-n^2p^2=np(n-1+p-np)=np((n-1)-p(n-1))=n(n-1)p(1-p)$<br>
+      $E\left(\frac{nT-T^2}{n(n-1)}\right)=p(1-p)$ 이므로 $\widehat{p(1-p)}_{MVUE}=\frac{T(n-T)}{n(n-1)}=\frac{n\bar x(1-\bar x)}{n-1}$</div>
+    <ul class="ded">
+      <li><span class="tag t-concept">개념 오류</span> −3 &nbsp; $\left(\frac p{1-p}\right)^x=\exp\!\left(x\log\frac p{1-p}\right)$ 이므로 $c(p)=\log\frac p{1-p}$. 또 완비성을 쓰려면 $c(p)$ 의 치역 $(-\infty,\infty)$ 가 열린구간을 포함한다는 조건을 밝혀야 함</li>
+      <li><span class="tag t-cond">조건 누락</span> −2 &nbsp; "CSS $T$ 의 함수이면서 비편향이므로 레만–쉐페에 의해 MVUE"라는 근거가 없음</li>
+    </ul></div>
+  <div class="sub"><div class="sh">(3)<span class="pt">8</span></div>
+    <div class="mine">$E(T(T-1))=E(T^2)-E(T)=Var(T)+E(T)^2-E(T)=np(1-p)+n^2p^2-np=\cancel{np}-np^2+n^2p^2-\cancel{np}=n(n+1)p^2$<br>
+      $\hat p_{MVUE}=\frac{T(T-1)}{n(n-1)}$</div>
+    <ul class="ded">
+      <li><span class="tag t-calc">계산 실수</span> −1 &nbsp; $n^2p^2-np^2=n(n-1)p^2$ (최종 답은 맞음)</li>
+      <li><span class="tag t-note">표기</span> −1 &nbsp; $p^2$ 의 추정량이므로 $\widehat{p^2}_{MVUE}$ (레만–쉐페 근거는 (2)에서 감점했으므로 중복 감점 없음)</li>
+    </ul></div>
+</div></div>
+
+<!-- 26 -->
+<div class="q">
+<div class="qh"><span class="qn">26</span>$U(0,\theta)$ — (1) $1/(nI(\theta))$ (2) $\frac{n+1}nX_{(n)}$ 의 분산이 하한보다 작음을 보이고 정리 4.3과 관련해 설명</div>
+<div class="rnd"><div class="rh">1차 <span class="score">14 / 20</span></div>
+  <div class="sub"><div class="sh">(1)<span class="pt ok">10</span></div>
+    <div class="mine">$f(x)=\frac1\theta$, $\log f=-\log\theta$, $\frac{\partial}{\partial\theta}\log f=-\frac1\theta$, &nbsp; $I(\theta)=E\left[\frac1{\theta^2}\right]=\frac1{\theta^2}$, &nbsp; $\frac1{nI(\theta)}=\frac{\theta^2}n$</div></div>
+  <div class="sub"><div class="sh">(2)<span class="pt">4</span> &nbsp;<small>(본인 별표)</small></div>
+    <div class="mine">$f_{X_{(n)}}(x)=\frac{nx^{n-1}}{\theta^n}$<br>
+      $Var\left(\frac{n+1}nX_{(n)}\right)=\left(\frac{n+1}n\right)^2Var(X_{(n)})=\left(\frac{n+1}n\right)^2\left(\frac n{n+2}\theta^2-\left(\frac n{n+1}\right)^2\theta^2\right)=\left(\frac{n+1}n\right)^2\left(\frac{n(n+1)^2\theta^2-n^2(n+2)\theta^2}{(n+2)(n+1)^2}\right)$<br>
+      $=\frac{(n+1)^2\theta^2-n(n+2)\theta^2}{n+2}=\frac{(n^2+2n+1)\theta^2-(n^2+2n)\theta^2}{n+2}=\frac{\theta^2}{n+2}$<br>
+      <span class="memo">$E(X_{(n)}^k)=\frac n{n+k}$ (U(0,1)), &nbsp; $E(X_{(n)}^k)=\frac n{n+k}\theta^k$ (U(0,θ))</span></div>
+    <ul class="ded">
+      <li><span class="tag t-omit">요구 누락</span> −4 &nbsp; 하한과의 비교 $\frac{\theta^2}{n(n+2)}\lt\frac{\theta^2}n$ 과 설명이 없음: 지지집합 $(0,\theta)$ 가 $\theta$ 에 의존해 정칙조건(미분과 적분의 교환)이 깨지므로 정리 4.3이 적용되지 않는다</li>
+      <li><span class="tag t-calc">계산 실수</span> −2 &nbsp; 둘째 줄에서 $\frac{n}{n^2}$ 인수를 잃음. 정답은 $\frac{\theta^2}{n(n+2)}$</li>
+    </ul></div>
+</div></div>
+
+<!-- 27 -->
+<div class="q">
+<div class="qh"><span class="qn">27</span>$\mathrm{EXP}(\theta)$ 표본 2개 — (1) $Y_1=X_1+X_2$ 충분 (2) $(Y_1,Y_2)$ 결합밀도 (3) $Y_2$ 비편향, 분산 $\theta^2$ (4) $Y_2\mid Y_1$ 이 $\theta$ 를 포함하지 않음</div>
+<div class="rnd"><div class="rh">1차 <span class="score">40 / 40</span></div>
+  <div class="sub"><div class="sh">(1)<span class="pt ok">10</span> &nbsp;<small>(본인 별표)</small></div>
+    <div class="mine">인수분해 정리에 의해 $L(\theta)=\underbrace{\frac1{\theta^2}\exp\left(-\sum_{i=1}^2x_i/\theta\right)}_{g(s,\theta)}\underbrace{\prod I(x_i\gt0)}_{h(x)}$ 이므로 $\Sigma x_i$ 는 충분통계량. 따라서 $Y=X_1+X_2$ 는 충분통계량</div></div>
+  <div class="sub"><div class="sh">(2)<span class="pt ok">10</span></div>
+    <div class="mine">$y_1=x_1+x_2$, $y_2=x_2$; $x_1=y_1-y_2$, $x_2=y_2$. &nbsp; $f_{Y_1,Y_2}(y_1,y_2)=f_{X_1,X_2}(y_1-y_2,y_2)|J|$<br>
+      $|J|=\left|\frac{\partial(x_1,x_2)}{\partial(y_1,y_2)}\right|=\begin{vmatrix}1&-1\\0&1\end{vmatrix}=1$<br>
+      $f_{Y_1,Y_2}(y_1,y_2)=\frac1\theta\exp(-y_1+y_2/\theta)\frac1\theta\exp(-y_2/\theta)=\frac1{\theta^2}\exp(-y_1/\theta)$, &nbsp; $y_1\gt y_2\gt0$</div>
+    <ul class="ded"><li><span class="tag t-note">표기</span> 0 &nbsp; $\exp(-(y_1-y_2)/\theta)$ 괄호</li></ul></div>
+  <div class="sub"><div class="sh">(3)<span class="pt ok">10</span></div>
+    <div class="mine">① $E(Y_2)=E(X_2)=\theta$ 이므로 U.E &nbsp; ② $Var(Y_2)=Var(X_2)=\theta^2$</div></div>
+  <div class="sub"><div class="sh">(4)<span class="pt ok">10</span></div>
+    <div class="mine">$f_{Y_1}(y_1)=\int_0^{y_1}\frac1{\theta^2}\exp(-y_1/\theta)dy_2=\frac{y_1}{\theta^2}\exp(-y_1/\theta)$<br>
+      $f_{Y_2|Y_1}(y_2|Y_1=y_1)=\frac{f_{Y_1,Y_2}(y_1,y_2)}{f_{Y_1}(y_1)}=\frac{\frac1{\theta^2}\exp(-y_1/\theta)}{y_1\frac1{\theta^2}\exp(-y_1/\theta)}=\frac1{y_1}$, &nbsp; $0\lt y_2\lt y_1$. 따라서, 모수에 의존하지 않는다.</div></div>
+</div></div>
+
+<!-- 28 -->
+<div class="q">
+<div class="qh"><span class="qn">28</span>$X\sim\mathrm{POI}(\lambda)$, $g(\lambda)=e^{-\lambda}$ — (1) $e^{-X}$ 가 비편향인가 (2) $u(X)$ 가 비편향 (3) 두 MSE 비교</div>
+<div class="rnd"><div class="rh">1차 <span class="score">24 / 30</span></div>
+  <div class="sub"><div class="sh">(1)<span class="pt ok">10</span> &nbsp;<small>(본인 별표)</small></div>
+    <div class="mine">$E(e^{-X})=e^{-\lambda}\Sigma\frac{e^{-x}\lambda^x}{x!}=e^{-\lambda}\Sigma\frac{(\lambda/e)^x}{x!}=e^{-\lambda}\exp(\lambda/e)=e^{-\lambda(1-e^{-1})}$ 이므로 비편향 추정량X</div></div>
+  <div class="sub"><div class="sh">(2)<span class="pt ok">10</span></div>
+    <div class="mine">$u(x)=I(x=0)$, &nbsp; $E(u(X))=P(X=0)=e^{-\lambda}$ 이므로 비편향 추정량</div></div>
+  <div class="sub"><div class="sh">(3)<span class="pt">4</span> &nbsp;<small>(본인 별표)</small></div>
+    <div class="mine">① $MSE(u(X))=Var(u(X))$ (bias=0), &nbsp; $E(u(X)^2)=E[I(X=0)^2]=P(X=0)=e^{-\lambda}$, &nbsp; $E(u(X))=e^{-\lambda}$<br>
+      $MSE(u(X))=e^{-\lambda}-(e^{-\lambda})^2=e^{-\lambda}(1-e^{-\lambda})$<br>
+      ② $MSE(e^{-X})=Var(e^{-X})+\text{bias}(e^{-X})^2$<br>
+      $\text{bias}(e^{-X})=E(e^{-X})-e^{-\lambda}=e^{-\lambda+\lambda/e}-e^{-\lambda}=e^{-\lambda}(e^{1-e^{-1}}-1)$<br>
+      $Var(e^{-X})=E((e^{-X})^2)-(E(e^{-X}))^2$, &nbsp; $E(e^{-2X})=\Sigma e^{-2x}\frac{e^{-\lambda}\lambda^x}{x!}=e^{-\lambda}\Sigma\frac{(\lambda/e^2)^x}{x!}=e^{-\lambda}\exp(\lambda/e^2)=\exp(-\lambda(1-e^{-2}))$<br>
+      $Var(e^{-X})=\exp(-\lambda(1-e^{-2}))-\exp(-\lambda(1-e^{-1}))^2$<br>
+      $MSE(e^{-X})=\exp(-\lambda(1-e^{-2}))-\exp(-\lambda(1-e^{-1}))^2+e^{-\lambda}(e^{1-e^{-1}}+1)$<br>
+      $MSE(u(X))\le MSE(e^{-X})$ 이므로 $u(X)$ 가 더 좋은 추정량</div>
+    <ul class="ded">
+      <li><span class="tag t-logic">논리 비약</span> −4 &nbsp; 근거 없이 결론을 내렸고 결론도 틀림. $MSE(e^{-X})=e^{-\lambda(1-e^{-2})}-2e^{-\lambda(2-e^{-1})}+e^{-2\lambda}$ 이고, $\lambda=1$ 에서 $0.165\lt0.233$ 으로 $e^{-X}$ 가 더 작다. 대략 $\lambda\lesssim2$ 에서는 $e^{-X}$, 그보다 크면 $u(X)$ 가 더 작아 어느 쪽도 항상 우월하지 않다</li>
+      <li><span class="tag t-calc">계산 실수</span> −2 &nbsp; 편향은 $e^{-\lambda}(e^{\lambda/e}-1)$ (지수에 $\lambda$ 가 빠짐). 편향 제곱 항도 $e^{-2\lambda}(e^{\lambda/e}-1)^2$ 이어야 함</li>
+    </ul></div>
+</div></div>
+
+<!-- 29 -->
+<div class="q">
+<div class="qh"><span class="qn">29</span>$N(0,\sigma^2)$ 관찰값 1개 — (1) $\sigma^2$ 의 충분통계량 (2) $\sigma^2$ 의 비편향추정량 (3) $\sigma$ 의 비편향추정량</div>
+<div class="rnd"><div class="rh">1차 <span class="score">20 / 30</span> &nbsp;<small>(본인 별표: 1)·3))</small></div>
+  <div class="sub"><div class="sh">(1)<span class="pt ok">10</span></div>
+    <div class="mine"><span class="memo">인수분해 정리 정확히 알기</span><br>
+      $f(x)=\frac1{\sqrt{2\pi}\sigma}\exp\left(-\frac{x^2}{2\sigma^2}\right)=\underbrace{(2\pi\sigma^2)^{-\frac12}\exp\left(-\frac{x^2}{2\sigma^2}\right)}_{g(s,\sigma^2)}\cdot\underbrace{1}_{h(x)}$<br>
+      인수분해 정리에 의해 $S=X^2$ 은 충분통계량</div></div>
+  <div class="sub"><div class="sh">(2)<span class="pt ok">10</span></div>
+    <div class="mine">$E(X^2)=Var(X)+E(X)^2=\sigma^2$, &nbsp; $\hat\sigma^2_{UE}=X^2$</div></div>
+  <div class="sub"><div class="sh">(3)<span class="pt">0</span></div>
+    <div class="mine blank">(미작성)</div></div>
+</div></div>
+
+<!-- 30 -->
+<div class="q">
+<div class="qh"><span class="qn">30</span>$f=e^{-(x-\theta)}$, $x\gt\theta$ 에서 $X_{(1)}$ 이 충분통계량임을 보여라</div>
+<div class="rnd"><div class="rh">1차 <span class="score">10 / 10</span> &nbsp;<small>(본인 별표)</small></div>
+  <div class="sub">
+    <div class="mine">$f(x;\theta)=\exp(-(x-\theta))$, $\theta\lt x\lt\infty$; &nbsp; $f(x;\theta)=\exp(-(x-\theta))I(\theta\lt x_{(1)})$<br>
+      $f(x_1,\dots,x_n;\theta)=\underbrace{\exp(n\theta)I(\theta\lt x_{(1)})}_{g(s;\theta)}\underbrace{\exp(-\Sigma x_i)}_{h(x_1,\dots,x_n)}$<br>
+      $S=x_{(1)}$ 이며 인수분해 정리에 의해 충분통계량</div>
+    <ul class="ded"><li><span class="tag t-note">표기</span> 0 &nbsp; 둘째 식은 관찰값 1개의 밀도이므로 $I(\theta\lt x)$</li></ul></div>
+</div></div>
+
+<!-- 31 -->
+<div class="q">
+<div class="qh"><span class="qn">31</span>$U(0,\theta)$ — (1) $X_{(n)}$ 이 완비충분통계량 (2) $E(X_{(n)})\ne\theta$ (3) $\theta$ 의 MVUE</div>
+<div class="rnd"><div class="rh">1차 <span class="score">4 / 30</span></div>
+  <div class="sub"><div class="sh">(1)<span class="pt">4</span></div>
+    <div class="mine">① 충분성 보이기 &nbsp; $f(x_1,\dots,x_n)=\underbrace{\left(\frac1{\theta^n}\right)I(x_{(n)}\lt\theta)}_{g(s;\theta)}\underbrace{I(x_{(1)}\gt0)}_{h(x)}$ &nbsp; <span class="memo">→ h(x) 생략 못하나?</span><br>
+      $S=X_{(n)}$ 이며 인수분해 정리에 의해 충분통계량<br>
+      ② 완비성 보이기 &nbsp; $P(X_{(n)}\le x)=\prod P(X_i\le x)=[F(x)]^n$, &nbsp; $P(X_{(n)}=x)=n[F(x)]^{n-1}f(x)$<br>
+      $F(x)=\int_0^\theta\frac1\theta dx=\frac x\theta$, &nbsp; $P(X_{(n)}=x)=\frac{nx^{n-1}}{\theta^n}$<br>
+      $E(g(t))=0$ 임을 가정하면 $E(g(t))=\int_0^\theta g(t)\frac{nx^{n-1}}{\theta^n}dx=0\Rightarrow\frac{g(t)}{\theta^n}\frac1n[x^n]_0^\theta=\frac{g(t)}{n}=0$ 이며 $n\ge1$ 이므로 모든 $\theta$ 에서 $g(t)=0$ 이므로 완비성을 가진다.<br>
+      ③ ①,②의 결론에 의해 $X_{(n)}$ 은 CSS.</div>
+    <ul class="ded">
+      <li><span class="tag t-method">방법 오류</span> −6 &nbsp; 완비성 증명이 틀림. $g(t)$ 는 상수가 아니므로 적분 밖으로 뺄 수 없음. 올바른 방법: $\int_0^\theta g(t)\,nt^{n-1}\theta^{-n}dt=0\ \forall\theta\gt0\Rightarrow\int_0^\theta g(t)t^{n-1}dt=0$, 양변을 $\theta$ 로 미분하면 $g(\theta)\theta^{n-1}=0$, 즉 $g=0$ a.e.</li>
+      <li><span class="tag t-note">표기</span> 0 &nbsp; 연속형이므로 "$P(X_{(n)}=x)$" 대신 $f_{X_{(n)}}(x)$; $F(x)=\int_0^x$. 메모의 답: $h(x)=I(x_{(1)}\gt0)$ 는 $\theta$ 와 무관하므로 그대로 두면 되고, 지지집합을 $x_i\gt0$ 로 전제하면 생략해도 된다</li>
+    </ul></div>
+  <div class="sub"><div class="sh">(2)<span class="pt">0</span> · (3)<span class="pt">0</span></div>
+    <div class="mine blank">(미작성)</div></div>
+</div></div>
+
+<!-- 32 -->
+<div class="q">
+<div class="qh"><span class="qn">32</span>$U(\theta_1,\theta_2)$ — (1) $(X_{(1)},X_{(n)})$ 이 완비충분통계량 (2) $(\theta_1+\theta_2)/2$ 의 MVUE</div>
+<div class="rnd"><div class="rh">1차 <span class="score">9 / 20</span> &nbsp;<small>(본인 별표)</small></div>
+  <div class="sub"><div class="sh">(1)<span class="pt">9</span></div>
+    <div class="mine">$\theta_1\lt x\lt\theta_2\iff\theta_1\lt x_{(1)}\lt x_{(n)}\lt\theta_2$<br>
+      ① 충분성 보이기 &nbsp; $f(x_1,x_2,\dots;\theta_1,\theta_2)=\underbrace{\frac1{(\theta_2-\theta_1)^n}I(\theta_1\lt x_{(1)}\lt x_{(n)}\lt\theta_2)}_{g(s_1,s_2;\theta_1,\theta_2)}\cdot\underbrace{1}_{h(x)}$, &nbsp; $S_1=x_{(1)}$, $S_2=x_{(n)}$. $(S_1,S_2)$ 는 인수분해 정리에 의해 충분통계량<br>
+      ② 완비성 보이기 &nbsp; <span class="memo">결합 충분통계량에서는 결합된 통계량을 한 번에 증명해야한다.</span><br>
+      $f_{X_{(k)},X_{(j)}}(x_1,x_2)=\frac{n!}{(k-1)!(j-k-1)!(n-j)!}[F(x_1)]^{k-1}[F(x_2)-F(x_1)]^{j-k-1}[1-F(x_2)]^{n-j}f(x_1)f(x_2)$<br>
+      $F(x_1)=\frac{x_1-\theta_1}{\theta_2-\theta_1}$, $F(x_2)=\frac{x_2-\theta_1}{\theta_2-\theta_1}$, $F(x_2)-F(x_1)=\frac{x_2-x_1}{\theta_2-\theta_1}$<br>
+      $f_{X_{(1)},X_{(n)}}(x_1,x_2)=\frac{n!}{(n-2)!}\left(\frac{x_2-x_1}{\theta_2-\theta_1}\right)^{n-2}\left(\frac1{\theta_2-\theta_1}\right)^2=\frac{n!}{(n-2)!}\frac{(x_2-x_1)^{n-2}}{(\theta_2-\theta_1)^n}=n(n+1)\frac{(x_2-x_1)^{n-2}}{(\theta_2-\theta_1)^n}$, &nbsp; $\theta_1\lt x_1\lt x_2\lt\theta_2$<br>
+      $E(g(X_{(1)},X_{(n)}))=0$ 이라 가정하면 &nbsp; <span class="memo">적분구간 확인</span> (그림: $x_2=x_1$ 위쪽 영역)<br>
+      $E(g)=\int_{\theta_1}^{\theta_2}\int_{x_1}^{\theta_2}g\,n(n-1)\frac{(x_2-x_1)^{n-2}}{(\theta_2-\theta_1)^n}dx_2dx_1=\frac{n(n-1)}{(\theta_2-\theta_1)^n}\int_{\theta_1}^{\theta_2}\int_{x_1}^{\theta_2}g(x_1,x_2)(x_2-x_1)^{n-2}dx_2dx_1=0$<br>
+      $\Rightarrow\frac{\partial}{\partial\theta_1}\int\!\!\int\cdots=-\int_{\theta_1}^{\theta_2}g(\theta_1,x_2)(x_2-\theta_1)^{n-2}dx_2=0$<br>
+      $\Rightarrow\theta_2$ 에 대해 미분하면 $-g(\theta_1,\theta_2)(\theta_2-\theta_1)^{n-2}=0$, &nbsp; $g(\theta_1,\theta_2)=0$ 이므로 $(X_{(1)},X_{(n)})$ 는 완비성을 가진다.</div>
+    <ul class="ded"><li><span class="tag t-calc">계산 실수</span> −1 &nbsp; $\frac{n!}{(n-2)!}=n(n-1)$ (한 곳에서 $n(n+1)$). 결론에 "모든 $\theta_1\lt\theta_2$ 에서 성립하므로 $g=0$ a.e." 를 덧붙이면 완전함</li></ul></div>
+  <div class="sub"><div class="sh">(2)<span class="pt">0</span></div>
+    <div class="mine"><span class="memo">→ 일반화 베타분포?</span> <span style="color:#888">(이후 미작성)</span></div></div>
+</div></div>
+
+<!-- 33 -->
+<div class="q">
+<div class="qh"><span class="qn">33</span>$N(\mu,\mu^2)$ 에서 $(\bar X,S^2)$ 이 완비성이 없음을 보여라</div>
+<div class="rnd"><div class="rh">1차 <span class="score">0 / 10</span> &nbsp;<small>(본인 별표)</small></div>
+  <div class="sub"><div class="mine">$f(x)=\frac1{\sqrt{2\pi\mu^2}}\exp\left(-\frac{(x-\mu)^2}{2\mu^2}\right)$<br>
+    <span class="memo">힌트: 어떤 g(X̄,S²)을 임의로 정하고 E(g)=0 일때 g≠0인 반례를 찾기</span> <span style="color:#888">(이후 미작성)</span></div></div>
+</div></div>
+
+<!-- 34 -->
+<div class="q">
+<div class="qh"><span class="qn">34</span>$f=\theta x^{\theta-1}$, $0\lt x\lt1$ — (1) 그래프 (2) 적률추정량, CSS의 함수가 아님 (3) MLE (4) $1/\theta$ 의 MVUE (5) $\theta$ 의 MVUE</div>
+<div class="rnd"><div class="rh">1차 <span class="score">31 / 50</span></div>
+  <div class="sub"><div class="sh">(1)<span class="pt">8</span></div>
+    <div class="mine">(그래프) $\theta=\frac12$: 감소곡선, $\theta=1$: 높이 1인 수평선, $\theta=2$: 원점을 지나는 직선. 세 그래프가 $x=\frac12$ 에서 한 점에서 만나도록 그림</div>
+    <ul class="ded"><li><span class="tag t-calc">계산 실수</span> −2 &nbsp; 세 그래프는 한 점에서 만나지 않음: $\theta=2$ 와 $\theta=1$ 은 $x=\frac12$, $\theta=\frac12$ 와 $\theta=1$ 은 $x=\frac14$ 에서 만남. 정의역은 $0\lt x\lt1$ 이고 $\theta=\frac12$ 는 $x=1$ 에서 $\frac12$, $\theta=2$ 는 $x=1$ 에서 2</li></ul></div>
+  <div class="sub"><div class="sh">(2)<span class="pt">5</span> &nbsp;<small>(본인 별표: ②)</small></div>
+    <div class="mine">① MME 구하기 &nbsp; $E(X)=\int_0^1\theta x^\theta dx=\frac\theta{\theta+1}=\bar x$, &nbsp; $\theta=\bar x\theta+\bar x\Rightarrow\hat\theta_{MME}=\frac{\bar x}{1-\bar x}$ &nbsp; (여백: $\frac1{1-\frac\theta{\theta+1}}=\theta+1$)<br>
+      ② 완비성이 없음을 보이기 &nbsp; <span class="memo">모르겠누</span></div>
+    <ul class="ded"><li><span class="tag t-omit">요구 누락</span> −5 &nbsp; 후반부 미작성. CSS는 $\prod X_i$ (또는 $\sum\log X_i$)인데 $\bar X$ 는 그 함수로 나타낼 수 없음 (예: $n=2$ 에서 $x_1x_2$ 가 같아도 $x_1+x_2$ 는 다를 수 있음)</li></ul></div>
+  <div class="sub"><div class="sh">(3)<span class="pt ok">10</span></div>
+    <div class="mine">$L(\theta)=\theta^n\prod x_i^{\theta-1}$, $(0\lt x\lt1,\theta\gt0)$; &nbsp; $l(\theta)=n\log\theta+(\theta-1)\log\prod x_i$<br>
+      $l'(\theta)=\frac n\theta+\log\prod x_i=0$, &nbsp; $\hat\theta_{MLE}=-\frac{n}{\Sigma\log x_i}$; &nbsp; $l''(\theta)=-\frac n{\theta^2}\lt0$ 이므로 최대가능도</div></div>
+  <div class="sub"><div class="sh">(4)<span class="pt">6</span></div>
+    <div class="mine">① CSS 구하기 &nbsp; $f(x)=\theta\exp[(1-\theta)\log x_i]$; &nbsp; $a(\theta)=\theta$, $b(x)=1$, $c(\theta)=1-\theta$, $t(x)=\Sigma\log x_i$ 인 지수족이므로 $\Sigma\log x_i$ 는 CSS.<br>
+      ② MVUE 구하기 &nbsp; $E(-\Sigma\log x_i)=\Sigma E(-\log x_i)=\frac n\theta$, &nbsp; $\widehat{\tfrac1\theta}_{MVUE}=-\frac{\Sigma\log x_i}{n}$</div>
+    <ul class="ded">
+      <li><span class="tag t-concept">개념 오류</span> −2 &nbsp; $x^{\theta-1}=\exp[(\theta-1)\log x]$ 이므로 $c(\theta)=\theta-1$, $t(x)=\log x$ (합은 표본 전체에서). 치역이 열린구간을 포함한다는 조건도 밝혀야 함</li>
+      <li><span class="tag t-cond">조건 누락</span> −2 &nbsp; 레만–쉐페 근거(CSS의 함수 + 비편향) 없음</li>
+    </ul></div>
+  <div class="sub"><div class="sh">(5)<span class="pt">2</span> &nbsp;<small>(본인 별표)</small></div>
+    <div class="mine">$E\left(-\frac{n}{\Sigma\log x_i}\right)=$ &nbsp; <span class="memo">어떻게 적분하지</span></div>
+    <ul class="ded"><li><span class="tag t-omit">요구 누락</span> −8 &nbsp; 출발(MLE의 기댓값 계산)만 인정. $Y=-\sum\log X_i\sim\text{GAM}(n,1/\theta)$ 이므로 $E(1/Y)=\frac{\theta}{n-1}$, 따라서 MVUE는 $-\frac{n-1}{\sum\log X_i}$</li></ul></div>
+</div></div>
+
+<!-- 35 -->
+<div class="q">
+<div class="qh"><span class="qn">35</span>기하분포 $p(1-p)^{x-1}$ — (1) 적률추정 (2) $p$ 의 MLE (3) $E(X_1)$ 의 MLE (4) CRLB</div>
+<div class="rnd"><div class="rh">1차 <span class="score">30 / 40</span></div>
+  <div class="sub"><div class="sh">(1)<span class="pt">6</span> &nbsp;<small>(본인 별표)</small></div>
+    <div class="mine">$E(X)=\sum_1^nxp(1-p)^{x-1}=p\frac{d}{dq}\sum_0^nq^x=p\frac d{dq}\left(\frac1{1-q}\right)=\frac p{(1-q)^2}=\frac p{p^2}=\frac1p$ &nbsp; <span class="memo">→ x=0에서 시작해도 결과 변동X</span></div>
+    <ul class="ded">
+      <li><span class="tag t-omit">요구 누락</span> −3 &nbsp; 추정량을 쓰지 않음: $\frac1p=\bar X\Rightarrow\hat p_{MM}=\frac1{\bar X}$</li>
+      <li><span class="tag t-note">표기</span> −1 &nbsp; 합의 상한은 $\infty$</li>
+    </ul></div>
+  <div class="sub"><div class="sh">(2)<span class="pt">7</span></div>
+    <div class="mine">$L(p)=p^n(1-p)^{\Sigma x_i-n}$, &nbsp; $l(p)=n\log p+(\Sigma x_i-n)\log(1-p)$<br>
+      $l'(p)=\frac np-\frac{\Sigma x_i-n}{1-p}=0\Rightarrow n(1-p)-p\Sigma x_i+np=n-p\Sigma x_i=0$, &nbsp; $\hat p_{MLE}=\frac{\Sigma x_i}{n}=\bar x$<br>
+      $l''(p)=-\frac n{p^2}+\frac{n-\Sigma x_i}{1-p}$, &nbsp; $x_i=1,2,\dots$ 이므로 $n\lt\Sigma x_i$, &nbsp; $l''(p)\lt0$ 이므로 최대가능도</div>
+    <ul class="ded">
+      <li><span class="tag t-calc">계산 실수</span> −2 &nbsp; $n-p\Sigma x_i=0\Rightarrow\hat p=\frac{n}{\Sigma x_i}=\frac1{\bar X}$ (역수가 뒤집힘)</li>
+      <li><span class="tag t-calc">계산 실수</span> −1 &nbsp; $l''(p)=-\frac n{p^2}-\frac{\Sigma x_i-n}{(1-p)^2}$ (분모 제곱)</li>
+    </ul></div>
+  <div class="sub"><div class="sh">(3)<span class="pt ok">10</span></div>
+    <div class="mine">$E(X_1)=\frac1p$, &nbsp; $\widehat{\tfrac1p}_{MLE}=\frac1{\bar x}$ by invariance property</div>
+    <ul class="ded"><li><span class="tag t-note">표기</span> 0 &nbsp; (2)의 틀린 값을 그대로 쓴 연쇄 오류라 감점하지 않음. 바른 답은 $\bar X$</li></ul></div>
+  <div class="sub"><div class="sh">(4)<span class="pt">7</span></div>
+    <div class="mine">$Var(T(X))\ge\frac{[g'(p)]^2}{nI(p)}$, &nbsp; $g(p)=p$, $g'(p)=1$<br>
+      $\log f(x;p)=\log p+(x-1)\log(1-p)$, &nbsp; $\frac d{dp}\log f=\frac1p-\frac{x-1}{1-p}$, &nbsp; $\frac{d^2}{dp^2}\log f=-\frac1{p^2}-\frac{x-1}{(1-p)^2}$<br>
+      $I_1(p)=-E\left(-\frac1{p^2}-\frac{x-1}{(1-p)^2}\right)=\frac1{p^2}+\frac1{(1-p)^2}E(x-1)=\frac1{p^2}-\frac{\frac1p-1}{(1-p)^2}=\frac1{p^2}-\frac1{p(1-p)^2}=\frac{1-p}{p^2(1-p)^2}=\frac1{p^2(1-p)}$<br>
+      $Var(T(X))\ge\frac{p^2(1-p)}n$</div>
+    <ul class="ded">
+      <li><span class="tag t-cond">조건 누락</span> −2 &nbsp; "$T$ 는 $p$ 의 비편향추정량"과 정칙조건을 쓰지 않음</li>
+      <li><span class="tag t-calc">계산 실수</span> −1 &nbsp; 중간 부호가 $+$ 에서 $-$ 로 바뀜: $\frac1{p^2}+\frac{(1-p)/p}{(1-p)^2}=\frac1{p^2}+\frac1{p(1-p)}$ (최종값은 맞음)</li>
+    </ul></div>
+</div></div>
+
+<!-- 36 -->
+<div class="q">
+<div class="qh"><span class="qn">36</span>$N(\mu,\sigma^2)$ 에서 $P(X\gt0)$ 의 MLE</div>
+<div class="rnd"><div class="rh">1차 <span class="score">0 / 10</span> &nbsp;<small>(본인 별표)</small></div>
+  <div class="sub"><div class="mine">$X_i\overset{iid}\sim N(\mu,\sigma^2)$ &nbsp; <span class="memo">힌트: 불변성 이용</span> <span style="color:#888">(이후 미작성)</span></div></div>
+</div></div>
+
+<!-- 37 -->
+<div class="q">
+<div class="qh"><span class="qn">37</span>MLE는 결합 충분통계량의 함수임을 보여라</div>
+<div class="rnd"><div class="rh">1차 <span class="score">0 / 10</span> &nbsp;<small>(본인 별표)</small></div>
+  <div class="sub"><div class="mine"><span class="memo">힌트: 결합충분통계량이 주어져 있다는 가정에서 출발</span> <span style="color:#888">(이후 미작성)</span></div></div>
+</div></div>
+
+<!-- 38 -->
+<div class="q">
+<div class="qh"><span class="qn">38</span>비편향 $T_n$ 의 $Var\to0$ 이면 일치성 (체비셰프)</div>
+<div class="rnd"><div class="rh">1차 <span class="score">9 / 10</span></div>
+  <div class="sub">
+    <div class="mine">$\lim_{n\to\infty}P(|T(X)-\theta|\ge\varepsilon)\le\lim_{n\to\infty}\frac{Var(T(X))}{\varepsilon^2}=0$ 이므로 $T(X)\xrightarrow{p}\theta$ as $n\to\infty$</div>
+    <ul class="ded"><li><span class="tag t-logic">논리 비약</span> −1 &nbsp; $E(T_n)=\theta$ 이므로 체비셰프 부등식 $P(|T_n-E T_n|\ge\varepsilon)\le Var(T_n)/\varepsilon^2$ 를 적용한다는 것, "임의의 $\varepsilon\gt0$" 을 밝혀야 함</li></ul></div>
+</div></div>
+
+<!-- 39 -->
+<div class="q">
+<div class="qh"><span class="qn">39</span>$f=e^{-(x-\theta)}$, $x\gt\theta$ — (1) $\theta$ 의 MLE (2) 95 백분위수의 MLE</div>
+<div class="rnd"><div class="rh">1차 <span class="score">8 / 20</span></div>
+  <div class="sub"><div class="sh">(1)<span class="pt">8</span></div>
+    <div class="mine">$f(x;\theta)=e^{-(x-\theta)}$, $x\gt\theta$. &nbsp; $L(\theta)=e^{-\Sigma x_i+n\theta}$ 이므로 $\theta$ 에 대해 단조증가. 따라서 $\hat\theta_{MLE}=X_{(1)}$</div>
+    <ul class="ded"><li><span class="tag t-logic">논리 비약</span> −2 &nbsp; 지시함수 $I(\theta\le x_{(1)})$ 가 빠져 있어 "증가하므로 $x_{(1)}$" 이 이어지지 않음. 허용범위 $\theta\le x_{(1)}$ 의 끝에서 최대라고 써야 함</li></ul></div>
+  <div class="sub"><div class="sh">(2)<span class="pt">0</span> &nbsp;<small>(본인 별표)</small></div>
+    <div class="mine blank">(미작성)</div></div>
+</div></div>
+
+<!-- 40 -->
+<div class="q">
+<div class="qh"><span class="qn">40</span>$N(\mu,\mu^2)$ 표본 16개 — 추축변량과 $\mu$ 의 90% 신뢰구간</div>
+<div class="rnd"><div class="rh">1차 <span class="score">7 / 10</span> &nbsp;<small>(본인 별표)</small></div>
+  <div class="sub">
+    <div class="mine">$f(x)=\frac1{\sqrt{2\pi}\mu}\exp\left(-\frac{(x-\mu)^2}{2\mu^2}\right)$, $-\infty\lt x\lt\infty$<br>
+      $Z=\frac{\bar X-\mu}{\mu/4}=\frac{\bar X}\mu-4\sim N(0,1)$ &nbsp; Pivotal quantity<br>
+      $P\left(\left|\frac{\bar X}\mu-4\right|\le z_{0.05}\right)=P\left(-z_{0.05}\le\frac{\bar X}\mu-4\le z_{0.05}\right)=P\left(\frac{\bar X}{4+z_{0.05}}\le\mu\le\frac{\bar X}{4-z_{0.05}}\right)$<br>
+      $CI=\left[\frac{\bar X}{4\pm z_{0.05}}\right]$</div>
+    <ul class="ded">
+      <li><span class="tag t-calc">계산 실수</span> −2 &nbsp; $\frac{\bar X-\mu}{\mu/4}=\frac{4\bar X}{\mu}-4$. 구간은 $\left[\frac{4\bar X}{4+z_{0.05}},\ \frac{4\bar X}{4-z_{0.05}}\right]$, $z_{0.05}=1.645$</li>
+      <li><span class="tag t-cond">조건 누락</span> −1 &nbsp; $\mu$ 로 나누며 부등호 방향을 유지하려면 $\mu\gt0$ 가정을 밝혀야 함</li>
+    </ul></div>
+</div></div>
+
+<nav class="pager">
+  <a href="4-exercises.html">← 이전<small>연습문제 · 4장</small></a>
+  <a class="next" href="4-summary.html">다음 →<small>4장 요약노트</small></a>
+</nav>
+
+</body>
+</html>
