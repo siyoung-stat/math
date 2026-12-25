@@ -69,7 +69,7 @@
 
 <table class="rub">
   <tr><th>구분</th><th>1차 (2026-12-24)</th></tr>
-  <tr><td>확인문제 4.1–4.8</td><td class="n">169 / 200 (84.5%)</td></tr>
+  <tr><td>확인문제 4.1–4.8</td><td class="n">171 / 200 (85.5%)</td></tr>
   <tr><td>연습문제 01–40</td><td class="n">462 / 690 (67.0%)</td></tr>
   <tr><td>미제출</td><td>확인문제 4.9–4.12, 연습문제 41–53</td></tr>
 </table>
@@ -82,7 +82,7 @@
   <tr><td>4.4</td><td>10 · 8</td><td class="n">18/20</td></tr>
   <tr><td>4.5</td><td>10 · 8 · 8</td><td class="n">26/30</td></tr>
   <tr><td>4.6</td><td>5</td><td class="n">5/10</td></tr>
-  <tr><td>4.7</td><td>5 · 10</td><td class="n">15/20</td></tr>
+  <tr><td>4.7</td><td>7 · 10</td><td class="n">17/20</td></tr>
   <tr><td>4.8</td><td>6</td><td class="n">6/10</td></tr>
   <tr><td>01–10</td><td>01: 9 · 02: 10 · 03: 7 · 04: 4 · 05: 10, 8 · 06: 6 · 07: 10 · 08: 9 · 09: 10 · 10: 9</td><td class="n">92/110</td></tr>
   <tr><td>11–20</td><td>11: 0 · 12: 9, 7, 6 · 13: 10 · 14: 10 · 15: 9 · 16: 0 · 17: 10 · 18: 0 · 19: 10, 6 · 20: 6, 0</td><td class="n">83/140</td></tr>
@@ -94,7 +94,7 @@
 <table class="rub">
   <tr><th>유형</th><th>횟수</th><th>어디서</th></tr>
   <tr><td><span class="tag t-cond">조건 누락</span></td><td class="n">10</td><td>UMVUE에서 완비충분통계량·레만–쉐페를 밝히지 않음(4.6·4.8·25·34), CRLB에서 비편향·정칙조건을 밝히지 않음(4.5·24·25·35)</td></tr>
-  <tr><td><span class="tag t-omit">요구 누락</span></td><td class="n">9</td><td>"비교하라"에서 대소 결론이 없음(12·19·26), 최종 추정량이나 수치를 쓰지 않음(4.7·35), 미작성 11개 소번호는 별도</td></tr>
+  <tr><td><span class="tag t-omit">요구 누락</span></td><td class="n">8</td><td>"비교하라"에서 대소 결론이 없음(12·19·26), 최종 추정량을 쓰지 않음(35), 미작성 11개 소번호는 별도</td></tr>
   <tr><td><span class="tag t-verify">검증 누락</span></td><td class="n">6</td><td>지지집합이 모수에 의존하는 MLE에서 가능도의 단조성 근거를 생략함(4.1·04·06·12)</td></tr>
   <tr><td><span class="tag t-logic">논리 비약</span></td><td class="n">10</td><td>비교 결론이 거꾸로임(04·23·28), 모수 자리에 통계량을 넣음(4.4·03)</td></tr>
   <tr><td><span class="tag t-calc">계산 실수</span></td><td class="n">18</td><td>순서통계량 적분의 분모 부호($3n\pm1$), $\prod$ 를 $\sum$ 으로 씀, 연립식 이항</td></tr>
@@ -215,24 +215,23 @@
 <!-- 4.7 -->
 <div class="q">
 <div class="qh"><span class="qn">4.7</span>Poisson 표본 $n=5$, 합계 $10$ — (1) $e^{-\lambda}$ 의 UMVUE (2) $e^{-\lambda}$ 의 MLE</div>
-<div class="rnd"><div class="rh">1차 <span class="score">15 / 20</span></div>
+<div class="rnd"><div class="rh">1차 <span class="score">17 / 20</span></div>
   <div class="sub"><div class="sh">CSS · (2) MLE<span class="pt ok">10</span></div>
     <div class="mine">① CSS 찾기 &nbsp; $f(x)=\frac{e^{-\lambda}\lambda^x}{x!}=e^{-\lambda}\cdot\frac1{x!}\exp(x\ln\lambda)$<br>
       $a(\lambda)=e^{-\lambda}$, $b(x)=\frac1{x!}$, $c(\lambda)=\ln\lambda$, $t(x)=x$ 이고 $c(\lambda)=\ln\lambda\in(-\infty,\infty)$ 이므로 $\Sigma x_i$ 는 $\lambda$ 의 CSS<br>
       ② $e^{-\lambda}$ 의 MLE 찾기 &nbsp; $L(\theta)=\frac{e^{-n\lambda}\lambda^{\Sigma x_i}}{\prod x_i!}$, &nbsp; $l(\theta)=-n\lambda+\Sigma x_i\log\lambda-\log\prod x_i!$<br>
       $l'(\theta)=-n+\frac{\Sigma x_i}{\lambda}=0$, $\lambda=\bar x$; &nbsp; $l''(\theta)=-\frac{\Sigma x_i}{\lambda^2}\lt0$ 이므로 $\hat\lambda_{MLE}=\bar x$<br>
       $e^{-\hat\lambda}=e^{-\bar x}=e^{-2}$ by 불변성</div></div>
-  <div class="sub"><div class="sh">(1) UMVUE<span class="pt">5</span> &nbsp;<small>(본인 별표)</small></div>
+  <div class="sub"><div class="sh">(1) UMVUE<span class="pt">7</span> &nbsp;<small>(본인 별표)</small></div>
     <div class="mine">③ $e^{-\lambda}$ 의 MVUE 찾기 &nbsp; 레만–쉐페정리: $T$ 는 UE, $S$ 는 CSS 이때 $E(T|S)$ 는 MVUE<br>
       $E(U)=P(X_1=0)=e^{-\lambda}$, $U=I(X_1=0)$. 따라서 $U$ 는 $e^{-\lambda}$ 의 불편추정량<br>
-      $E(U|T=t)=P(X_1=0|T=t)=\err{2}{\frac{P(X_1=0)P(\sum_2^5x_i=t)}{P(T=t)}}$, &nbsp; $\Sigma x_i\sim POI(n\lambda)$<br>
+      $E(U|T=t)=P(X_1=0|T=t)=\err{1}{\frac{P(X_1=0)P(\sum_2^5x_i=t)}{P(T=t)}}$, &nbsp; $\Sigma x_i\sim POI(n\lambda)$<br>
       $=\frac{e^{-\lambda}\,e^{-(n-1)\lambda}((n-1)\lambda)^t/t!}{e^{-n\lambda}(n\lambda)^t/t!}=\left(\frac{n-1}{n}\right)^t$<br>
-      $\widehat{e^{-\lambda}}_{MVUE}=\left(1-\frac1n\right)^t$ <span class="miss" data-n="1">＋ (4/5)¹⁰ ≈ 0.1074</span><br>
-      검산: <span class="err" data-n="3">$\lambda=\frac Tn$, $T=\lambda n$ 이므로</span> $E\left(1-\frac1n\right)^t=e^{-\lambda}$</div>
+      $\widehat{e^{-\lambda}}_{MVUE}=\left(1-\frac1n\right)^t$<br>
+      검산: <span class="err" data-n="2">$\lambda=\frac Tn$, $T=\lambda n$ 이므로</span> $E\left(1-\frac1n\right)^t=e^{-\lambda}$</div>
     <ul class="ded">
-      <li><span class="dn">1</span><span class="tag t-omit">요구 누락</span> −2 &nbsp; 문제는 수치 계산: $\left(\frac45\right)^{10}\approx0.1074$</li>
-      <li><span class="dn">2</span><span class="tag t-cond">조건 누락</span> −2 &nbsp; 분자를 곱으로 쪼갤 때 $X_1$ 과 $\sum_{i=2}^nX_i$ 가 독립이라는 근거, $\sum_{i=2}^nX_i\sim POI((n-1)\lambda)$ 를 쓰지 않음</li>
-      <li><span class="dn">3</span><span class="tag t-logic">논리 비약</span> −1 &nbsp; 검산의 "$\lambda=T/n$" 은 성립하지 않음. 검산하려면 $E[(1-\frac1n)^T]=\exp\{n\lambda(1-\frac1n-1)\}=e^{-\lambda}$ (포아송 pgf)</li>
+      <li><span class="dn">1</span><span class="tag t-cond">조건 누락</span> −2 &nbsp; 분자를 곱으로 쪼갤 때 $X_1$ 과 $\sum_{i=2}^nX_i$ 가 독립이라는 근거, $\sum_{i=2}^nX_i\sim POI((n-1)\lambda)$ 를 쓰지 않음</li>
+      <li><span class="dn">2</span><span class="tag t-logic">논리 비약</span> −1 &nbsp; 검산의 "$\lambda=T/n$" 은 성립하지 않음. 검산하려면 $E[(1-\frac1n)^T]=\exp\{n\lambda(1-\frac1n-1)\}=e^{-\lambda}$ (포아송 pgf)</li>
     </ul></div>
 </div></div>
 
