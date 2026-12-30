@@ -50,6 +50,12 @@
     .sec, h2.sub{ background:none; color:#000; border:1px solid #000; }
     .sec .en, h2.sub .en{ color:#000; }
   }
+  .ex.cut{ text-decoration:line-through; text-decoration-color:#888; color:#9aa0a6; opacity:.6; }
+  .ex.cut mjx-container{ opacity:.7; }
+  .cuttag{ display:inline-block; margin-right:6px; padding:0 6px; border:1px solid #9aa0a6; border-radius:4px;
+           font-size:.75em; font-weight:800; text-decoration:none; }
+  table.ptab{ border-collapse:collapse; margin:8px 0 2px; }
+  table.ptab td{ border-top:1px solid #444; border-bottom:1px solid #444; padding:3px 14px; text-align:center; }
 </style>
 <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-svg.js"></script>
 </head>
@@ -61,7 +67,7 @@
   <h1><span class="no">연습문제</span>4장 <span class="en">exercises</span></h1>
 </header>
 
-<p>4장(추정) 교재 연습문제 01~53.
+<p>4장(추정) 교재 연습문제 01~58. 취소선 문항(41~43, 51~53)은 풀이 대상에서 제외한다.
 표기는 본문과 같이 $\overline{X}_n=\frac1n\sum X_i$, $S^2=\frac{1}{n-1}\sum(X_i-\overline X_n)^2$,
 $X_{(1)}\le\cdots\le X_{(n)}$ 은 순서통계량, $\mathrm{EXP}(\lambda)$ 는 평균이 $\lambda$ 인 지수분포를 뜻한다.
 $\chi^2_{k;\alpha}$, $t_{k;\alpha}$, $F_{k_1,k_2;\alpha}$ 는 각각 상위 $\alpha$ 분위수이다.</p>
@@ -484,7 +490,7 @@ $P(X\gt0)$ 의 최대가능도 추정량을 구하라.</div>
 <div class="ex"><span class="exn">37</span><span class="mark">★</span>모수벡터 $(\theta_1,\dots,\theta_k)$ 에 대한 최대가능도 추정량 $(\hat\theta_1,\dots,\hat\theta_k)$ 는
 결합 충분통계량 $(S_1,\dots,S_k)$ 의 함수임을 보여라.</div>
 
-<div class="sec">일치성 · 구간추정 (38~52)</div>
+<div class="sec">일치성 · 구간추정 (38~53)</div>
 
 <div class="ex"><span class="exn">38</span><span class="mark">★</span>$T_n(X)$ 가 모수 $\theta$ 의 비편향추정량일 때, 모든 $\theta\in\Omega$ 에 대해
 $\lim_{n\to\infty}Var(T_n(X))=0$ 이면 $T_n(X)$ 는 일치성을 가짐을 보여라. (힌트: 체비셰프 정리를 사용할 것.)</div>
@@ -499,15 +505,15 @@ $\lim_{n\to\infty}Var(T_n(X))=0$ 이면 $T_n(X)$ 는 일치성을 가짐을 보�
 <div class="ex"><span class="exn">40</span><span class="mark">★</span>$X_1,X_2,\dots,X_{16}$ 이 $N(\mu,\mu^2)$ 로부터 구한 랜덤표본이라고 하자.
 적절한 추축변량을 구하고, 그에 근거하여 모수 $\mu$ 에 대한 $90\%$ 신뢰구간을 구하라.</div>
 
-<div class="ex"><span class="exn">41</span>주사위에서 $6$ 이 나올 확률을 변경하기 위해 주사위를 조작하였다.
+<div class="ex cut"><span class="exn">41</span><span class="cuttag">제외</span>주사위에서 $6$ 이 나올 확률을 변경하기 위해 주사위를 조작하였다.
 이 조작된 주사위에서 $6$ 이 나올 확률이 $p$ 라고 하자.
 여기에서 $99\%$ 의 신뢰도를 가지고 $p$ 의 추정량과 $p$ 사이의 최대오차가 $0.02$ 가 되게 하려면
 얼마나 많은 횟수의 주사위를 던져야 하는가?</div>
 
-<div class="ex"><span class="exn">42</span>어느 모집단에서 무작위추출한 $n=500$ 명의 유권자 중에서 $K$ 씨를 지지하는 사람수는 $154$ 명이었다.
+<div class="ex cut"><span class="exn">42</span><span class="cuttag">제외</span>어느 모집단에서 무작위추출한 $n=500$ 명의 유권자 중에서 $K$ 씨를 지지하는 사람수는 $154$ 명이었다.
 $K$ 씨를 지지하는 유권자의 비율 $p$ 에 대한 $95\%$ 근사신뢰구간을 구하라.</div>
 
-<div class="ex"><span class="exn">43</span>$X_1,X_2,\dots,X_{16}$ 이 $N(\mu,\sigma^2)$ 으로부터 구한 랜덤표본이라고 하자.
+<div class="ex cut"><span class="exn">43</span><span class="cuttag">제외</span>$X_1,X_2,\dots,X_{16}$ 이 $N(\mu,\sigma^2)$ 으로부터 구한 랜덤표본이라고 하자.
   <ol>
     <li>모분산 $\sigma^2=9$ 이며 표본평균이 $\overline X_{16}=18.5$ 일 때, 모평균 $\mu$ 에 대한
       $90\%$ 신뢰구간을 구하라.</li>
@@ -557,11 +563,11 @@ $100(1-\alpha)\%$ 신뢰구간을 유도하라. (단, 공통분산 $\sigma^2$ �
 <div class="ex"><span class="exn">50</span>모분포 $N(\mu,\sigma^2)$ 으로부터 랜덤표본 $X_1,X_2,\dots,X_n$ 을 얻었다고 할 때,
 모수벡터 $(\mu,\sigma^2)$ 의 $100(1-\alpha)\%$ '동시' 신뢰영역을 구하라.</div>
 
-<div class="ex"><span class="exn">51</span>$X_1,X_2,\dots,X_n$ 이 확률밀도함수 $f(x;\theta)$ 를 갖는 확률분포로부터의 랜덤표본이라고 하자.
+<div class="ex cut"><span class="exn">51</span><span class="cuttag">제외</span>$X_1,X_2,\dots,X_n$ 이 확률밀도함수 $f(x;\theta)$ 를 갖는 확률분포로부터의 랜덤표본이라고 하자.
 식 (4.9)에서와 같이, 모수의 참값인 $\theta=\theta_0$ 에서
 $E\left(\dfrac{d}{d\theta}\log f(X;\theta)\right)\Big|_{\theta=\theta_0}=0$ 이 성립하는 것을 보여라.</div>
 
-<div class="ex"><span class="exn">52</span>$X_1,X_2,\dots,X_n$ 이 확률밀도함수 $f(x;\theta)$ 를 갖는 확률분포로부터의 랜덤표본일 때,
+<div class="ex cut"><span class="exn">52</span><span class="cuttag">제외</span>$X_1,X_2,\dots,X_n$ 이 확률밀도함수 $f(x;\theta)$ 를 갖는 확률분포로부터의 랜덤표본일 때,
 로그가능도함수를 $l(\theta)$ 로 표시하자. 모수의 참값이 $\theta_0$ 일 때 $-\dfrac1n l''(\theta_0)$ 은
 피셔의 정보 $I(\theta_0)$ 로 확률수렴함을 보여라.
 단, 이를 확인하기 위해 적절한 조건하에서 다음을 보여라.
@@ -569,10 +575,30 @@ $$E\left(\left.\frac{d}{d\theta}\log f(X;\theta)\right|_{\theta=\theta_0}\right)
   =-E\left(\left.\frac{d^2}{d\theta^2}\log f(X;\theta)\right|_{\theta=\theta_0}\right)$$
 </div>
 
-<div class="ex"><span class="exn">53</span>$X_1,X_2,\dots,X_n$ 이 확률밀도함수 $f(x;\theta)$ 를 갖는 확률분포로부터의 랜덤표본일 때,
+<div class="ex cut"><span class="exn">53</span><span class="cuttag">제외</span>$X_1,X_2,\dots,X_n$ 이 확률밀도함수 $f(x;\theta)$ 를 갖는 확률분포로부터의 랜덤표본일 때,
 로그가능도함수를 $l(\theta)$ 로 표시하자. 모수의 참값이 $\theta_0$ 일 때 적절한 조건하에서
 $$\frac{1}{\sqrt n}\,l'(\theta_0)\ \xrightarrow{\ d\ }\ N\big(0,\ I(\theta_0)\big)$$
 이 성립함을 보여라.</div>
+
+<div class="sec">베이즈 추정 (54~58)</div>
+
+<div class="ex"><span class="exn">54</span>베이즈 추정량이 충분통계량의 함수임을 보여라(힌트: 인수분해 정리를 사용할 것).</div>
+
+<div class="ex"><span class="exn">55</span>$X_1,\dots,X_n$ 이 베르누이$(\theta)$ 에서 나온 랜덤표본이고 $\Theta$ 는 다음 표와 같은 사전분포를
+따른다고 하자. $\theta$ 의 사후 확률분포를 구하라.
+<table class="ptab">
+  <tr><td>$\theta$</td><td>$0.25$</td><td>$0.5$</td><td>$0.75$</td></tr>
+  <tr><td>$\pi(\theta)$</td><td>$0.25$</td><td>$0.5$</td><td>$0.25$</td></tr>
+</table></div>
+
+<div class="ex"><span class="exn">56</span>$X_1,\dots,X_n$ 이 $N\!\left(\mu,\dfrac1\theta\right)$ ($\mu$ 는 알려진 상수)에서 나온 랜덤표본이고 $\Theta\sim\mathrm{GAM}(\alpha,\beta)$
+($\alpha,\beta$ 는 알려진 상수)일 때, $\theta$ 의 사후 확률분포를 구하라.</div>
+
+<div class="ex"><span class="exn">57</span>$X_1,\dots,X_n$ 이 $\mathrm{EXP}\!\left(\dfrac1\theta\right)$ 에서 나온 랜덤표본이고 $\Theta\sim\mathrm{EXP}\!\left(\dfrac1\beta\right)$ ($\beta$ 는 알려진 상수)일 때,
+제곱오차를 사용한 $\theta$ 의 베이즈 추정량을 구하라.</div>
+
+<div class="ex"><span class="exn">58</span>$X_1,\dots,X_n$ 이 베르누이$(\theta)$ 에서 나온 랜덤표본이고 $\Theta$ 의 사전분포가 $\mathrm{BETA}(\alpha,\beta)$ 라고
+하자. $n=40$, $\sum_{i=1}^n x_i=15$, $\alpha=\beta=2$ 일 때, $\theta$ 에 대한 $94.3\%$ 베이즈 신뢰구간(HPD)을 구하라.</div>
 
 <div class="archived" hidden><!-- 숨김(2026-11-28): 강의노트 확인문제·교재 연습문제가 아닌 문항. 되살리려면 이 div 의 hidden 속성을 지운다. -->
 <div class="sec">강의노트 예제 (E01~E20)</div>
