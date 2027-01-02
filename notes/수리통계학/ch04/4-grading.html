@@ -71,7 +71,8 @@
   <tr><th>구분</th><th>1차 (2026-12-24)</th></tr>
   <tr><td>확인문제 4.1–4.8</td><td class="n">171 / 200 (85.5%)</td></tr>
   <tr><td>연습문제 01–40</td><td class="n">462 / 690 (67.0%)</td></tr>
-  <tr><td>미제출</td><td>확인문제 4.9–4.12, 연습문제 41–53</td></tr>
+  <tr><td>연습문제 44–59 <small>(2027-01-02)</small></td><td class="n">127 / 180 (70.6%)</td></tr>
+  <tr><td>미제출</td><td>확인문제 4.9–4.12 <small>(연습문제 41–43·51–53 은 제외)</small></td></tr>
 </table>
 
 <table class="rub">
@@ -88,9 +89,11 @@
   <tr><td>11–20</td><td>11: 0 · 12: 9, 7, 6 · 13: 10 · 14: 10 · 15: 9 · 16: 0 · 17: 10 · 18: 0 · 19: 10, 6 · 20: 6, 0</td><td class="n">83/140</td></tr>
   <tr><td>21–30</td><td>21: 10, 10 · 22: 9 · 23: 8 · 24: 10, 4, 9 · 25: 8, 5, 8 · 26: 10, 4 · 27: 10, 10, 10, 10 · 28: 10, 10, 4 · 29: 10, 10, 0 · 30: 10</td><td class="n">189/230</td></tr>
   <tr><td>31–40</td><td>31: 4, 0, 0 · 32: 9, 0 · 33: 0 · 34: 8, 5, 10, 6, 2 · 35: 6, 7, 10, 7 · 36: 0 · 37: 0 · 38: 9 · 39: 8, 0 · 40: 7</td><td class="n">98/210</td></tr>
+  <tr><td>44–50</td><td>44: 7, 8, 6 · 45: 9, 0 · 46: 10, 7 · 47: 8, 7 · 48: 5 · 49: 6 · 50: 5</td><td class="n">78/120</td></tr>
+  <tr><td>54–59</td><td>54: 8 · 55: 9 · 56: 9 · 57: 10 · 58: 8 · 59: 5</td><td class="n">49/60</td></tr>
 </table>
 
-<h3>1차에서 반복된 감점</h3>
+<h3>1차에서 반복된 감점 <small>(확인문제 · 연습문제 01–40)</small></h3>
 <table class="rub">
   <tr><th>유형</th><th>횟수</th><th>어디서</th></tr>
   <tr><td><span class="tag t-cond">조건 누락</span></td><td class="n">10</td><td>UMVUE에서 완비충분통계량·레만–쉐페를 밝히지 않음(4.6·4.8·25·34), CRLB에서 비편향·정칙조건을 밝히지 않음(4.5·24·25·35)</td></tr>
@@ -828,6 +831,172 @@
     <ul class="ded">
       <li><span class="dn">1</span><span class="tag t-calc">계산 실수</span> −2 &nbsp; $\frac{\bar X-\mu}{\mu/4}=\frac{4\bar X}{\mu}-4$. 구간은 $\left[\frac{4\bar X}{4+z_{0.05}},\ \frac{4\bar X}{4-z_{0.05}}\right]$, $z_{0.05}=1.645$</li>
       <li><span class="dn">2</span><span class="tag t-cond">조건 누락</span> −1 &nbsp; $\mu$ 로 나누며 부등호 방향을 유지하려면 $\mu\gt0$ 가정을 밝혀야 함</li>
+    </ul></div>
+</div></div>
+
+<!-- 44 -->
+<div class="q">
+<div class="qh"><span class="qn">44</span>$f=\theta e^{-\theta x}$ — (1) $\theta$ (2) $\theta^2$ (3) $e^{-\theta}$ 의 90% 신뢰구간</div>
+<div class="rnd"><div class="rh">1차 <span class="score">21 / 30</span></div>
+  <div class="sub"><div class="sh">(1)<span class="pt">7</span> &nbsp;<small>(본인 별표)</small></div>
+    <div class="mine">$X_i\overset{iid}{\sim}EXP(\frac1\theta)$ $(\theta\gt0,\ x\gt0)$. &nbsp; $T=2\theta\sum_1^nX_i\sim GAM(n,2)\sim\chi^2(2n)$<br>$P\left(\chi^2_{0.95}(2n)\le2\theta\sum_1^nX_i\le\chi^2_{0.05}(2n)\right)=P\left(\frac{\chi^2_{0.95}(2n)}{\err{1}{2n\sum_1^nX_i}}\le\theta\le\frac{\chi^2_{0.05}(2n)}{\err{1}{2n\sum_1^nX_i}}\right)=0.9$ <span class="miss" data-n="2">＋ 구간 [ , ] 으로 정리</span></div>
+    <ul class="ded">
+      <li><span class="dn">1</span><span class="tag t-calc">계산 실수</span> −2 &nbsp; $2\theta\sum X_i$ 를 나누었으므로 분모는 $2\sum X_i$ ($=2n\bar X$). $n$ 이 한 번 더 들어감</li>
+      <li><span class="dn">2</span><span class="tag t-final">결론 미정리</span> −1 &nbsp; 확률식에서 끝남. $\left[\frac{\chi^2_{0.95}(2n)}{2\sum X_i},\ \frac{\chi^2_{0.05}(2n)}{2\sum X_i}\right]$ 로 정리해야 함</li>
+    </ul></div>
+  <div class="sub"><div class="sh">(2)<span class="pt">8</span> &nbsp;<small>(본인 별표)</small></div>
+    <div class="mine"><span class="memo">* $P(L\lt\theta\lt U)=P(g(L)\lt g(\theta)\lt g(U))$</span><br>$P\left(\left(\frac{\err{1}{\chi^2_{0.05}(2n)}}{2n\sum X_i}\right)^2\le\err{1}{\_^2}\le\left(\frac{\chi^2_{0.05}(2n)}{2n\sum X_i}\right)^2\right)=0.9$</div>
+    <ul class="ded">
+      <li><span class="dn">1</span><span class="tag t-calc">계산 실수</span> −2 &nbsp; 하한의 분위수는 $\chi^2_{0.95}(2n)$ 이고 가운데는 $\theta^2$ 이어야 함. 지금은 양끝이 같음. (분모의 $n$ 은 (1)의 연쇄 오류라 감점하지 않음)</li>
+    </ul></div>
+  <div class="sub"><div class="sh">(3)<span class="pt">6</span></div>
+    <div class="mine">$P(X\gt1)$ 의 90% 신뢰구간<br>$\left[\err{1}{\exp\left(\frac{-\chi^2_{0.95}(2n)}{2n\sum X_i}\right)},\ \err{1}{\exp\left(\frac{-\chi^2_{0.05}(2n)}{2n\sum X_i}\right)}\right]$</div>
+    <ul class="ded">
+      <li><span class="dn">1</span><span class="tag t-concept">개념 오류</span> −4 &nbsp; $e^{-\theta}$ 는 감소함수라 양끝이 바뀜: $\left[\exp\left(-\frac{\chi^2_{0.05}(2n)}{2\sum X_i}\right),\ \exp\left(-\frac{\chi^2_{0.95}(2n)}{2\sum X_i}\right)\right]$. (2)의 메모 $g(L)\lt g(\theta)\lt g(U)$ 는 $g$ 가 증가함수일 때만 성립</li>
+    </ul></div>
+</div></div>
+
+<!-- 45 -->
+<div class="q">
+<div class="qh"><span class="qn">45</span>$U(\theta-\frac12,\theta+\frac12)$ — (1) $[X_{(1)},X_{(n)}]$ 이 $\theta$ 를 포함할 확률 (2) 95% 근사신뢰구간</div>
+<div class="rnd"><div class="rh">1차 <span class="score">9 / 20</span> &nbsp;<small>(본인 별표)</small></div>
+  <div class="sub"><div class="sh">(1)<span class="pt">9</span></div>
+    <div class="mine">$P(X_{(1)}\le\theta\le X_{(n)})=1-P(\theta\lt X_{(1)})-P(\theta\gt X_{(n)})$<br>그래프가 $\theta$ 에 대하여 좌우대칭이므로<br>$P(\theta\lt X_{(1)})=P(\err{1}{\theta\gt\text{모든 }X_i})=P(\err{1}{\theta\gt X})^n=\left(\frac12\right)^n$<br>마찬가지로 $P(\theta\gt X_{(n)})=\left(\frac12\right)^n$<br>$P(X_{(1)}\lt\theta\lt X_{(n)})=1-2\left(\frac12\right)^n=1-\left(\frac12\right)^{n-1}$</div>
+    <ul class="ded">
+      <li><span class="dn">1</span><span class="tag t-calc">계산 실수</span> −1 &nbsp; $\theta\lt X_{(1)}$ 은 $\theta\lt$ 모든 $X_i$ 이므로 부등호가 반대. 대칭이라 값은 맞음</li>
+    </ul></div>
+  <div class="sub"><div class="sh">(2)<span class="pt">0</span></div>
+    <div class="mine blank">(미작성)</div></div>
+</div></div>
+
+<!-- 46 -->
+<div class="q">
+<div class="qh"><span class="qn">46</span>$N(\mu,1)$ 표본 2개 — (1) $P(X_{(1)}\lt\mu\lt X_{(2)})=1-\alpha$ 의 $\alpha$ (2) $X_2-\mu$ 에 근거한 구간과 길이 비교</div>
+<div class="rnd"><div class="rh">1차 <span class="score">17 / 20</span></div>
+  <div class="sub"><div class="sh">(1)<span class="pt ok">10</span> &nbsp;<small>(본인 별표)</small></div>
+    <div class="mine">$P(X_{(1)}\lt\mu\lt X_{(2)})=P(X_1\lt\mu,X_2\gt\mu)+P(X_1\gt\mu,X_2\lt\mu)$<br>$=P(X_1\lt\mu)P(X_2\gt\mu)+P(X_1\gt\mu)P(X_2\lt\mu)=\frac14+\frac14=\frac12=1-\alpha$<br>$\alpha=\frac12$, $1-\alpha=\frac12$</div></div>
+  <div class="sub"><div class="sh">(2)<span class="pt">7</span> &nbsp;<small>(본인 별표)</small></div>
+    <div class="mine"><span class="memo">같이풀기</span><br>$P(-z_{0.25}\lt X_2-\mu\lt z_{0.25})=P(X_2-z_{0.25}\lt\mu\lt X_2+z_{0.25})=\frac12$<br>$CI=[X_2-z_{0.25},\ X_2+z_{0.25}]$<br>길이 $=2z_{0.25}=2\times0.67=1.34$ <span class="miss" data-n="1">＋ [X₍₁₎, X₍₂₎] 길이와 비교</span><br><span class="memo">절댓값에 대한 적분</span></div>
+    <ul class="ded">
+      <li><span class="dn">1</span><span class="tag t-omit">요구 누락</span> −3 &nbsp; 비교가 없음. $X_1-X_2\sim N(0,2)$ 이므로 $E(X_{(2)}-X_{(1)})=E|X_1-X_2|=\sqrt2\sqrt{\frac2\pi}=\frac2{\sqrt\pi}\approx1.13\lt1.35$. 평균 길이는 $[X_{(1)},X_{(2)}]$ 가 더 짧음</li>
+    </ul></div>
+</div></div>
+
+<!-- 47 -->
+<div class="q">
+<div class="qh"><span class="qn">47</span>$EXP(\theta_1),EXP(\theta_2)$ — (1) $\frac{\theta_2}{\theta_1}\frac{\bar X}{\bar Y}\sim F(2n,2m)$ (2) $\theta_2/\theta_1$ 의 90% 신뢰구간</div>
+<div class="rnd"><div class="rh">1차 <span class="score">15 / 20</span></div>
+  <div class="sub"><div class="sh">(1)<span class="pt">8</span> &nbsp;<small>(본인 별표)</small></div>
+    <div class="mine">$X_i\overset{iid}{\sim}EXP(\theta_1)$, $Y_j\overset{iid}{\sim}EXP(\theta_2)$<br>$\frac2{\theta_1}\sum X_i\sim GAM(n,2)\sim\chi^2(2n)$, &nbsp; $\frac2{\theta_2}\sum_1^mY_j\sim GAM(m,2)\sim\chi^2(2m)$ <span class="miss" data-n="1">＋ 두 통계량이 독립</span><br>$F=\frac{V/d_1}{W/d_2}=\frac{\frac{2n\bar X}{\theta_1\cdot2n}}{\frac{2m\bar Y}{\theta_2\cdot2m}}=\frac{\theta_2}{\theta_1}\frac{\bar X}{\bar Y}\sim F(2n,2m)$</div>
+    <ul class="ded">
+      <li><span class="dn">1</span><span class="tag t-cond">조건 누락</span> −2 &nbsp; $F$ 분포는 <b>독립인</b> 두 카이제곱의 비. $X$ 와 $Y$ 의 표본이 독립이라 $V,W$ 도 독립임을 밝혀야 함</li>
+    </ul></div>
+  <div class="sub"><div class="sh">(2)<span class="pt">7</span></div>
+    <div class="mine">$P\left(F_{0.95}(2n,2m)\le\frac{\theta_2}{\theta_1}\frac{\bar X}{\bar Y}\le F_{0.05}(2n,2m)\right)=P\left(F_{0.95}\frac{\bar Y}{\bar X}\le\frac{\theta_2}{\theta_1}\le\err{1}{F_{0.05}(2n,2m)}\right)$ <span class="miss" data-n="2">＋ 구간 [ , ] 으로 정리</span></div>
+    <ul class="ded">
+      <li><span class="dn">1</span><span class="tag t-calc">계산 실수</span> −2 &nbsp; 상한에도 $\frac{\bar Y}{\bar X}$ 를 곱해야 함</li>
+      <li><span class="dn">2</span><span class="tag t-final">결론 미정리</span> −1 &nbsp; $\left[\frac{\bar Y}{\bar X}F_{0.95}(2n,2m),\ \frac{\bar Y}{\bar X}F_{0.05}(2n,2m)\right]$ 로 정리해야 함</li>
+    </ul></div>
+</div></div>
+
+<!-- 48 -->
+<div class="q">
+<div class="qh"><span class="qn">48</span>등분산 두 정규모집단 — $\mu_X-\mu_Y$ 의 $100(1-\alpha)\%$ 신뢰구간</div>
+<div class="rnd"><div class="rh">1차 <span class="score">5 / 10</span> &nbsp;<small>(본인 별표)</small></div>
+  <div class="sub">
+    <div class="mine">$\bar X-\bar Y\sim N\left(\mu_X-\mu_Y,\ \sigma^2\left(\frac1n+\frac1m\right)\right)$<br>① $Z=\frac{\err{1}{\mu_X-\mu_Y}}{\sigma\sqrt{\frac1n+\frac1m}}\sim N(0,1)$<br>② $\sigma^2$ 의 추정: $E(S_p^2)=\sigma^2$ <span class="miss" data-n="2">＋ Sₚ² 의 카이제곱분포 · Z 와 독립</span><br>$\frac{(\bar X-\bar Y)-(\mu_X-\mu_Y)}{S_p\sqrt{\frac1n+\frac1m}}\sim t(n+m-2)$<br>$\bar X-\bar Y\pm\err{3}{t_\alpha(n-m+2)}\,S_p\sqrt{\frac1n+\frac1m}$<br><span class="memo">* $E(S_p^2)=\sigma^2$ 보이기: $S_p^2=\frac{\sum(X_i-\bar X)^2+\sum(Y_i-\bar Y)^2}{n-m+2}=\frac{(n-1)S_X^2+(m-1)S_Y^2}{n+m-2}$<br>$\frac{(n-1)S_X^2}{\sigma^2}\sim\chi^2(n-1)$, $\frac{(m-1)S_Y^2}{\sigma^2}\sim\chi^2(m-1)$<br>$V=\frac{(n-1)S_X^2}{\sigma^2}+\frac{(m-1)S_Y^2}{\sigma^2}=\frac{(n+m-2)S_p^2}{\sigma^2}\sim\chi^2(n+m-2)$, &nbsp; $E(V)=n+m-2$, &nbsp; $\hat\sigma^2=S_p^2$</span></div>
+    <ul class="ded">
+      <li><span class="dn">1</span><span class="tag t-calc">계산 실수</span> −1 &nbsp; 분자는 $(\bar X-\bar Y)-(\mu_X-\mu_Y)$</li>
+      <li><span class="dn">2</span><span class="tag t-logic">논리 비약</span> −2 &nbsp; $t$ 분포가 나오는 근거는 $E(S_p^2)=\sigma^2$ 이 아니라 $V=\frac{(n+m-2)S_p^2}{\sigma^2}\sim\chi^2(n+m-2)$ 와 $Z$ 의 독립성. 메모의 $V$ 를 본문에 넣고 $T=\frac{Z}{\sqrt{V/(n+m-2)}}$ 로 이어야 함</li>
+      <li><span class="dn">3</span><span class="tag t-calc">계산 실수</span> −2 &nbsp; 양측 구간이므로 $t_{\alpha/2}$, 자유도는 $n+m-2$</li>
+    </ul></div>
+</div></div>
+
+<!-- 49 -->
+<div class="q">
+<div class="qh"><span class="qn">49</span>$U(0,\theta)$ — $X_{(n)}$ 에 근거한 $\theta$ 의 $100(1-\alpha)\%$ 신뢰구간</div>
+<div class="rnd"><div class="rh">1차 <span class="score">6 / 10</span> &nbsp;<small>(본인 별표)</small></div>
+  <div class="sub">
+    <div class="mine">$\frac{X_{(n)}}\theta\sim Beta(n,1)$, &nbsp; $F_{X_{(n)}}(x)=\left(\frac x\theta\right)^n$<br>$P\left(a\le\frac{X_{(n)}}\theta\le b\right)=F_{X_{(n)}}(b\theta)-F_{X_{(n)}}(a\theta)$<br>$\Rightarrow F_{X_{(n)}}(a\theta)=a^n=\alpha/2$, &nbsp; $F_{X_{(n)}}(b\theta)=b^n=\err{1}{\frac{1-\alpha}2}$<br>$\Rightarrow a=(\alpha/2)^{\frac1n}$, $b=\left(\frac{1-\alpha}2\right)^{\frac1n}$<br>$P\left(a\le\frac{X_{(n)}}\theta\le b\right)=P\left(\frac{X_{(n)}}{\left(\frac{1-\alpha}2\right)^{\err{2}{n}}}\le\theta\le\frac{X_{(n)}}{(\alpha/2)^{1/n}}\right)$ <span class="miss" data-n="3">＋ 구간 [ , ] 으로 정리</span></div>
+    <ul class="ded">
+      <li><span class="dn">1</span><span class="tag t-calc">계산 실수</span> −2 &nbsp; 위쪽 꼬리가 $\alpha/2$ 이므로 $b^n=1-\frac\alpha2$. $\frac{1-\alpha}2$ 로 두면 확률이 $\frac{1-\alpha}2-\frac\alpha2=\frac12-\alpha$ 가 됨</li>
+      <li><span class="dn">2</span><span class="tag t-calc">계산 실수</span> −1 &nbsp; 지수는 $n$ 이 아니라 $\frac1n$</li>
+      <li><span class="dn">3</span><span class="tag t-final">결론 미정리</span> −1 &nbsp; $\left[\frac{X_{(n)}}{(1-\alpha/2)^{1/n}},\ \frac{X_{(n)}}{(\alpha/2)^{1/n}}\right]$ 로 정리해야 함</li>
+    </ul></div>
+</div></div>
+
+<!-- 50 -->
+<div class="q">
+<div class="qh"><span class="qn">50</span>$N(\mu,\sigma^2)$ — $(\mu,\sigma^2)$ 의 $100(1-\alpha)\%$ 동시 신뢰영역</div>
+<div class="rnd"><div class="rh">1차 <span class="score">5 / 10</span> &nbsp;<small>(본인 별표)</small></div>
+  <div class="sub">
+    <div class="mine">$\bar X\perp S^2$, &nbsp; $g(\bar X)\perp g(S^2)$<br>$\frac{(n-1)S^2}{\sigma^2}\sim\chi^2(n-1)$, &nbsp; $\frac{\bar X-\mu}{\sigma/\sqrt n}\sim N(0,1)$<br>$P\left(a\le\frac{(n-1)S^2}{\sigma^2}\le b,\ c\le\frac{\bar X-\mu}{\sigma/\sqrt n}\le d\right)=1-\alpha$<br>$\Rightarrow P\left(a\le\frac{(n-1)S^2}{\sigma^2}\le b\right)P\left(c\le\frac{\bar X-\mu}{\sigma/\sqrt n}\le d\right)=p_1p_2=1-\alpha$ <span class="miss" data-n="1">＋ a, b, c, d 와 신뢰영역</span><br><span class="memo">* $\sum_{i=1}^n\left(\frac{X_i-\mu}\sigma\right)^2\sim\chi^2(n)$, $\left(\frac{\bar X-\mu}\sigma\right)^2\sim\chi^2(1)$<br>* $\bar X\perp S^2$ 인거지 $\mu\perp\sigma^2$ 인건 아니다 (상수이므로)</span></div>
+    <ul class="ded">
+      <li><span class="dn">1</span><span class="tag t-omit">요구 누락</span> −5 &nbsp; 영역을 구하지 않음. $p_1=p_2=\sqrt{1-\alpha}=1-\alpha'$ 로 두면 $\left\{(\mu,\sigma^2):\ \frac{(n-1)S^2}{\chi^2_{\alpha'/2}(n-1)}\le\sigma^2\le\frac{(n-1)S^2}{\chi^2_{1-\alpha'/2}(n-1)},\ (\bar X-\mu)^2\le z_{\alpha'/2}^2\frac{\sigma^2}n\right\}$. 메모의 $\chi^2(1)$ 은 $\left(\frac{\bar X-\mu}{\sigma/\sqrt n}\right)^2$ 이어야 함(감점 없음)</li>
+    </ul></div>
+</div></div>
+
+<!-- 54 -->
+<div class="q">
+<div class="qh"><span class="qn">54</span>베이즈 추정량이 충분통계량의 함수임</div>
+<div class="rnd"><div class="rh">1차 <span class="score">8 / 10</span> &nbsp;<small>(본인 별표)</small></div>
+  <div class="sub">
+    <div class="mine"><span class="memo">$k(\theta|x_1,\cdots,x_n)=\frac{f(x_1,\cdots,x_n,\theta)}{\prod f(x_i)}=\frac{\prod_1^nf(x_i|\theta)\,\pi(\theta)}{\int_{-\infty}^\infty\prod_1^nf(x_i|\theta)\,\pi(\theta)d\theta}\propto L(\theta;x)\pi(\theta)$</span><br>$k(\theta|x_1,\cdots,x_n)=\frac{\prod f(x_i|\theta)\pi(\theta)}{\int[\prod f(x_i|\theta)]\pi(\theta)d\theta}=\frac{h(x)\,g(s;\theta)\,\pi(\theta)}{h(x)\int g(s;\theta)\pi(\theta)d\theta}=\frac{g(s,\theta)\pi(\theta)}{w(s)}$<br>$x$ 가 사라지고 충분통계량 $s$ 만 남는다. <span class="miss" data-n="1">＋ 베이즈 추정량도 s 만의 함수</span></div>
+    <ul class="ded">
+      <li><span class="dn">1</span><span class="tag t-logic">논리 비약</span> −2 &nbsp; 사후분포까지만 보임. 베이즈 추정량은 사후 기대손실 $\int\mathcal L(\theta,a)\,k(\theta|s)d\theta$ 를 최소로 하는 $a$ 이고, 이 식이 $s$ 에만 의존하므로 추정량도 $s$ 의 함수라는 결론이 필요함</li>
+    </ul></div>
+</div></div>
+
+<!-- 55 -->
+<div class="q">
+<div class="qh"><span class="qn">55</span>베르누이$(\theta)$, 이산 사전분포 — $\theta$ 의 사후분포</div>
+<div class="rnd"><div class="rh">1차 <span class="score">9 / 10</span> &nbsp;<small>(본인 별표)</small></div>
+  <div class="sub">
+    <div class="mine">$X_i\overset{iid}{\sim}Ber(p)$. &nbsp; ① 가능도 함수 구하기: $L(\theta)=p^s(1-p)^{n-s}$, $s=\sum x_i$<br>분자: $L(\theta)\pi(\theta)=\begin{cases}\left(\frac14\right)^s\left(\frac34\right)^{n-s}\frac14=\frac{3^{n-s}}{4^{n+1}},&\theta=\frac14\\\left(\frac12\right)^s\left(\frac12\right)^{n-s}\frac12=\frac{2^{n+1}}{4^{n+1}},&\theta=\frac12\\\left(\frac34\right)^s\left(\frac14\right)^{n-s}\err{1}{\frac34}=\frac{3^s}{4^{n+1}},&\theta=\frac34\end{cases}$<br>$f(x)=\frac{3^{n-s}+2^{n+1}+3^s}{4^{n+1}}$<br>$k(\theta|x_1,\cdots,x_n)=\begin{cases}\frac{3^{n-s}}{3^{n-s}+2^{n+1}+3^s},&\theta=\frac14\\\frac{2^{n+1}}{3^{n-s}+2^{n+1}+3^s},&\theta=\frac12\\\frac{3^s}{3^{n-s}+2^{n+1}+3^s},&\theta=\frac34\end{cases}$</div>
+    <ul class="ded">
+      <li><span class="dn">1</span><span class="tag t-calc">계산 실수</span> −1 &nbsp; 사전확률은 $\pi(\frac34)=\frac14$. 우변 $\frac{3^s}{4^{n+1}}$ 과 최종 답은 맞음</li>
+    </ul></div>
+</div></div>
+
+<!-- 56 -->
+<div class="q">
+<div class="qh"><span class="qn">56</span>$N(\mu,\frac1\theta)$, $\Theta\sim GAM(\alpha,\beta)$ — $\theta$ 의 사후분포</div>
+<div class="rnd"><div class="rh">1차 <span class="score">9 / 10</span> &nbsp;<small>(본인 별표)</small></div>
+  <div class="sub">
+    <div class="mine">$X_i\overset{iid}{\sim}N(\mu,\frac1\theta)$, $\theta\sim GAM(\alpha,\beta)$<br><span class="memo">* 데이터의 분포: 정규분포, 사전분포: 감마분포 &nbsp; * 사전분포 $\pi(\theta)$ 에는 $x=\theta$ 를 대입</span><br>$L(\theta)\pi(\theta)=\left(\frac{2\pi}\theta\right)^{-n/2}\exp\left(-\frac{\theta\,\err{1}{(x-\mu)^2}}2\right)\frac1{\Gamma(\alpha)\beta^\alpha}\theta^{\alpha-1}\exp(-\theta/\beta)$<br>$\propto\err{1}{\exp\left(-\frac\theta2w\right)}\theta^{\alpha-1}\exp(-\theta/\beta)=\theta^{n/2+\alpha-1}\exp\left(-\theta\left(\frac w2+\frac1\beta\right)\right)$<br>$\theta|x\sim GAM\left(\alpha+\frac n2,\ \left(\frac1\beta+\frac{\sum(x_i-\mu)^2}2\right)^{-1}\right)$</div>
+    <ul class="ded">
+      <li><span class="dn">1</span><span class="tag t-note">표기</span> −1 &nbsp; 지수의 $\sum(x_i-\mu)^2$ 에서 $\sum$, 둘째 줄에서 $\theta^{n/2}$ 가 빠졌고 $w=\sum(x_i-\mu)^2$ 의 정의가 없음. 최종 답은 맞음</li>
+    </ul></div>
+</div></div>
+
+<!-- 57 -->
+<div class="q">
+<div class="qh"><span class="qn">57</span>$EXP(\frac1\theta)$, $\Theta\sim EXP(\frac1\beta)$ — 제곱오차 베이즈 추정량</div>
+<div class="rnd"><div class="rh">1차 <span class="score">10 / 10</span> &nbsp;<small>(본인 별표)</small></div>
+  <div class="sub">
+    <div class="mine"><span class="memo">* 제곱 오차를 사용한 $\theta$ 의 베이즈 추정은 사후분포의 기댓값</span><br>$X_i\overset{iid}{\sim}EXP(\frac1\theta)$, $\theta\sim EXP(\frac1\beta)$, $\beta$ is known. &nbsp; $f(x)=\theta\exp(-x\theta)$, $x,\theta\gt0$<br>$L(\theta|x)=\theta^n\exp(-\theta\sum x_i)$, $\pi(\theta)=\beta\exp(-\beta\theta)$<br>$\pi(\theta|x)\propto\theta^n\exp(-\theta(\sum x_i+\beta))=\theta^{(n+1)-1}\exp(-\theta(\sum x_i+\beta))$<br>$\theta|x\sim GAM\left(n+1,\ \frac1{\sum x_i+\beta}\right)$, &nbsp; $E(\theta|x)=\frac{n+1}{\sum x_i+\beta}$</div></div>
+</div></div>
+
+<!-- 58 -->
+<div class="q">
+<div class="qh"><span class="qn">58</span>베르누이$(\theta)$, $BETA(2,2)$, $n=40$, $\sum x_i=15$ — 94.3% HPD 구간</div>
+<div class="rnd"><div class="rh">1차 <span class="score">8 / 10</span> &nbsp;<small>(본인 별표)</small></div>
+  <div class="sub">
+    <div class="mine">$X_i\sim Ber(p)$, $\theta\sim Beta(\alpha,\beta)$<br>$L(\theta)=\theta^{\sum x_i}(1-\theta)^{n-\sum x_i}$, $\pi(\theta)=\frac1{Beta(\alpha,\beta)}\theta^{\alpha-1}(1-\theta)^{\beta-1}$, $0\lt\theta\lt1$<br>$\pi(\theta|x)\propto\theta^{\sum x_i+\alpha-1}(1-\theta)^{n+\beta-\sum x_i-1}$, &nbsp; $\theta|x\sim Beta(17,27)$<br>$h(\theta|x)=\frac{\Gamma(44)}{\Gamma(17)\Gamma(27)}\theta^{16}(1-\theta)^{26}$<br>$\log h(\theta|x)=\log\Gamma(44)-\log\Gamma(17)-\log\Gamma(27)+16\log\theta+26\log(1-\theta)$<br>$\frac{\partial}{\partial\theta}\log h(\theta|x)=\frac{16}\theta-\frac{26}{1-\theta}=0\Rightarrow16-16\theta-26\theta=0\Rightarrow\theta=\err{1}{\frac6{21}}$<br>$\frac{\partial^2}{\partial\theta^2}\log h(\theta|x)=-\frac{16}{\theta^2}-\frac{26}{(1-\theta)^2}\lt0$ 이므로 위로 볼록한 함수<br>i) $\int_a^b\frac{\Gamma(44)}{\Gamma(17)\Gamma(27)}\theta^{16}(1-\theta)^{26}d\theta=0.943$<br>ii) $h(a|x)=h(b|x)=k\Rightarrow a^{16}(1-a)^{26}=b^{16}(1-b)^{26}$ <span class="miss" data-n="2">＋ ∴ HPD 구간은 [a, b]</span><br>[그림: 사후밀도 곡선과 수평선 $k$ 가 만나는 두 점 $a,b$]<br><span class="memo">* HPD(Highest posterior density): 밀도가 높은 θ부터 모은 신뢰구간</span></div>
+    <ul class="ded">
+      <li><span class="dn">1</span><span class="tag t-calc">계산 실수</span> −1 &nbsp; $\theta=\frac{16}{42}=\frac8{21}$</li>
+      <li><span class="dn">2</span><span class="tag t-final">결론 미정리</span> −1 &nbsp; 두 조건을 만족하는 $[a,b]$ 가 답이라는 결론이 없음. 수치로는 약 $[0.250,\ 0.525]$ (수치 계산 생략은 감점하지 않음)</li>
+    </ul></div>
+</div></div>
+
+<!-- 59 -->
+<div class="q">
+<div class="qh"><span class="qn">59</span>$EXP(\lambda)$ — $P(X_1\gt1)$ 의 MVUE</div>
+<div class="rnd"><div class="rh">1차 <span class="score">5 / 10</span> &nbsp;<small>(본인 별표)</small></div>
+  <div class="sub">
+    <div class="mine">$X_i\overset{iid}{\sim}EXP(\lambda)$, $P(X_1\gt1)=\int_1^\infty\frac1\lambda\exp(-x/\lambda)dx=[-\exp(-x/\lambda)]_1^\infty=\exp(-\frac1\lambda)$<br>① CSS 찾기: $f(x)=\frac1\lambda\exp(-\frac x\lambda)$, $a(x)=1$, $b(\lambda)=\frac1\lambda$, $c(\lambda)=-\frac1\lambda$, $t(x)=x$ 인 지수족이므로 $T=\sum X_i$ 는 CSS<br>② UE 구하기: $E[I(X\gt1)]=P(X\gt1)=\exp(-1/\lambda)$, &nbsp; $\widehat{\exp(-1/\lambda)}_{UE}=I(X\gt1)$<br>③ MVUE 구하기: $E(I(X\gt1)|S=\sum x_i)=P(X_1\gt1|T=\sum X_i)$<br>$S=T-X_1$ <span class="miss" data-n="1">＋ 조건부분포 계산과 최종 추정량</span></div>
+    <ul class="ded">
+      <li><span class="dn">1</span><span class="tag t-omit">요구 누락</span> −5 &nbsp; 조건부확률을 계산하지 않음. $S=T-X_1\sim GAM(n-1,\lambda)$ 가 $X_1$ 과 독립이므로 $f(x_1|t)=\frac{f_{X_1}(x_1)f_S(t-x_1)}{f_T(t)}=\frac{n-1}t\left(1-\frac{x_1}t\right)^{n-2}$ $(0\lt x_1\lt t)$. 1부터 $t$ 까지 적분하면 레만–쉐페에 의해 MVUE는 $\left(1-\frac1T\right)^{n-1}I(T\gt1)$ $(n\ge2)$</li>
     </ul></div>
 </div></div>
 
